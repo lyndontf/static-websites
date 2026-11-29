@@ -4,6 +4,7 @@ import './globals.css';
 import TrackingScript from '@/components/TrackingScript';
 import AnalyticsNotice from '@/components/AnalyticsNotice';
 import ConversionEvents from '@/components/ConversionEvents';
+import { ADS_CONVERSIONS } from '@/lib/ads-conversions';
 import { PRIVACY_PATH } from '@/lib/privacy-path';
 import PageTransitionLoader from '@/components/PageTransitionLoader';
 import GtaOrgSchema from '@/components/GtaOrgSchema';
@@ -33,6 +34,9 @@ export const dynamicParams = true;
 // (a family asking a care centre). Only the sites whose visitors that action describes may report it; the agency site
 // shares the Ads and Analytics ids but its WhatsApp clicks (workers and employers) are not that conversion.
 const ADS_WHATSAPP_CONVERSION_SITES = ['centre'];
+
+// Sites advertised from another company's Google Ads account: they load only their own Ads tag, never the Genesis Life Care one.
+const OWN_ADS_ACCOUNT_SITES = ['lcs'];
 
 // Sites whose CMS CSS uses the Sora font (the @font-face is in globals.css): they preload the self-hosted file from <head> so it
 // arrives before first paint. Do not add a site that does not use Sora: a preloaded font nobody uses is a wasted request.
@@ -147,7 +151,7 @@ export default async function RootLayout({
             />
             <script
               dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${settings.google_analytics_id}');${settings.google_ads_id ? `gtag('config','${settings.google_ads_id}');${settings.google_ads_id !== 'AW-837607499' ? `gtag('config','AW-837607499');` : ''}` : ''}`,
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${settings.google_analytics_id}');${settings.google_ads_id ? `gtag('config','${settings.google_ads_id}');${settings.google_ads_id !== 'AW-837607499' && !OWN_ADS_ACCOUNT_SITES.includes(siteSlug) ? `gtag('config','AW-837607499');` : ''}` : ''}`,
               }}
             />
           </>
@@ -175,7 +179,7 @@ export default async function RootLayout({
         </SiteShell>
         <PageTransitionLoader />
         {settings?.google_analytics_id && <AnalyticsNotice privacyHref={PRIVACY_PATH[siteSlug]} />}
-        {settings?.google_analytics_id && <ConversionEvents />}
+        {settings?.google_analytics_id && <ConversionEvents ads={settings.google_ads_id ? ADS_CONVERSIONS[siteSlug] : undefined} />}
         <TrackingScript />
         {/* Hides phone numbers, email addresses, and the WhatsApp widget for
             visitors from countries flagged in middleware.ts (scam-call-origin

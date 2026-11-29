@@ -19,4 +19,11 @@ const src = readFileSync('src/components/ConversionEvents.tsx', 'utf8');
 ok('component sends the classified event with page_path only', /const eventName = linkEventFor\(href\);\s*if \(eventName\) send\(eventName, \{ page_path: location\.pathname \}\);/.test(src));
 ok('component calls gtag only if it is a function', /typeof w\.gtag === 'function'/.test(src));
 ok('component does not load or define gtag', !/createElement\('script'\)|googletagmanager|w\.gtag\s*=(?!=)|dataLayer/.test(src));
+// Google Ads: nothing is sent unless the site has conversion actions, and only for an accepted form or a WhatsApp / phone tap
+ok('a test account request is a lead', /test_account: 'application'/.test(src));
+ok('an accepted form sends only the conversion address', /const sendTo = ads\?\.forms\[formType\];\s*if \(sendTo\) send\('conversion', \{ send_to: sendTo \}\);/.test(src));
+ok('only a WhatsApp or phone tap counts as an Ads click', /ads\?\.contactClick && \(eventName === 'whatsapp_click' \|\| eventName === 'click_to_call'\)/.test(src));
+const layout = readFileSync('src/app/sites/[site]/layout.tsx', 'utf8');
+ok('lcs never loads the Genesis Life Care Ads tag', /OWN_ADS_ACCOUNT_SITES = \['lcs'\]/.test(layout) && /!OWN_ADS_ACCOUNT_SITES\.includes\(siteSlug\)/.test(layout));
+ok('Ads conversions wait for the site setting', /ads=\{settings\.google_ads_id \? ADS_CONVERSIONS\[siteSlug\] : undefined\}/.test(layout));
 process.exit(bad ? 1 : 0);
