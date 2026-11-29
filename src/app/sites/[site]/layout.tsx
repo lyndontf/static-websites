@@ -178,7 +178,9 @@ export default async function RootLayout({
           {children}
         </SiteShell>
         <PageTransitionLoader />
-        {settings?.google_analytics_id && <AnalyticsNotice privacyHref={PRIVACY_PATH[siteSlug]} />}
+        {settings?.google_analytics_id && (
+          <AnalyticsNotice privacyHref={PRIVACY_PATH[siteSlug]} ads={Boolean(settings.google_ads_id && ADS_CONVERSIONS[siteSlug])} />
+        )}
         {settings?.google_analytics_id && <ConversionEvents ads={settings.google_ads_id ? ADS_CONVERSIONS[siteSlug] : undefined} />}
         <TrackingScript />
         {/* Hides phone numbers, email addresses, and the WhatsApp widget for

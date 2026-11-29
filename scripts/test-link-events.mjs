@@ -26,4 +26,5 @@ ok('only a WhatsApp or phone tap counts as an Ads click', /ads\?\.contactClick &
 const layout = readFileSync('src/app/sites/[site]/layout.tsx', 'utf8');
 ok('lcs never loads the Genesis Life Care Ads tag', /OWN_ADS_ACCOUNT_SITES = \['lcs'\]/.test(layout) && /!OWN_ADS_ACCOUNT_SITES\.includes\(siteSlug\)/.test(layout));
 ok('Ads conversions wait for the site setting', /ads=\{settings\.google_ads_id \? ADS_CONVERSIONS\[siteSlug\] : undefined\}/.test(layout));
+ok('the cookie bar names Google Ads only where Ads conversions run', /ads=\{Boolean\(settings\.google_ads_id && ADS_CONVERSIONS\[siteSlug\]\)\}/.test(layout) && /ads \? ADS_TEXT\[lang\] : t\.text/.test(readFileSync('src/components/AnalyticsNotice.tsx', 'utf8')));
 process.exit(bad ? 1 : 0);
