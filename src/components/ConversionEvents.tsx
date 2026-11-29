@@ -2,12 +2,15 @@
 
 import { useEffect } from 'react';
 import { linkEventFor } from '@/lib/link-events';
+import type { AdsConversions } from '@/lib/ads-conversions';
 
 // Sends four GA4 events from every group site that has Google Analytics, so they can be marked as key events:
 //   generate_lead   a form was sent and the server accepted it (lead_type: contact | booking | application)
 //   click_to_call   someone tapped a tel: link
 //   whatsapp_click  someone tapped a wa.me / api.whatsapp.com link
 //   email_click     someone tapped a mailto: link (page_path only, never the address)
+//
+// A site with Google Ads conversion actions (src/lib/ads-conversions.ts) also reports an accepted form, and a WhatsApp or phone tap, to Google Ads.
 //
 // Why one watcher instead of a call in each form: the Training Academy, Project Deo and similar forms are written inside CMS pages and post
 // straight to the submit-website-form function, so there is no shared code to call trackLead from. This watches the browser's own requests and
@@ -26,13 +29,14 @@ const LEAD_TYPE: Record<string, 'contact' | 'booking' | 'application'> = {
   demo: 'contact',
   message: 'contact',
   waitlist: 'application',
+  test_account: 'application',
   training_application: 'application',
   biodata_application: 'application',
   job_application: 'application',
   booking: 'booking',
 };
 
-export default function ConversionEvents() {
+export default function ConversionEvents({ ads }: { ads?: AdsConversions }) {
   useEffect(() => {
     const w = window as Win;
     if (w.__gaLeadWatcher) return;
@@ -55,7 +59,11 @@ export default function ConversionEvents() {
         if (response.ok && isPost && url.includes(FORM_ENDPOINT) && typeof init?.body === 'string') {
           const formType = JSON.parse(init.body)?.form_type;
           const leadType = typeof formType === 'string' ? LEAD_TYPE[formType] : undefined;
-          if (leadType) send('generate_lead', { lead_type: leadType, form_type: formType });
+          if (leadType) {
+            send('generate_lead', { lead_type: leadType, form_type: formType });
+            const sendTo = ads?.forms[formType];
+            if (sendTo) send('conversion', { send_to: sendTo });
+          }
         }
       } catch {
         // an unreadable request is simply not counted
@@ -69,9 +77,10 @@ export default function ConversionEvents() {
       const href = link?.getAttribute('href') || '';
       const eventName = linkEventFor(href);
       if (eventName) send(eventName, { page_path: location.pathname });
+      if (ads?.contactClick && (eventName === 'whatsapp_click' || eventName === 'click_to_call')) send('conversion', { send_to: ads.contactClick });
     };
     document.addEventListener('click', onClick, true);
-  }, []);
+  }, [ads]);
 
   return null;
 }
