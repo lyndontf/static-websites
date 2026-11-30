@@ -60,9 +60,10 @@ export interface ContentBlock {
   variant?: string;
 }
 
+/** Only the columns in CMS_PAGE_COLUMNS: logged-out visitors cannot read any other column of cms_pages. */
 export interface CmsPage {
   id: string;
-  centre_id: string;
+  site_id: string;
   slug: string;
   title: string;
   meta_title: string | null;
@@ -76,17 +77,16 @@ export interface CmsPage {
   featured_image_url: string | null;
   status: 'draft' | 'published' | 'archived';
   template: string;
-  parent_id: string | null;
   sort_order: number;
   published_at: string | null;
-  created_at: string;
   updated_at: string;
   locale?: string;
 }
 
+/** Only the columns in CMS_POST_COLUMNS: logged-out visitors cannot read any other column of cms_posts. */
 export interface CmsPost {
   id: string;
-  centre_id: string;
+  site_id: string;
   slug: string;
   title: string;
   meta_title: string | null;
@@ -100,9 +100,17 @@ export interface CmsPost {
   template: string | null;
   author_name: string | null;
   published_at: string | null;
-  created_at: string;
   updated_at: string;
 }
+
+// The columns the website shows, filters or sorts by. Never select('*') on these two tables: the database refuses it for
+// the public key (internal notes, review notes and author ids are not public). A new column the site should show needs both
+// a line here and a database migration that grants it (lyndontf/lcs, 20280219093847_cms_public_columns).
+// (One string literal each, so supabase-js can type the rows.)
+export const CMS_PAGE_COLUMNS =
+  'id, site_id, slug, locale, status, template, title, meta_title, meta_description, content, content_zh, featured_image_url, sort_order, published_at, updated_at';
+export const CMS_POST_COLUMNS =
+  'id, site_id, slug, status, template, title, meta_title, meta_description, excerpt, content, featured_image_url, category, tags, author_name, published_at, updated_at';
 
 export interface CmsMenu {
   id: string;
@@ -156,7 +164,7 @@ export async function getSiteBySlug(slug: string) {
 export async function getPublishedPages(siteId?: string): Promise<CmsPage[]> {
   let query = supabase
     .from('cms_pages')
-    .select('*')
+    .select(CMS_PAGE_COLUMNS)
     .eq('status', 'published');
   if (siteId) query = query.eq('site_id', siteId);
   const { data } = await query.order('sort_order', { ascending: true });
@@ -170,7 +178,7 @@ export async function getPublishedPages(siteId?: string): Promise<CmsPage[]> {
 export const getPageBySlug = cache(async function getPageBySlug(slug: string, siteId?: string, locale: string = 'en'): Promise<CmsPage | null> {
   let query = supabase
     .from('cms_pages')
-    .select('*')
+    .select(CMS_PAGE_COLUMNS)
     .eq('slug', slug)
     .eq('status', 'published')
     .eq('locale', locale);
@@ -210,7 +218,7 @@ export const pageExistsForLocale = cache(async function pageExistsForLocale(slug
 export async function getPublishedPosts(siteId?: string): Promise<CmsPost[]> {
   let query = supabase
     .from('cms_posts')
-    .select('*')
+    .select(CMS_POST_COLUMNS)
     .eq('status', 'published');
   if (siteId) query = query.eq('site_id', siteId);
   const { data } = await query.order('published_at', { ascending: false });
@@ -220,7 +228,7 @@ export async function getPublishedPosts(siteId?: string): Promise<CmsPost[]> {
 export async function getPostBySlug(slug: string, siteId?: string): Promise<CmsPost | null> {
   let query = supabase
     .from('cms_posts')
-    .select('*')
+    .select(CMS_POST_COLUMNS)
     .eq('slug', slug)
     .eq('status', 'published');
   if (siteId) query = query.eq('site_id', siteId);
@@ -253,7 +261,7 @@ export const getSiteSettings = cache(async function getSiteSettings(siteId?: str
 export async function getPageById(id: string): Promise<CmsPage | null> {
   const { data } = await supabase
     .from('cms_pages')
-    .select('*')
+    .select(CMS_PAGE_COLUMNS)
     .eq('id', id)
     .limit(1)
     .single();
@@ -263,7 +271,7 @@ export async function getPageById(id: string): Promise<CmsPage | null> {
 export async function getPostById(id: string): Promise<CmsPost | null> {
   const { data } = await supabase
     .from('cms_posts')
-    .select('*')
+    .select(CMS_POST_COLUMNS)
     .eq('id', id)
     .limit(1)
     .single();

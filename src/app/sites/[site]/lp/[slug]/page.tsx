@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { supabase, CmsPost } from '@/lib/supabase';
+import { supabase, CMS_POST_COLUMNS, CmsPost } from '@/lib/supabase';
 import '../landing.css';
 
 export const revalidate = 30;
@@ -18,7 +18,7 @@ interface Props {
 async function getLandingPost(slug: string): Promise<CmsPost | null> {
   const { data } = await supabase
     .from('cms_posts')
-    .select('*')
+    .select(CMS_POST_COLUMNS)
     .eq('slug', slug)
     .eq('template', 'landing-page')
     .eq('status', 'published')

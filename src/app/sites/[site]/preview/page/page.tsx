@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState, Suspense } from 'react';
-import { supabase, CmsPage } from '@/lib/supabase';
+import { supabase, CMS_PAGE_COLUMNS, CmsPage } from '@/lib/supabase';
 import ContentRenderer from '@/components/ContentRenderer';
 
 function PagePreviewContent() {
@@ -21,7 +21,7 @@ function PagePreviewContent() {
     (async () => {
       const { data, error: err } = await supabase
         .from('cms_pages')
-        .select('*')
+        .select(CMS_PAGE_COLUMNS)
         .eq('id', id)
         .limit(1)
         .single();
