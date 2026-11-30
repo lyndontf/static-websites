@@ -105,7 +105,7 @@ export interface CmsPost {
 
 // The columns the website shows, filters or sorts by. Never select('*') on these two tables: the database refuses it for
 // the public key (internal notes, review notes and author ids are not public). A new column the site should show needs both
-// a line here and a database migration that grants it (lyndontf/lcs, 20280219093847_cms_public_columns).
+// a line here and a database migration that grants it (lyndontf/lcs, 20280221093847_cms_public_columns).
 // (One string literal each, so supabase-js can type the rows.)
 export const CMS_PAGE_COLUMNS =
   'id, site_id, slug, locale, status, template, title, meta_title, meta_description, content, content_zh, featured_image_url, sort_order, published_at, updated_at';
