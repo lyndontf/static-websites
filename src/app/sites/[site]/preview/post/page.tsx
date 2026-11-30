@@ -3,7 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
-import { supabase, CmsPost } from '@/lib/supabase';
+import { supabase, CMS_POST_COLUMNS, CmsPost } from '@/lib/supabase';
 import ContentRenderer from '@/components/ContentRenderer';
 import '../../lp/landing.css';
 
@@ -23,7 +23,7 @@ function PostPreviewContent() {
     (async () => {
       const { data, error: err } = await supabase
         .from('cms_posts')
-        .select('*')
+        .select(CMS_POST_COLUMNS)
         .eq('id', id)
         .limit(1)
         .single();
