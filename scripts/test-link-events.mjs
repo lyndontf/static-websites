@@ -23,7 +23,11 @@ ok('component does not load or define gtag', !/createElement\('script'\)|googlet
 ok('a test account request is a lead', /test_account: 'application'/.test(src));
 ok('an accepted form sends only the conversion address', /const sendTo = ads\?\.forms\[formType\];\s*if \(sendTo\) send\('conversion', \{ send_to: sendTo \}\);/.test(src));
 ok('only a WhatsApp or phone tap counts as an Ads click', /ads\?\.contactClick && \(eventName === 'whatsapp_click' \|\| eventName === 'click_to_call'\)/.test(src));
+ok('a WhatsApp-only action ignores phone taps', /if \(ads\?\.whatsappClick && eventName === 'whatsapp_click'\) send\('conversion', \{ send_to: ads\.whatsappClick \}\);/.test(src));
+const actions = readFileSync('src/lib/ads-conversions.ts', 'utf8');
+ok('the agency reports its own WhatsApp action', /'glc-hire': \{\s*forms: \{\},\s*whatsappClick: 'AW-837607499\/ZvO8CNi72sIdEMvAs48D',\s*\}/.test(actions));
 const layout = readFileSync('src/app/sites/[site]/layout.tsx', 'utf8');
+ok('the agency does not also report the care home action', /ADS_WHATSAPP_CONVERSION_SITES = \['centre'\];/.test(layout));
 ok('lcs never loads the Genesis Life Care Ads tag', /OWN_ADS_ACCOUNT_SITES = \['lcs'\]/.test(layout) && /!OWN_ADS_ACCOUNT_SITES\.includes\(siteSlug\)/.test(layout));
 ok('Ads conversions wait for the site setting', /ads=\{settings\.google_ads_id \? ADS_CONVERSIONS\[siteSlug\] : undefined\}/.test(layout));
 ok('the cookie bar names Google Ads only where Ads conversions run', /ads=\{Boolean\(settings\.google_ads_id && ADS_CONVERSIONS\[siteSlug\]\)\}/.test(layout) && /ads \? ADS_TEXT\[lang\] : t\.text/.test(readFileSync('src/components/AnalyticsNotice.tsx', 'utf8')));

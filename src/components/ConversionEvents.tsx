@@ -10,7 +10,7 @@ import type { AdsConversions } from '@/lib/ads-conversions';
 //   whatsapp_click  someone tapped a wa.me / api.whatsapp.com link
 //   email_click     someone tapped a mailto: link (page_path only, never the address)
 //
-// A site with Google Ads conversion actions (src/lib/ads-conversions.ts) also reports an accepted form, and a WhatsApp or phone tap, to Google Ads.
+// A site with Google Ads conversion actions (src/lib/ads-conversions.ts) also reports the actions listed for it there (accepted forms, WhatsApp or phone taps) to Google Ads.
 //
 // Why one watcher instead of a call in each form: the Training Academy, Project Deo and similar forms are written inside CMS pages and post
 // straight to the submit-website-form function, so there is no shared code to call trackLead from. This watches the browser's own requests and
@@ -78,6 +78,7 @@ export default function ConversionEvents({ ads }: { ads?: AdsConversions }) {
       const eventName = linkEventFor(href);
       if (eventName) send(eventName, { page_path: location.pathname });
       if (ads?.contactClick && (eventName === 'whatsapp_click' || eventName === 'click_to_call')) send('conversion', { send_to: ads.contactClick });
+      if (ads?.whatsappClick && eventName === 'whatsapp_click') send('conversion', { send_to: ads.whatsappClick });
     };
     document.addEventListener('click', onClick, true);
   }, [ads]);

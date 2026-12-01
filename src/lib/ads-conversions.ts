@@ -6,6 +6,8 @@ export type AdsConversions = {
   forms: Record<string, string>;
   /** send_to for a tap on a WhatsApp or phone link */
   contactClick?: string;
+  /** send_to for a tap on a WhatsApp link only (phone taps are not counted) */
+  whatsappClick?: string;
 };
 
 export const ADS_CONVERSIONS: Record<string, AdsConversions> = {
@@ -16,5 +18,11 @@ export const ADS_CONVERSIONS: Record<string, AdsConversions> = {
       contact: 'AW-16832888724/JIwxCLfEw8EdEJT_xdo-',
     },
     contactClick: 'AW-16832888724/yeMvCMK6xMEdEJT_xdo-',
+  },
+  // Maid and caregiver agency: "Agency WhatsApp click" in the Genesis Life Care Google Ads account (765-562-0199).
+  // It counts employers and workers alike, so it is a separate action from the care home "WhatsApp Click".
+  'glc-hire': {
+    forms: {},
+    whatsappClick: 'AW-837607499/ZvO8CNi72sIdEMvAs48D',
   },
 };
