@@ -32,7 +32,8 @@ export const dynamicParams = true;
 
 // The WhatsApp-click conversion below belongs to one Google Ads conversion action of the Genesis Life Care account
 // (a family asking a care centre). Only the sites whose visitors that action describes may report it; the agency site
-// shares the Ads and Analytics ids but its WhatsApp clicks (workers and employers) are not that conversion.
+// shares the Ads and Analytics ids but its WhatsApp clicks (workers and employers) are not that conversion, so it
+// reports its own action instead (src/lib/ads-conversions.ts). Never list a site in both places.
 const ADS_WHATSAPP_CONVERSION_SITES = ['centre'];
 
 // Sites advertised from another company's Google Ads account: they load only their own Ads tag, never the Genesis Life Care one.
