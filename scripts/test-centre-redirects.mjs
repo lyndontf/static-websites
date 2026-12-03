@@ -34,9 +34,8 @@ for (const [source, destination] of Object.entries(permanent)) {
   check(`${source}/ has no separate rule`, find(source + '/').length === 0 || source === '/privacy-policy' || source === '/terms-of-service');
 }
 
-// 2. The Johor Bahru "top 10" address is temporary (it is to be restored as a guide).
-const top10 = find('/top-10-nursing-homes-in-johor-bahru-2025')[0];
-check('/top-10-nursing-homes-in-johor-bahru-2025 is a temporary (307) redirect for the centre host', !!top10 && top10.permanent === false && hostOnly(top10));
+// 2. The Johor Bahru "top 10" address is now a live page (no redirect).
+check('/top-10-nursing-homes-in-johor-bahru-2025 has no redirect (it is a page)', find('/top-10-nursing-homes-in-johor-bahru-2025').length === 0);
 
 // 3. Retirement-home rules go to the centre in the same town.
 const towns = {
@@ -55,7 +54,7 @@ check('no /wp-content or /wp-includes redirect', !rules.some((r) => /^\/wp-(cont
 check('no dead /about?lang=zh rule', !rules.some((r) => r.source === '/about' && (r.has || []).some((h) => h.type === 'query')));
 
 // 5. Every rule added for the centre carries a host condition; no other site's path is touched without one.
-const centreSources = [...Object.keys(permanent), '/top-10-nursing-homes-in-johor-bahru-2025'];
+const centreSources = [...Object.keys(permanent)];
 check('the first rule for every new path (the one that wins) has a host condition', centreSources.every((s) => hostOnly(find(s)[0])));
 
 // 6. Sitemap extras: the pages decided on 21 Nov 2026 are listed.
