@@ -99,9 +99,6 @@ const nextConfig = {
         ['/privacy-policy', '/legal/privacy-policy'],
         ['/terms-of-service', '/legal/terms-of-service'],
       ]),
-      // Temporary on purpose (307): the Johor Bahru "top 10" address is to be brought back as a compliant "how to choose" guide
-      // (see the centre SEO map, ticket about frozen URLs), so no browser or search engine may remember this as permanent.
-      ...centreOnly([['/top-10-nursing-homes-in-johor-bahru-2025', '/nursing-home-in-johor-bahru']], false),
 
       // ── lcs blog: the buyer's guide lost "best" from its address (21 Nov 2026) ──
       { source: '/blog/best-nursing-home-management-software-malaysia', destination: '/blog/how-to-choose-nursing-home-software-malaysia', permanent: true },
@@ -285,23 +282,18 @@ const nextConfig = {
       { source: '/post-stroke-care-facilities-in-malaysia/', destination: '/blog/benefits-of-physiotherapy-for-elderly-after-stroke', permanent: true },
 
       // Location-specific blog posts → nearest CMS pages
-      { source: '/top-10-nursing-homes-in-klang', destination: '/nursing-home-in-klang', permanent: true },
-      { source: '/top-10-nursing-homes-in-klang/', destination: '/nursing-home-in-klang', permanent: true },
-      { source: '/top-10-nursing-homes-in-johor-bahru-2024', destination: '/nursing-home-in-johor-bahru', permanent: true },
-      { source: '/top-10-nursing-homes-in-johor-bahru-2024/', destination: '/nursing-home-in-johor-bahru', permanent: true },
-      { source: '/top-10-nursing-homes-in-johor-bahru-2026', destination: '/nursing-home-in-johor-bahru', permanent: true },
-      { source: '/top-10-nursing-homes-in-johor-bahru-2026/', destination: '/nursing-home-in-johor-bahru', permanent: true },
-      { source: '/top-10-nursing-homes-and-elderly-care-centres-in-pj', destination: '/nursing-home-in-petaling-jaya', permanent: true },
-      { source: '/top-10-nursing-homes-and-elderly-care-centres-in-pj/', destination: '/nursing-home-in-petaling-jaya', permanent: true },
-      { source: '/top-5-nursing-homes-in-puchong-2024', destination: '/nursing-home-in-puchong', permanent: true },
-      { source: '/top-5-nursing-homes-in-puchong-2024/', destination: '/nursing-home-in-puchong', permanent: true },
-      { source: '/top-5-nursing-homes-in-puchong-2025', destination: '/nursing-home-in-puchong', permanent: true },
-      { source: '/top-5-nursing-homes-in-puchong-2025/', destination: '/nursing-home-in-puchong', permanent: true },
-      { source: '/top-5-nursing-homes-in-puchong-2026', destination: '/nursing-home-in-puchong', permanent: true },
-      { source: '/top-5-nursing-homes-in-puchong-2026/', destination: '/nursing-home-in-puchong', permanent: true },
+      { source: '/top-10-nursing-homes-in-johor-bahru-2024', destination: '/top-10-nursing-homes-in-johor-bahru-2025', permanent: true },
+      { source: '/top-10-nursing-homes-in-johor-bahru-2024/', destination: '/top-10-nursing-homes-in-johor-bahru-2025', permanent: true },
+      { source: '/top-10-nursing-homes-in-johor-bahru-2026', destination: '/top-10-nursing-homes-in-johor-bahru-2025', permanent: true },
+      { source: '/top-10-nursing-homes-in-johor-bahru-2026/', destination: '/top-10-nursing-homes-in-johor-bahru-2025', permanent: true },
+      { source: '/top-5-nursing-homes-in-puchong-2024', destination: '/top-5-nursing-homes-in-puchong-2026', permanent: true },
+      { source: '/top-5-nursing-homes-in-puchong-2024/', destination: '/top-5-nursing-homes-in-puchong-2026', permanent: true },
+      { source: '/top-5-nursing-homes-in-puchong-2025', destination: '/top-5-nursing-homes-in-puchong-2026', permanent: true },
+      { source: '/top-5-nursing-homes-in-puchong-2025/', destination: '/top-5-nursing-homes-in-puchong-2026', permanent: true },
       { source: '/kajang-senior-facilities-review', destination: '/nursing-home-kajang', permanent: true },
       { source: '/kajang-senior-facilities-review/', destination: '/nursing-home-kajang', permanent: true },
-      { source: '/best-elderly-care-centres-johor-bahru', destination: '/blog/best-elderly-care-centres-johor-bahru', permanent: true },
+      { source: '/best-elderly-care-centres-johor-bahru', destination: '/top-10-nursing-homes-in-johor-bahru-2025', permanent: true },
+      { source: '/blog/best-elderly-care-centres-johor-bahru', destination: '/top-10-nursing-homes-in-johor-bahru-2025', permanent: true },
       { source: '/elderly-care-services-in-malaysia', destination: '/our-services', permanent: true },
       { source: '/elderly-care-services-in-malaysia/', destination: '/our-services', permanent: true },
       { source: '/senior-living-facilities-in-malaysia', destination: '/our-services', permanent: true },
