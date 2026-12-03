@@ -17,7 +17,7 @@ const centres = [
   {
     name: 'Klang',
     slug: 'nursing-home-in-klang',
-    phone: '+6019 325 0457',
+    phone: '+6012 321 0457',
     address: '3, Jalan Istana, Kawasan 1, 41000 Klang, Selangor',
     rating: GOOGLE_RATINGS.klang.rating, reviews: GOOGLE_RATINGS.klang.reviews,
     img: '/images/klang-centre.jpg',
