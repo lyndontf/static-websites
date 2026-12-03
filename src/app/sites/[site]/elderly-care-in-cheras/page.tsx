@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Elderly Care in Cheras",
   description:
-    'Looking for elderly care near Cheras? Genesis Life Care Kajang, at Kawasan Perindustrian Ria, Kajang, offers 24/7 nursing care, dementia programmes, stroke rehab & on-site doctor. Book a visit.',
+    'Elderly care near Cheras at Genesis Life Care Kajang: 24/7 nursing care, dementia programmes and stroke rehab. Book a visit.',
   openGraph: {
     title: 'Elderly Care Near Cheras - Genesis Life Care Kajang',
     description:

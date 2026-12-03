@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Old Folks Home in Kajang",
   description:
-    'Family-friendly old folks home in Kajang with 24/7 nursing care, nutritious meals, dementia care & rehabilitation. Serving southern Klang Valley. Affordable rates.',
+    'Old folks home in Kajang with 24/7 nursing care, nutritious meals, dementia care and rehabilitation, serving the southern Klang Valley. Book a visit.',
 };
 
 export const revalidate = 60;

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Old Folks Home in Petaling Jaya",
   description:
-    'Trusted old folks home in Petaling Jaya with 24/7 nursing care, dedicated memory care wing, rehabilitation & nutritious meals. Affordable rates. Visit us today.',
+    'Old folks home in Petaling Jaya with 24/7 nursing care, a dedicated Memory Care Wing, rehabilitation and nutritious meals. Book a visit today.',
 };
 
 export const revalidate = 60;

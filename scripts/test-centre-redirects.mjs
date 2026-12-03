@@ -20,6 +20,8 @@ const permanent = {
   '/dementia-care-centre-klang': '/dementia-care-in-klang',
   '/companion-care': '/home-care',
   '/nursing-home-in-kajang': '/nursing-home-kajang',
+  '/old-folks-home': '/our-locations',
+  '/blog/nursing-home-cost-in-malaysia': '/nursing-home-cost-malaysia',
   '/sitemap_index.xml': '/sitemap.xml',
   '/post-sitemap.xml': '/sitemap.xml',
   '/page-sitemap.xml': '/sitemap.xml',

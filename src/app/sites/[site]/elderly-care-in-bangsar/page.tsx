@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Elderly Care in Bangsar",
   description:
-    'Looking for elderly care near Bangsar? Genesis Life Care Petaling Jaya, at PJS 1, offers 24/7 nursing care, dementia programmes, stroke rehab & on-site doctor. Book a visit.',
+    'Elderly care near Bangsar at Genesis Life Care Petaling Jaya (PJS 1): 24/7 nursing care, dementia programmes and stroke rehab. Book a visit.',
   openGraph: {
     title: 'Elderly Care Near Bangsar - Genesis Life Care PJ',
     description:
