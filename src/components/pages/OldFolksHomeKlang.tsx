@@ -9,8 +9,8 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 const centre = {
   name: 'Klang',
   fullName: 'Genesis Life Care Klang',
-  phone: '+6019 325 0457',
-  phoneCTA: '+6019-325-0457',
+  phone: '+6012 321 0457',
+  phoneCTA: '+6012-321-0457',
   address: '3, Jalan Istana, Kawasan 1, 41000 Klang, Selangor',
   rating: GOOGLE_RATINGS.klang.rating, reviews: GOOGLE_RATINGS.klang.reviews,
   established: '2018',
