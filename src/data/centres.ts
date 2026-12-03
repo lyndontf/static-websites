@@ -333,7 +333,7 @@ export const centres: Record<string, CentreData> = {
     slug: 'nursing-home-in-johor-bahru',
     phone: '+6019 282 0457',
     phoneCTA: '+6019-282-0457',
-    address: 'Level 6, Holiday Plaza Tower, Jalan Dato Sulaiman, Taman Century, 80250 Johor Bahru, Johor Darul Ta’zim',
+    address: 'Level 6, Holiday Plaza Tower, Jalan Dato Sulaiman, Taman Century, 80250 Johor Bahru, Johor',
     rating: GOOGLE_RATINGS.jb.rating, reviews: GOOGLE_RATINGS.jb.reviews,
     established: '2023',
     beds: '120+',

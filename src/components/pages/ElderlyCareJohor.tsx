@@ -17,7 +17,7 @@ const nearestCentre = {
   slug: 'nursing-home-in-johor-bahru',
   phone: '+6019 282 0457',
   phoneCTA: '+6019-282-0457',
-  address: 'Level 6, Holiday Plaza Tower, Jalan Dato Sulaiman, Taman Century, 80250 Johor Bahru, Johor Darul Ta’zim',
+  address: 'Level 6, Holiday Plaza Tower, Jalan Dato Sulaiman, Taman Century, 80250 Johor Bahru, Johor',
   rating: GOOGLE_RATINGS.jb.rating, reviews: GOOGLE_RATINGS.jb.reviews,
   beds: '120+',
   img: '/images/jb-centre.jpeg',
@@ -109,7 +109,7 @@ const faqs = [
 // Taman Century throughout.
 const faqsZh = [
   {
-    q: 'Johor有Genesis Life Care中心吗？',
+    q: '柔佛有Genesis Life Care中心吗？',
     a: '有。Genesis Life Care在新山的Taman Century设有中心。我们的JB中心为柔佛各地家庭提供24/7护理、失智症计划、中风康复及每周医生到访。',
   },
   {

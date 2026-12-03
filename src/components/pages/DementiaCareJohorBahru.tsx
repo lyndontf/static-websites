@@ -17,7 +17,7 @@ const centre = {
   slug: 'nursing-home-in-johor-bahru',
   phone: '+6019 282 0457',
   phoneCTA: '+6019-282-0457',
-  address: 'Level 6, Holiday Plaza Tower, Jalan Dato Sulaiman, Taman Century, 80250 Johor Bahru, Johor Darul Ta’zim',
+  address: 'Level 6, Holiday Plaza Tower, Jalan Dato Sulaiman, Taman Century, 80250 Johor Bahru, Johor',
   rating: GOOGLE_RATINGS.jb.rating, reviews: GOOGLE_RATINGS.jb.reviews,
   beds: '120+',
   img: '/images/jb-centre.jpeg',
@@ -166,8 +166,8 @@ const faqsZh = [
     a: 'Genesis Life Care在我们的JB中心提供经济实惠的痴呆症护理费率。费用因所需的护理水平和房间类型而异。联系我们以获取个性化报价—我们很乐意讨论适合您的家庭需求和预算的选择。',
   },
   {
-    q: 'Genesis Life Care在Johor为哪些地区提供痴呆症护理？',
-    a: '我们的Johor Bahru中心为Johor各地的家庭服务，包括Johor Bahru市、Iskandar Puteri、Skudai、Kulai、Pasir Gudang、Masai及周边地区。我们方便地位于Taman Century。',
+    q: 'Genesis Life Care在柔佛为哪些地区提供痴呆症护理？',
+    a: '我们的Johor Bahru中心为柔佛各地的家庭服务，包括Johor Bahru市、Iskandar Puteri、Skudai、Kulai、Pasir Gudang、Masai及周边地区。我们方便地位于Taman Century。',
   },
 ];
 
