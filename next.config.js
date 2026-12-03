@@ -80,6 +80,8 @@ const nextConfig = {
         ['/stroke-rehabilitation-kajang', '/stroke-rehabilitation-in-kajang'],
         ['/dementia-care-centre-klang', '/dementia-care-in-klang'],
         ['/companion-care', '/home-care'],
+        // The other centres use /nursing-home-in-<town>; Kajang's page is /nursing-home-kajang, so the natural address answered 404 (3 Dec 2026).
+        ['/nursing-home-in-kajang', '/nursing-home-kajang'],
         // Chinese pages moved from /zh-<page> to /zh/<page>; the old addresses still get visits and answered 404 (Ubersuggest, Dec 2026).
         ['/zh-:slug', '/zh/:slug'],
         // WordPress sitemap names

@@ -19,6 +19,7 @@ const permanent = {
   '/stroke-rehabilitation-kajang': '/stroke-rehabilitation-in-kajang',
   '/dementia-care-centre-klang': '/dementia-care-in-klang',
   '/companion-care': '/home-care',
+  '/nursing-home-in-kajang': '/nursing-home-kajang',
   '/sitemap_index.xml': '/sitemap.xml',
   '/post-sitemap.xml': '/sitemap.xml',
   '/page-sitemap.xml': '/sitemap.xml',

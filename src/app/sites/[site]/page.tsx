@@ -688,7 +688,7 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
                 Innovation in Aged Care
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-5 leading-tight">
-                Malaysia&apos;s First AI-Powered Care Facility
+                AI-Powered Care, Backed by Our Nurses
               </h2>
               <p className="text-gray-500 text-lg leading-relaxed">
                 Genesis Life Care is pioneering the use of artificial intelligence in Malaysia&apos;s aged care sector. Our proprietary technology platform harnesses AI to deliver safer, more comprehensive, and more affordable care — setting a new standard for what families can expect from a nursing home.

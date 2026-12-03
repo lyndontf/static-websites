@@ -273,7 +273,7 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
                 <Bilingual en={<>Old Folks Home in {centre.name}</>} zh="八打灵再也老年人之家" />
               </p>
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6" style={{ color: 'white' }}>
-                <Bilingual en={<>Best Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>最佳老年人之家<br className="hidden sm:block" />八打灵再也</>} />
+                <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>八打灵再也老人院</>} />
               </h1>
               <p className="text-lg text-white/90 max-w-xl mb-8 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 <Bilingual

@@ -273,7 +273,7 @@ export function OldFolksHomeKajangContent({ locale = 'en' }: { locale?: 'en' | '
                 <Bilingual en={<>Old Folks Home in {centre.name}</>} zh="加影老年人之家" />
               </p>
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6" style={{ color: 'white' }}>
-                <Bilingual en={<>Best Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>最佳老年人之家<br className="hidden sm:block" />加影</>} />
+                <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>加影老人院</>} />
               </h1>
               <p className="text-lg text-white/90 max-w-xl mb-8 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 <Bilingual
