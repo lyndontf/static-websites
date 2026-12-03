@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: 'Nursing Home Cost Calculator',
   description:
-    'Get an instant estimate of the monthly cost of nursing home care at Genesis Life Care. Choose your centre, room, care level and services and see the price, SST and total.',
+    'Estimate the monthly cost of nursing home care at Genesis Life Care: choose a centre, room, care level and services to see the price, SST and total.',
   openGraph: {
     title: 'Nursing Home Cost Calculator | Genesis Life Care',
     description: 'Choose your centre, room, care level and services and see the monthly price, SST and total.',

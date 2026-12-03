@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Dementia Care in Kajang",
   description:
-    'Specialised dementia care in Kajang. Psychologist-led memory care programmes, cognitive stimulation, safe environment & personalised care plans. Book a visit at Genesis Life Care Kajang.',
+    'Dementia care in Kajang: psychologist-led memory care, cognitive stimulation and personalised care plans. Book a visit at Genesis Life Care Kajang.',
   openGraph: {
     title: 'Dementia Care in Kajang - Genesis Life Care',
     description:

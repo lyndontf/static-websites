@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Dementia Care in Klang",
   description:
-    'Specialised dementia care in Klang. Psychologist-led memory care programmes, cognitive stimulation, safe environment & personalised care plans. Book a visit at Genesis Life Care Klang.',
+    'Dementia care in Klang: psychologist-led memory care, cognitive stimulation and personalised care plans. Book a visit at Genesis Life Care Klang.',
   openGraph: {
     title: 'Dementia Care in Klang - Genesis Life Care',
     description:

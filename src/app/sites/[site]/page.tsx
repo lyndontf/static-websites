@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<SiteParams>
     return {
       title: { absolute: 'Nursing Home & Elderly Care in Malaysia | Genesis Life Care' },
       description:
-        '5 JKM-registered Genesis Life Care nursing homes across Klang Valley & Johor Bahru. 24/7 nursing, dementia & stroke care. Book a visit.',
+        '5 JKM-registered nursing homes and elderly care centres in PJ, Klang, Kajang, Puchong & Johor Bahru. 24/7 nursing, dementia and stroke care. Book a visit.',
       alternates: {
         canonical: 'https://genesiscare.com.my/',
       },

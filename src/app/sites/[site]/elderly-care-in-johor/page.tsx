@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Elderly Care in Johor",
   description:
-    'Looking for elderly care in Johor? Genesis Life Care Johor Bahru offers 24/7 nursing care, dementia programmes, stroke rehab & on-site doctor consultations. Book a visit.',
+    'Elderly care in Johor at Genesis Life Care Johor Bahru: 24/7 nursing care, dementia programmes and stroke rehab. Book a visit.',
   openGraph: {
     title: 'Elderly Care in Johor - Genesis Life Care Johor Bahru',
     description:

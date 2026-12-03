@@ -18,9 +18,32 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const job = await getJobListingById(id);
   if (!job) return { title: 'Job Not Found' };
   return {
-    title: job.title,
-    description: job.description?.slice(0, 160) || `Apply for ${job.title}`,
+    title: jobMetaTitle(job.title, job.location),
+    description: jobMetaDescription(job.title, job.location, job.description),
   };
+}
+
+// The same job is listed once per centre, so the title names the town ("Caregiver (Aged Care) in Klang") to keep
+// each listing's title unique. The layout adds " | Genesis Life Care" (20 characters); a title too long for that
+// to fit within 60 characters is shown without the brand.
+function jobTown(location?: string | null): string {
+  return (location || '').split(',')[0].trim();
+}
+
+function jobMetaTitle(title: string, location?: string | null): string | { absolute: string } {
+  const town = jobTown(location);
+  const withTown = town ? `${title} in ${town}` : title;
+  return withTown.length + 20 <= 60 ? withTown : { absolute: withTown };
+}
+
+// Starts with the job and town, and ends on a whole word within 155 characters.
+function jobMetaDescription(title: string, location?: string | null, description?: string | null): string {
+  const town = jobTown(location);
+  const text = `${title}${town ? ` job in ${town}` : ''}. ${description || ''}`.replace(/\s+/g, ' ').trim();
+  if (text.length <= 155) return text;
+  const cut = text.slice(0, 154);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 100 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.\u2014-]+$/, '')}…`;
 }
 
 function typeLabel(type: string) {

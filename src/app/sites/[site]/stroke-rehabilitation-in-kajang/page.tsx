@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Stroke Rehabilitation in Kajang",
   description:
-    'Professional stroke rehabilitation in Kajang. Physiotherapy, occupational therapy & speech therapy for stroke recovery. Personalised rehab plans at Genesis Life Care Kajang. Speak to our care advisors.',
+    'Stroke rehabilitation in Kajang: physiotherapy, occupational therapy and speech therapy with a personalised rehab plan. Speak to our care advisors.',
   openGraph: {
     title: 'Stroke Rehabilitation in Kajang - Genesis Life Care',
     description:

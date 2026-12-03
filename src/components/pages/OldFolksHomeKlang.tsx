@@ -282,8 +282,8 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
               </h1>
               <p className="text-lg text-white/90 max-w-xl mb-8 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 <Bilingual
-                  en="The original Genesis Life Care centre, established in 2018. Our Klang home offers over seven years of trusted elderly care with 24/7 nursing, dementia support, rehabilitation facilities, and a dedicated in-house kitchen — all in a warm, family-like setting."
-                  zh="原始的Genesis Life Care中心，成立于2018年。我们的巴生中心提供超过七年值得信赖的乐龄护理，包括24/7护理、痴呆症支援、康复设施，以及专属的内部厨房——所有这一切都在温暖、家庭般的氛围中进行。"
+                  en="The original Genesis Life Care centre, established in 2018. Our Klang home offers over seven years of trusted elderly care with 24/7 nursing, dementia support, rehabilitation facilities, and a dedicated in-house kitchen — all in a warm, family-like setting. Searching for an old folks home near you in Klang, Shah Alam or Port Klang? Our home on Jalan Istana is close to Hospital Tengku Ampuan Rahimah."
+                  zh="原始的Genesis Life Care中心，成立于2018年。我们的巴生中心提供超过七年值得信赖的乐龄护理，包括24/7护理、痴呆症支援、康复设施，以及专属的内部厨房——所有这一切都在温暖、家庭般的氛围中进行。正在巴生、莎阿南或巴生港寻找附近的老人院？我们位于Jalan Istana的中心邻近Hospital Tengku Ampuan Rahimah。"
                 />
               </p>
 
@@ -509,7 +509,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
             {faqs.map((faq, i) => (
               <div key={i} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                 <h3 className="text-base font-bold text-gray-900 mb-3"><Bilingual en={faq.q} zh={faqsZh[i].q} /></h3>
-                <p className="text-sm text-gray-600 leading-relaxed"><Bilingual en={faq.a} zh={faqsZh[i].a} /></p>
+                <p className="text-sm text-gray-600 leading-relaxed"><Bilingual en={faq.a} zh={faqsZh[i].a} />{i === 0 && (<>{' '}<Link href="/pricing" className="text-primary font-semibold hover:underline"><Bilingual en="See our old folks home fees and packages." zh="查看老人院收费与配套。" /></Link></>)}</p>
               </div>
             ))}
           </div>
