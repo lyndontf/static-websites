@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Stroke Rehabilitation in Klang",
   description:
-    'Professional stroke rehabilitation in Klang. Physiotherapy, occupational therapy & speech therapy for stroke recovery. Personalised rehab plans at Genesis Life Care Klang. Speak to our care advisors.',
+    'Stroke rehabilitation in Klang: physiotherapy, occupational therapy and speech therapy with a personalised rehab plan. Speak to our care advisors.',
   openGraph: {
     title: 'Stroke Rehabilitation in Klang - Genesis Life Care',
     description:

@@ -273,7 +273,7 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
                 <Bilingual en={<>Old Folks Home in {centre.name}</>} zh="八打灵再也老年人之家" />
               </p>
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6" style={{ color: 'white' }}>
-                <Bilingual en={<>Best Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>最佳老年人之家<br className="hidden sm:block" />八打灵再也</>} />
+                <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>八打灵再也老人院</>} />
               </h1>
               <p className="text-lg text-white/90 max-w-xl mb-8 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 <Bilingual
@@ -334,8 +334,8 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
                   <Bilingual
-                    en="Finding the right old folks home for your loved one is one of the most important decisions a family can make. Our Petaling Jaya centre, located on Petaling Utama Ave, PJS 1, is our flagship facility — purpose-built to provide the highest standard of elderly care in the Klang Valley."
-                    zh="为亲人找到合适的老年人之家，是家庭需要做出的最重要决定之一。我们位于Petaling Utama Ave、PJS 1的八打灵再也中心是我们的旗舰设施——专为在巴生谷提供最高水准的乐龄护理而设。"
+                    en="Finding the right old folks home for your loved one is one of the most important decisions a family can make. Our Petaling Jaya centre, located on Petaling Utama Ave, PJS 1, is our flagship facility — purpose-built for elderly care in the Klang Valley."
+                    zh="为亲人找到合适的老年人之家，是家庭需要做出的最重要决定之一。我们位于Petaling Utama Ave、PJS 1的八打灵再也中心是我们的旗舰设施——专为巴生谷的乐龄护理而设。"
                   />
                 </p>
                 <p>
@@ -502,7 +502,7 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
             {faqs.map((faq, i) => (
               <div key={i} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                 <h3 className="text-base font-bold text-gray-900 mb-3"><Bilingual en={faq.q} zh={faqsZh[i].q} /></h3>
-                <p className="text-sm text-gray-600 leading-relaxed"><Bilingual en={faq.a} zh={faqsZh[i].a} /></p>
+                <p className="text-sm text-gray-600 leading-relaxed"><Bilingual en={faq.a} zh={faqsZh[i].a} />{i === 0 && (<>{' '}<Link href="/pricing" className="text-primary font-semibold hover:underline"><Bilingual en="See our old folks home fees and packages." zh="查看老人院收费与配套。" /></Link></>)}</p>
               </div>
             ))}
           </div>

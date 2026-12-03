@@ -273,7 +273,7 @@ export function OldFolksHomeKajangContent({ locale = 'en' }: { locale?: 'en' | '
                 <Bilingual en={<>Old Folks Home in {centre.name}</>} zh="加影老年人之家" />
               </p>
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6" style={{ color: 'white' }}>
-                <Bilingual en={<>Best Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>最佳老年人之家<br className="hidden sm:block" />加影</>} />
+                <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>加影老人院</>} />
               </h1>
               <p className="text-lg text-white/90 max-w-xl mb-8 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 <Bilingual
@@ -503,7 +503,7 @@ export function OldFolksHomeKajangContent({ locale = 'en' }: { locale?: 'en' | '
             {faqs.map((faq, i) => (
               <div key={i} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                 <h3 className="text-base font-bold text-gray-900 mb-3"><Bilingual en={faq.q} zh={faqsZh[i].q} /></h3>
-                <p className="text-sm text-gray-600 leading-relaxed"><Bilingual en={faq.a} zh={faqsZh[i].a} /></p>
+                <p className="text-sm text-gray-600 leading-relaxed"><Bilingual en={faq.a} zh={faqsZh[i].a} />{i === 0 && (<>{' '}<Link href="/pricing" className="text-primary font-semibold hover:underline"><Bilingual en="See our old folks home fees and packages." zh="查看老人院收费与配套。" /></Link></>)}</p>
               </div>
             ))}
           </div>

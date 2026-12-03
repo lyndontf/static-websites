@@ -273,7 +273,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
                 <Bilingual en={<>Old Folks Home in {centre.name}</>} zh="新山老年人之家" />
               </p>
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6" style={{ color: 'white' }}>
-                <Bilingual en={<>Best Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>最佳老年人之家<br className="hidden sm:block" />新山</>} />
+                <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>新山老人院</>} />
               </h1>
               <p className="text-lg text-white/90 max-w-xl mb-8 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 <Bilingual
@@ -334,8 +334,8 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
                   <Bilingual
-                    en="Genesis Life Care Johor Bahru is our first centre outside the Klang Valley, bringing the same trusted care standards that families across Malaysia have come to rely on to the southern region. Located at Holiday Plaza on Jalan Dato Sulaiman, a well-known landmark in central Johor Bahru, our centre is purpose-built to provide the highest standard of elderly care."
-                    zh="Genesis Life Care新山中心是我们在巴生谷以外设立的第一间中心，将马来西亚各地家庭所信赖的护理水准延伸至南部地区。中心坐落于新山市中心著名地标——Jalan Dato Sulaiman的Holiday Plaza，专为提供最高水准的乐龄护理而设。"
+                    en="Genesis Life Care Johor Bahru is our first centre outside the Klang Valley, bringing the same trusted care standards that families across Malaysia have come to rely on to the southern region. Located at Holiday Plaza on Jalan Dato Sulaiman, a well-known landmark in central Johor Bahru, our centre is purpose-built for elderly care."
+                    zh="Genesis Life Care新山中心是我们在巴生谷以外设立的第一间中心，将马来西亚各地家庭所信赖的护理水准延伸至南部地区。中心坐落于新山市中心著名地标——Jalan Dato Sulaiman的Holiday Plaza，专为乐龄护理而设。"
                   />
                 </p>
                 <p>
@@ -504,7 +504,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
             {faqs.map((faq, i) => (
               <div key={i} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
                 <h3 className="text-base font-bold text-gray-900 mb-3"><Bilingual en={faq.q} zh={faqsZh[i].q} /></h3>
-                <p className="text-sm text-gray-600 leading-relaxed"><Bilingual en={faq.a} zh={faqsZh[i].a} /></p>
+                <p className="text-sm text-gray-600 leading-relaxed"><Bilingual en={faq.a} zh={faqsZh[i].a} />{i === 0 && (<>{' '}<Link href="/pricing" className="text-primary font-semibold hover:underline"><Bilingual en="See our old folks home fees and packages." zh="查看老人院收费与配套。" /></Link></>)}</p>
               </div>
             ))}
           </div>

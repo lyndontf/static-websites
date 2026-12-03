@@ -88,7 +88,7 @@ const faqs = [
   },
   {
     q: 'What types of elderly care services are available near Damansara?',
-    a: 'Our Petaling Jaya centre provides elderly nursing care, dementia and memory care, stroke rehabilitation, palliative care, post-operative recovery, and senior daycare programmes. All services include on-site doctor consultations.',
+    a: 'Our Petaling Jaya centre provides elderly nursing care, dementia and memory care, stroke rehabilitation, palliative care, post-operative recovery, and senior daycare programmes. Every centre has weekly doctor visits and 24/7 nursing.',
   },
   {
     q: 'Can I visit the nursing home near Damansara before deciding?',
@@ -100,7 +100,7 @@ const faqs = [
   },
   {
     q: 'What makes Genesis Life Care different from other nursing homes near Damansara?',
-    a: 'Genesis Life Care stands out with our on-site doctor, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. We have a Google rating of ' + GOOGLE_RATINGS.pj.rating + ' from ' + GOOGLE_RATINGS.pj.reviews + ' reviews.',
+    a: 'Genesis Life Care stands out with weekly doctor visits, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. We have a Google rating of ' + GOOGLE_RATINGS.pj.rating + ' from ' + GOOGLE_RATINGS.pj.reviews + ' reviews.',
   },
 ];
 
@@ -116,7 +116,7 @@ const faqsZh = [
   },
   {
     q: '白沙罗附近有哪些类型的老年人护理服务？',
-    a: '我们的Petaling Jaya中心提供老年人护理、失智症和记忆护理、中风康复、姑息治疗、术后恢复和老年人日间护理计划。所有服务都包括现场医生咨询。',
+    a: '我们的Petaling Jaya中心提供老年人护理、失智症和记忆护理、中风康复、姑息治疗、术后恢复和老年人日间护理计划。每间中心均有每周医生到访及24小时护理。',
   },
   {
     q: '在决定之前，我可以参观白沙罗附近的养老院吗？',
@@ -128,7 +128,7 @@ const faqsZh = [
   },
   {
     q: 'Genesis Life Care与白沙罗附近的其他养老院有什么不同？',
-    a: 'Genesis Life Care以我们的现场医生、心理学家主导的失智症计划、专业物理治疗团队和实惠的收费而脱颖而出。我们的Google评分为' + GOOGLE_RATINGS.pj.rating + '，来自' + GOOGLE_RATINGS.pj.reviews + '条评价。',
+    a: 'Genesis Life Care以每周医生到访、心理学家主导的失智症计划、专业物理治疗团队和实惠的收费而脱颖而出。我们的Google评分为' + GOOGLE_RATINGS.pj.rating + '，来自' + GOOGLE_RATINGS.pj.reviews + '条评价。',
   },
 ];
 
@@ -225,9 +225,9 @@ export function ElderlyCareDamansaraContent({ locale = 'en' }: { locale?: 'en' |
               <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
                 <Bilingual
                   en={<>Families in Damansara trust Genesis Life Care for quality nursing home
-                  services. Our centre at PJS 1, Petaling Jaya offers 24/7 nursing, on-site doctor consultations, dementia care,
+                  services. Our centre at PJS 1, Petaling Jaya offers 24/7 nursing, weekly doctor visits, dementia care,
                   and comprehensive rehabilitation.</>}
-                  zh={<>白沙罗的家庭信赖Genesis Life Care提供优质的养老院服务。我们位于PJS 1（八打灵再也）的中心提供24/7护理、现场医生咨询、失智症护理以及全面的康复服务。</>}
+                  zh={<>白沙罗的家庭信赖Genesis Life Care提供优质的养老院服务。我们位于PJS 1（八打灵再也）的中心提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
                 />
               </p>
 
@@ -302,9 +302,9 @@ export function ElderlyCareDamansaraContent({ locale = 'en' }: { locale?: 'en' |
                 <Bilingual
                   en={<>Genesis Life Care Petaling Jaya is the nearest Genesis centre to Damansara — located at
                   PJS 1, Petaling Jaya. Our facility provides 24-hour nursing care,
-                  weekly on-site doctor consultations, psychologist-led dementia programmes, and a full
+                  weekly doctor visits, psychologist-led dementia programmes, and a full
                   rehabilitation department with physiotherapy and occupational therapy.</>}
-                  zh="Genesis Life Care Petaling Jaya是距离白沙罗最近的Genesis中心——位于PJS 1，八打灵再也。我们的设施提供24小时护理服务、每周现场医生诊疗、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
+                  zh="Genesis Life Care Petaling Jaya是距离白沙罗最近的Genesis中心——位于PJS 1，八打灵再也。我们的设施提供24小时护理服务、每周医生到访、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
                 />
               </p>
               <p>

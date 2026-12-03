@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Elderly Care in Shah Alam",
   description:
-    'Looking for elderly care near Shah Alam? Genesis Life Care Klang, at Jalan Istana, Klang, offers 24/7 nursing care, dementia programmes, stroke rehab & on-site doctor. Book a visit.',
+    'Elderly care near Shah Alam at Genesis Life Care Klang (Jalan Istana): 24/7 nursing care, dementia programmes and stroke rehab. Book a visit.',
   openGraph: {
     title: 'Elderly Care Near Shah Alam - Genesis Life Care Klang',
     description:

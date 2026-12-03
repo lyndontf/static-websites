@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Home Care vs. Nursing Home: Comparing the Real Monthly Cost | Genesis Life Care' },
+  title: { absolute: 'Home Care vs Nursing Home: Monthly Cost | Genesis Life Care' },
   description:
-    'Part-time home care can cost more per month than full-time residential nursing care. See the real numbers, when each option makes sense, and how Genesis and GLC Hire compare.',
+    'Part-time home care can cost more per month than full-time nursing home care. See the real numbers and when each option makes sense for your family.',
   alternates: {
     canonical: 'https://genesiscare.com.my/nursing-home-vs-home-care-cost',
   },

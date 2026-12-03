@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Stroke Rehabilitation in Puchong",
   description:
-    'Professional stroke rehabilitation in Puchong. Physiotherapy, occupational therapy & speech therapy for stroke recovery. Personalised rehab plans at Genesis Life Care Puchong. Speak to our care advisors.',
+    'Stroke rehabilitation in Puchong: physiotherapy, occupational therapy and speech therapy with a personalised rehab plan. Speak to our care advisors.',
   openGraph: {
     title: 'Stroke Rehabilitation in Puchong - Genesis Life Care',
     description:

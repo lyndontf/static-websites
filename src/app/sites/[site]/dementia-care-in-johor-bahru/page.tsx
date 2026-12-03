@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Dementia Care in Johor Bahru",
   description:
-    'Specialised dementia care in Johor Bahru. Psychologist-led memory care programmes, cognitive stimulation, safe environment & personalised care plans. Book a visit at Genesis Life Care JB.',
+    'Dementia care in Johor Bahru: psychologist-led memory care, cognitive stimulation and personalised care plans. Book a visit at Genesis Life Care JB.',
   openGraph: {
     title: 'Dementia Care in Johor Bahru - Genesis Life Care',
     description:

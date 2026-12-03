@@ -79,7 +79,7 @@ const servicesZh = [
 const faqs = [
   {
     q: 'Is there a Genesis Life Care centre in Johor?',
-    a: 'Yes. Genesis Life Care operates a centre in Johor Bahru at Taman Century. Our JB centre provides 24/7 nursing care, dementia programmes, stroke rehabilitation, and on-site doctor consultations for families across Johor.',
+    a: 'Yes. Genesis Life Care operates a centre in Johor Bahru at Taman Century. Our JB centre provides 24/7 nursing care, dementia programmes, stroke rehabilitation, and weekly doctor visits for families across Johor.',
   },
   {
     q: 'How much does elderly care cost in Johor Bahru?',
@@ -87,7 +87,7 @@ const faqs = [
   },
   {
     q: 'What services are available at the Johor Bahru centre?',
-    a: 'Our Johor Bahru centre provides elderly nursing care, dementia and memory care, stroke rehabilitation, palliative care, post-operative recovery, and senior daycare programmes. All services include on-site doctor consultations.',
+    a: 'Our Johor Bahru centre provides elderly nursing care, dementia and memory care, stroke rehabilitation, palliative care, post-operative recovery, and senior daycare programmes. Every centre has weekly doctor visits and 24/7 nursing.',
   },
   {
     q: 'Can I visit the Johor Bahru nursing home before committing?',
@@ -99,7 +99,7 @@ const faqs = [
   },
   {
     q: 'What makes Genesis Life Care JB different from other nursing homes in Johor?',
-    a: 'Genesis Life Care JB stands out with our on-site doctor, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. Our Google rating is ' + GOOGLE_RATINGS.jb.rating + ' from ' + GOOGLE_RATINGS.jb.reviews + ' reviews, and we are part of a trusted network of 5 centres across Malaysia.',
+    a: 'Genesis Life Care JB stands out with weekly doctor visits, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. Our Google rating is ' + GOOGLE_RATINGS.jb.rating + ' from ' + GOOGLE_RATINGS.jb.reviews + ' reviews, and we are part of a trusted network of 5 centres across Malaysia.',
   },
 ];
 
@@ -110,7 +110,7 @@ const faqs = [
 const faqsZh = [
   {
     q: '柔佛有Genesis Life Care中心吗？',
-    a: '有。Genesis Life Care在新山的Taman Century设有中心。我们的JB中心为柔佛各地家庭提供24/7护理、失智症计划、中风康复及现场医生咨询。',
+    a: '有。Genesis Life Care在新山的Taman Century设有中心。我们的JB中心为柔佛各地家庭提供24/7护理、失智症计划、中风康复及每周医生到访。',
   },
   {
     q: '新山的老年人护理费用是多少？',
@@ -118,7 +118,7 @@ const faqsZh = [
   },
   {
     q: '新山中心提供哪些服务？',
-    a: '我们的新山中心提供老年人护理、失智症和记忆护理、中风康复、姑息治疗、术后恢复和老年人日间护理计划。所有服务都包括现场医生咨询。',
+    a: '我们的新山中心提供老年人护理、失智症和记忆护理、中风康复、姑息治疗、术后恢复和老年人日间护理计划。每间中心均有每周医生到访及24小时护理。',
   },
   {
     q: '在承诺之前，我可以参观新山养老院吗？',
@@ -130,7 +130,7 @@ const faqsZh = [
   },
   {
     q: 'Genesis Life Care JB与柔佛其他养老院有什么不同？',
-    a: 'Genesis Life Care JB以我们的现场医生、心理学家主导的失智症计划、专业物理治疗团队和实惠的收费而脱颖而出。我们的Google评分为' + GOOGLE_RATINGS.jb.rating + '（' + GOOGLE_RATINGS.jb.reviews + '条评价），是马来西亚5间中心可信赖网络的一部分。',
+    a: 'Genesis Life Care JB以每周医生到访、心理学家主导的失智症计划、专业物理治疗团队和实惠的收费而脱颖而出。我们的Google评分为' + GOOGLE_RATINGS.jb.rating + '（' + GOOGLE_RATINGS.jb.reviews + '条评价），是马来西亚5间中心可信赖网络的一部分。',
   },
 ];
 
@@ -229,10 +229,10 @@ export function ElderlyCareJohorContent({ locale = 'en' }: { locale?: 'en' | 'zh
               <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
                 <Bilingual
                   en={<>Families across Johor trust Genesis Life Care for quality nursing home
-                  services. Our Johor Bahru centre offers 24/7 nursing, on-site doctor
-                  consultations, dementia care, and comprehensive rehabilitation — serving
+                  services. Our Johor Bahru centre offers 24/7 nursing, weekly doctor
+                  visits, dementia care, and comprehensive rehabilitation — serving
                   JB, Iskandar Puteri, Skudai, and surrounding areas.</>}
-                  zh="柔佛各地的家庭信赖Genesis Life Care提供优质的养老院服务。我们的新山中心提供24/7护理、现场医生咨询、失智症护理以及全面的康复服务——服务新山、依斯干达公主城、士古来及周边地区。"
+                  zh="柔佛各地的家庭信赖Genesis Life Care提供优质的养老院服务。我们的新山中心提供24/7护理、每周医生到访、失智症护理以及全面的康复服务——服务新山、依斯干达公主城、士古来及周边地区。"
                 />
               </p>
 
@@ -306,10 +306,10 @@ export function ElderlyCareJohorContent({ locale = 'en' }: { locale?: 'en' | 'zh
               <p>
                 <Bilingual
                   en={<>Our Johor Bahru centre is conveniently located in Taman Century. The facility provides 24-hour nursing care,
-                  weekly on-site doctor consultations, psychologist-led dementia programmes,
+                  weekly doctor visits, psychologist-led dementia programmes,
                   and a full rehabilitation department with physiotherapy and occupational
                   therapy services.</>}
-                  zh="我们的新山中心便利地坐落于Taman Century。该设施提供24小时护理服务、每周现场医生诊疗、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
+                  zh="我们的新山中心便利地坐落于Taman Century。该设施提供24小时护理服务、每周医生到访、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
                 />
               </p>
               <p>

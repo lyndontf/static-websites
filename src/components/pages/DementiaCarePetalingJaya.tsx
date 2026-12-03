@@ -123,7 +123,7 @@ const faqs = [
   },
   {
     q: 'How does Genesis Life Care approach dementia care differently?',
-    a: 'Genesis Life Care employs a psychologist-led approach to dementia care. Our programmes are designed and supervised by qualified psychologists who create structured cognitive stimulation activities. Combined with 24/7 nursing care and on-site doctor consultations, we provide holistic dementia support.',
+    a: 'Genesis Life Care employs a psychologist-led approach to dementia care. Our programmes are designed and supervised by qualified psychologists who create structured cognitive stimulation activities. Combined with 24/7 nursing care and weekly doctor visits, we provide holistic dementia support.',
   },
   {
     q: 'What are the early signs of dementia I should look for?',
@@ -151,7 +151,7 @@ const faqsZh = [
   },
   {
     q: 'Genesis Life Care的痴呆症护理方法有什么不同？',
-    a: 'Genesis Life Care采用心理学家主导的痴呆症护理方法。我们的计划由合格的心理学家设计和监督，他们创建结构化的认知刺激活动。结合全天候护理和现场医生咨询，我们提供整体痴呆症支持。',
+    a: 'Genesis Life Care采用心理学家主导的痴呆症护理方法。我们的计划由合格的心理学家设计和监督，他们创建结构化的认知刺激活动。结合全天候护理和每周医生到访，我们提供整体痴呆症支持。',
   },
   {
     q: '我应该寻找哪些早期痴呆症迹象？',
@@ -340,9 +340,9 @@ export function DementiaCarePetalingJayaContent({ locale = 'en' }: { locale?: 'e
               </p>
               <p>
                 <Bilingual
-                  en={<>At Genesis Life Care Petaling Jaya, our approach to dementia care is led by qualified psychologists who design structured cognitive stimulation programmes. Combined with 24-hour nursing care, on-site doctor consultations, and a safe environment, we help residents maintain their dignity, independence, and quality of life for as long as possible. Learn more about our{' '}
+                  en={<>At Genesis Life Care Petaling Jaya, our approach to dementia care is led by qualified psychologists who design structured cognitive stimulation programmes. Combined with 24-hour nursing care, weekly doctor visits, and a safe environment, we help residents maintain their dignity, independence, and quality of life for as long as possible. Learn more about our{' '}
                     <Link href="/dementia-care" className="text-primary font-semibold hover:underline">dementia care approach</Link>.</>}
-                  zh={<>在八打灵再也Genesis Life Care，我们的痴呆症护理方针由合格心理学家主导，设计结构化的认知刺激计划。配合24小时护理服务、驻场医生会诊以及安全的环境，我们协助居民尽可能长久地维持尊严、独立性与生活品质。了解更多我们的{' '}
+                  zh={<>在八打灵再也Genesis Life Care，我们的痴呆症护理方针由合格心理学家主导，设计结构化的认知刺激计划。配合24小时护理服务、每周医生到访以及安全的环境，我们协助居民尽可能长久地维持尊严、独立性与生活品质。了解更多我们的{' '}
                     <Link href="/dementia-care" className="text-primary font-semibold hover:underline">痴呆症护理方针</Link>。</>}
                 />
               </p>

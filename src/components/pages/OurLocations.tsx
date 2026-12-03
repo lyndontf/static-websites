@@ -17,7 +17,7 @@ const centres = [
   {
     name: 'Klang',
     slug: 'nursing-home-in-klang',
-    phone: '+6019 325 0457',
+    phone: '+6012 321 0457',
     address: '3, Jalan Istana, Kawasan 1, 41000 Klang, Selangor',
     rating: GOOGLE_RATINGS.klang.rating, reviews: GOOGLE_RATINGS.klang.reviews,
     img: '/images/klang-centre.jpg',
@@ -140,12 +140,12 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
             <span className="w-5 h-0.5 bg-white/50 rounded" />
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold mb-5 tracking-tight text-balance">
-            <Bilingual en="Find a Centre Near You" zh="寻找离您最近的中心" />
+            <Bilingual en="Find a Nursing Home Near You" zh="寻找离您最近的护理院" />
           </h1>
           <p className="text-lg sm:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed">
             <Bilingual
-              en={<>5 affordable nursing homes across Klang Valley and Johor Bahru &mdash; all conveniently located near major hospitals.</>}
-              zh="5间实惠护理院遍布巴生谷与新山——皆邻近主要医院。"
+              en={<>Choose the nursing care home closest to your family. All five centres in the Klang Valley and Johor Bahru offer 24/7 nursing care, and you are welcome to visit before you decide.</>}
+              zh="选择离您家人最近的护理院。我们在巴生谷与新山的五间中心均提供24小时护理，欢迎您先参观再决定。"
             />
           </p>
         </div>
@@ -269,6 +269,28 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ─── OLD FOLKS HOMES (families who search "old folks home near me") ─── */}
+      <section className="bg-[#edf1f3] py-10 sm:py-12">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-[#173039] text-base sm:text-lg leading-relaxed">
+            <Bilingual
+              en={<>Searching for an old folks home near you? See daily life, meals and visiting hours at our old folks homes in{' '}
+                <Link href="/old-folks-home-in-petaling-jaya" className="text-[#2c88a2] font-semibold hover:underline">Petaling Jaya</Link>,{' '}
+                <Link href="/old-folks-home-in-klang" className="text-[#2c88a2] font-semibold hover:underline">Klang</Link>,{' '}
+                <Link href="/old-folks-home-in-kajang" className="text-[#2c88a2] font-semibold hover:underline">Kajang</Link>,{' '}
+                <Link href="/old-folks-home-in-puchong" className="text-[#2c88a2] font-semibold hover:underline">Puchong</Link> and{' '}
+                <Link href="/old-folks-home-in-johor-bahru" className="text-[#2c88a2] font-semibold hover:underline">Johor Bahru</Link>.</>}
+              zh={<>正在寻找附近的老人院？了解我们位于
+                <Link href="/zh/old-folks-home-in-petaling-jaya" className="text-[#2c88a2] font-semibold hover:underline">八打灵再也</Link>、
+                <Link href="/zh/old-folks-home-in-klang" className="text-[#2c88a2] font-semibold hover:underline">巴生</Link>、
+                <Link href="/zh/old-folks-home-in-kajang" className="text-[#2c88a2] font-semibold hover:underline">加影</Link>、
+                <Link href="/zh/old-folks-home-in-puchong" className="text-[#2c88a2] font-semibold hover:underline">蒲种</Link>及
+                <Link href="/zh/old-folks-home-in-johor-bahru" className="text-[#2c88a2] font-semibold hover:underline">新山</Link>的老人院的日常生活、膳食与探访时间。</>}
+            />
+          </p>
         </div>
       </section>
 

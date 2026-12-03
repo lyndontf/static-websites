@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Elderly Care in Bukit Jalil",
   description:
-    'Looking for elderly care near Bukit Jalil? Genesis Life Care Puchong, at Taman Perindustrian Puchong, offers 24/7 nursing care, dementia programmes, stroke rehab & on-site doctor. Book a visit.',
+    'Elderly care near Bukit Jalil at Genesis Life Care Puchong: 24/7 nursing care, dementia programmes and stroke rehab. Book a visit.',
   openGraph: {
     title: 'Elderly Care Near Bukit Jalil - Genesis Life Care Puchong',
     description:

@@ -80,6 +80,13 @@ const nextConfig = {
         ['/stroke-rehabilitation-kajang', '/stroke-rehabilitation-in-kajang'],
         ['/dementia-care-centre-klang', '/dementia-care-in-klang'],
         ['/companion-care', '/home-care'],
+        // The other centres use /nursing-home-in-<town>; Kajang's page is /nursing-home-kajang, so the natural address answered 404 (3 Dec 2026).
+        ['/nursing-home-in-kajang', '/nursing-home-kajang'],
+        // Near-miss SEO (3 Dec 2026): the legacy /old-folks-home address goes to the locations page, which links every old
+        // folks home page (it was a genesiscare WordPress address, so the old shared rule to /our-services is gone); the cost blog
+        // post duplicated the cost guide, so it now points there.
+        ['/old-folks-home', '/our-locations'],
+        ['/blog/nursing-home-cost-in-malaysia', '/nursing-home-cost-malaysia'],
         // Chinese pages moved from /zh-<page> to /zh/<page>; the old addresses still get visits and answered 404 (Ubersuggest, Dec 2026).
         ['/zh-:slug', '/zh/:slug'],
         // WordPress sitemap names
@@ -128,8 +135,6 @@ const nextConfig = {
       { source: '/old-folks-home-kajang/', destination: '/old-folks-home-in-kajang', permanent: true },
       { source: '/old-folks-home-near-me', destination: '/our-locations', permanent: true },
       { source: '/old-folks-home-near-me/', destination: '/our-locations', permanent: true },
-      { source: '/old-folks-home', destination: '/our-services', permanent: true },
-      { source: '/old-folks-home/', destination: '/our-services', permanent: true },
 
       // Stroke rehab (old slug → new)
       { source: '/stroke-rehabilitation-klang', destination: '/stroke-rehabilitation-in-klang', permanent: true },

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Elderly Care in Selangor",
   description:
-    'Looking for elderly care in Selangor? Genesis Life Care operates 4 nursing homes across the Klang Valley — Petaling Jaya, Klang, Kajang & Puchong. 24/7 nursing, dementia care, stroke rehab. Book a visit.',
+    'Elderly care in Selangor at 4 Genesis Life Care nursing homes: Petaling Jaya, Klang, Kajang and Puchong. 24/7 nursing, dementia care and stroke rehab.',
   openGraph: {
     title: 'Elderly Care in Selangor - Genesis Life Care Nursing Homes',
     description:

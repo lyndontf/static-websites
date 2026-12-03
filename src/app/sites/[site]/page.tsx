@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<SiteParams>
     return {
       title: { absolute: 'Nursing Home & Elderly Care in Malaysia | Genesis Life Care' },
       description:
-        '5 JKM-registered Genesis Life Care nursing homes across Klang Valley & Johor Bahru. 24/7 nursing, dementia & stroke care. Book a visit.',
+        '5 JKM-registered nursing homes and elderly care centres in PJ, Klang, Kajang, Puchong & Johor Bahru. 24/7 nursing, dementia and stroke care. Book a visit.',
       alternates: {
         canonical: 'https://genesiscare.com.my/',
       },
@@ -688,7 +688,7 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
                 Innovation in Aged Care
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-5 leading-tight">
-                Malaysia&apos;s First AI-Powered Care Facility
+                AI-Powered Care, Backed by Our Nurses
               </h2>
               <p className="text-gray-500 text-lg leading-relaxed">
                 Genesis Life Care is pioneering the use of artificial intelligence in Malaysia&apos;s aged care sector. Our proprietary technology platform harnesses AI to deliver safer, more comprehensive, and more affordable care — setting a new standard for what families can expect from a nursing home.

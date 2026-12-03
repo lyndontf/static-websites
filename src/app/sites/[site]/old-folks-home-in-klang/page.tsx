@@ -11,9 +11,9 @@ export const metadata: Metadata = {
       'x-default': 'https://genesiscare.com.my/old-folks-home-in-klang',
     },
   },
-  title: "Old Folks Home in Klang",
+  title: "Old Folks Home in Klang, 24/7 Nursing",
   description:
-    'Trusted old folks home in Klang since 2018. Genesis Life Care offers 24/7 nursing, dementia care, rehabilitation & nutritious meals. Affordable rates. Book a visit.',
+    'Old folks home in Klang since 2018, with 24/7 nursing, dementia care, rehab and daily activities. Fees from RM2,500/month. Book a free visit today.',
 };
 
 export const revalidate = 60;

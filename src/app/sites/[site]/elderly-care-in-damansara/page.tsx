@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   title: "Elderly Care in Damansara",
   description:
-    'Looking for elderly care near Damansara? Genesis Life Care Petaling Jaya, at PJS 1, offers 24/7 nursing care, dementia programmes, stroke rehab & on-site doctor. Book a visit.',
+    'Elderly care near Damansara at Genesis Life Care Petaling Jaya (PJS 1): 24/7 nursing care, dementia programmes and stroke rehab. Book a visit.',
   openGraph: {
     title: 'Elderly Care Near Damansara - Genesis Life Care PJ',
     description:
