@@ -8,7 +8,7 @@ const WA_MESSAGES = {
   en: [
     'Hello, this is Dr. Phang from Genesis. How can I help you?',
     'Would you like to schedule a no-obligations visit?',
-    'Did you know we have full-time doctors overseeing each centre?',
+    'Did you know our doctors conduct weekly consultations at every centre?',
     'Fees start from RM2,500/month — transparent pricing, no hidden fees.',
     "We're JKM registered and an AGECOPE member. Want to know more?",
     'Urgent cases can often be admitted within 24–48 hours.',
@@ -16,7 +16,7 @@ const WA_MESSAGES = {
   zh: [
     '您好，我是Genesis的庞医生，有什么可以帮您的吗？',
     '您想预约一次参观吗？',
-    '您知道吗？我们每间中心都有全职医生驻守。',
+    '您知道吗？我们的医生每周到访每间中心。',
     '收费每月低至RM2,500起 — 价格透明，无隐藏费用。',
     '我们已在JKM注册，并为AGECOPE会员。想了解更多吗？',
     '紧急情况通常可在24至48小时内安排入住。',

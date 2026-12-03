@@ -88,7 +88,7 @@ const faqs = [
   },
   {
     q: 'What services are available for elderly residents from Shah Alam?',
-    a: 'Our Klang centre provides elderly nursing care, dementia and memory care, stroke rehabilitation, palliative care, post-operative recovery, and senior daycare programmes. All services include on-site doctor consultations.',
+    a: 'Our Klang centre provides elderly nursing care, dementia and memory care, stroke rehabilitation, palliative care, post-operative recovery, and senior daycare programmes. Every centre has weekly doctor visits and 24/7 nursing.',
   },
   {
     q: 'Can I visit the nursing home near Shah Alam before committing?',
@@ -100,7 +100,7 @@ const faqs = [
   },
   {
     q: 'What makes Genesis Life Care different from other nursing homes near Shah Alam?',
-    a: 'Genesis Life Care stands out with our on-site doctor, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. Our Klang centre has 120+ beds and has a Google rating of ' + GOOGLE_RATINGS.klang.rating + ' from ' + GOOGLE_RATINGS.klang.reviews + ' reviews.',
+    a: 'Genesis Life Care stands out with weekly doctor visits, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. Our Klang centre has 120+ beds and has a Google rating of ' + GOOGLE_RATINGS.klang.rating + ' from ' + GOOGLE_RATINGS.klang.reviews + ' reviews.',
   },
 ];
 
@@ -116,7 +116,7 @@ const faqsZh = [
   },
   {
     q: '莎阿南居民可以获得哪些服务？',
-    a: '我们的Klang中心提供老年人护理、失智症和记忆护理、中风康复、姑息治疗、术后恢复和老年人日间护理计划。所有服务都包括现场医生咨询。',
+    a: '我们的Klang中心提供老年人护理、失智症和记忆护理、中风康复、姑息治疗、术后恢复和老年人日间护理计划。每间中心均有每周医生到访及24小时护理。',
   },
   {
     q: '在承诺之前，我可以参观莎阿南附近的养老院吗？',
@@ -128,7 +128,7 @@ const faqsZh = [
   },
   {
     q: 'Genesis Life Care与莎阿南附近的其他养老院有什么不同？',
-    a: 'Genesis Life Care以我们的现场医生、心理学家主导的失智症计划、专业物理治疗团队和实惠的收费而脱颖而出。我们的Klang中心拥有120多张床位，Google评分' + GOOGLE_RATINGS.klang.rating + '，来自' + GOOGLE_RATINGS.klang.reviews + '条评价。',
+    a: 'Genesis Life Care以每周医生到访、心理学家主导的失智症计划、专业物理治疗团队和实惠的收费而脱颖而出。我们的Klang中心拥有120多张床位，Google评分' + GOOGLE_RATINGS.klang.rating + '，来自' + GOOGLE_RATINGS.klang.reviews + '条评价。',
   },
 ];
 
@@ -225,9 +225,9 @@ export function ElderlyCareShahAlamContent({ locale = 'en' }: { locale?: 'en' | 
               <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
                 <Bilingual
                   en={<>Families in Shah Alam trust Genesis Life Care for quality nursing home
-                  services. Our centre on Jalan Istana, Klang offers 24/7 nursing, on-site doctor consultations, dementia care,
+                  services. Our centre on Jalan Istana, Klang offers 24/7 nursing, weekly doctor visits, dementia care,
                   and comprehensive rehabilitation.</>}
-                  zh={<>莎阿南的家庭信赖Genesis Life Care提供优质的养老院服务。我们位于Klang的Jalan Istana的中心提供24/7护理、现场医生咨询、失智症护理以及全面的康复服务。</>}
+                  zh={<>莎阿南的家庭信赖Genesis Life Care提供优质的养老院服务。我们位于Klang的Jalan Istana的中心提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
                 />
               </p>
 
@@ -300,10 +300,10 @@ export function ElderlyCareShahAlamContent({ locale = 'en' }: { locale?: 'en' | 
               <p>
                 <Bilingual
                   en={<>Genesis Life Care Klang is the nearest Genesis centre to Shah Alam — located at
-                  Jalan Istana, Klang. Our facility provides 24-hour nursing care, weekly on-site doctor
-                  consultations, psychologist-led dementia programmes, and a full rehabilitation
+                  Jalan Istana, Klang. Our facility provides 24-hour nursing care, weekly doctor
+                  visits, psychologist-led dementia programmes, and a full rehabilitation
                   department with physiotherapy and occupational therapy.</>}
-                  zh="Genesis Life Care Klang是距离莎阿南最近的Genesis中心——位于Klang Jalan Istana。我们的设施提供24小时护理服务、每周现场医生诊疗、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
+                  zh="Genesis Life Care Klang是距离莎阿南最近的Genesis中心——位于Klang Jalan Istana。我们的设施提供24小时护理服务、每周医生到访、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
                 />
               </p>
               <p>

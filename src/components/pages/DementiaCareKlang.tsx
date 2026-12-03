@@ -123,7 +123,7 @@ const faqs = [
   },
   {
     q: 'How does Genesis Life Care approach dementia care in Klang?',
-    a: 'Genesis Life Care employs a psychologist-led approach to dementia care at our Klang centre. Our programmes are designed and supervised by qualified psychologists who create structured cognitive stimulation activities. Combined with 24/7 nursing care and on-site doctor consultations, we provide holistic dementia support.',
+    a: 'Genesis Life Care employs a psychologist-led approach to dementia care at our Klang centre. Our programmes are designed and supervised by qualified psychologists who create structured cognitive stimulation activities. Combined with 24/7 nursing care and weekly doctor visits, we provide holistic dementia support.',
   },
   {
     q: 'What are the early signs of dementia I should look for?',
@@ -151,7 +151,7 @@ const faqsZh = [
   },
   {
     q: 'Genesis Life Care如何在Klang进行痴呆症护理？',
-    a: 'Genesis Life Care在我们的Klang中心采用心理学家主导的痴呆症护理方法。我们的计划由合格的心理学家设计和监督，他们创建结构化的认知刺激活动。结合全天候护理和现场医生咨询，我们提供整体痴呆症支持。',
+    a: 'Genesis Life Care在我们的Klang中心采用心理学家主导的痴呆症护理方法。我们的计划由合格的心理学家设计和监督，他们创建结构化的认知刺激活动。结合全天候护理和每周医生到访，我们提供整体痴呆症支持。',
   },
   {
     q: '我应该寻找哪些早期痴呆症迹象？',
@@ -339,9 +339,9 @@ export function DementiaCareKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
               </p>
               <p>
                 <Bilingual
-                  en={<>At Genesis Life Care Klang — our original centre established in 2018 — our approach to dementia care is led by qualified psychologists who design structured cognitive stimulation programmes. Combined with 24-hour nursing care, on-site doctor consultations, and a safe environment, we help residents maintain their dignity and quality of life. Learn more about our{' '}
+                  en={<>At Genesis Life Care Klang — our original centre established in 2018 — our approach to dementia care is led by qualified psychologists who design structured cognitive stimulation programmes. Combined with 24-hour nursing care, weekly doctor visits, and a safe environment, we help residents maintain their dignity and quality of life. Learn more about our{' '}
                     <Link href="/dementia-care" className="text-primary font-semibold hover:underline">dementia care approach</Link>.</>}
-                  zh={<>在巴生Genesis Life Care——我们于2018年成立的首间中心——我们的痴呆症护理方针由合格心理学家主导，设计结构化的认知刺激计划。配合24小时护理服务、驻场医生会诊以及安全的环境，我们协助居民维持尊严与生活品质。了解更多我们的{' '}
+                  zh={<>在巴生Genesis Life Care——我们于2018年成立的首间中心——我们的痴呆症护理方针由合格心理学家主导，设计结构化的认知刺激计划。配合24小时护理服务、每周医生到访以及安全的环境，我们协助居民维持尊严与生活品质。了解更多我们的{' '}
                     <Link href="/dementia-care" className="text-primary font-semibold hover:underline">痴呆症护理方针</Link>。</>}
                 />
               </p>

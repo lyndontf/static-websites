@@ -334,8 +334,8 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
                   <Bilingual
-                    en="Finding the right old folks home for your loved one is one of the most important decisions a family can make. Our Petaling Jaya centre, located on Petaling Utama Ave, PJS 1, is our flagship facility — purpose-built to provide the highest standard of elderly care in the Klang Valley."
-                    zh="为亲人找到合适的老年人之家，是家庭需要做出的最重要决定之一。我们位于Petaling Utama Ave、PJS 1的八打灵再也中心是我们的旗舰设施——专为在巴生谷提供最高水准的乐龄护理而设。"
+                    en="Finding the right old folks home for your loved one is one of the most important decisions a family can make. Our Petaling Jaya centre, located on Petaling Utama Ave, PJS 1, is our flagship facility — purpose-built for elderly care in the Klang Valley."
+                    zh="为亲人找到合适的老年人之家，是家庭需要做出的最重要决定之一。我们位于Petaling Utama Ave、PJS 1的八打灵再也中心是我们的旗舰设施——专为巴生谷的乐龄护理而设。"
                   />
                 </p>
                 <p>
