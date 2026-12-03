@@ -80,6 +80,8 @@ const nextConfig = {
         ['/stroke-rehabilitation-kajang', '/stroke-rehabilitation-in-kajang'],
         ['/dementia-care-centre-klang', '/dementia-care-in-klang'],
         ['/companion-care', '/home-care'],
+        // Chinese pages moved from /zh-<page> to /zh/<page>; the old addresses still get visits and answered 404 (Ubersuggest, Dec 2026).
+        ['/zh-:slug', '/zh/:slug'],
         // WordPress sitemap names
         ['/sitemap_index.xml', '/sitemap.xml'],
         ['/sitemap-index.xml', '/sitemap.xml'],
