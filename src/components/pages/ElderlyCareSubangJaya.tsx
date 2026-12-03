@@ -109,7 +109,7 @@ const faqs = [
   },
   {
     q: 'What services are available for elderly residents from Subang Jaya?',
-    a: 'Both our nearby centres provide elderly nursing care, dementia and memory care, stroke rehabilitation, palliative care, post-operative recovery, and senior daycare programmes. All services include on-site doctor consultations.',
+    a: 'Both our nearby centres provide elderly nursing care, dementia and memory care, stroke rehabilitation, palliative care, post-operative recovery, and senior daycare programmes. Every centre has weekly doctor visits and 24/7 nursing.',
   },
   {
     q: 'Can I visit the nursing homes near Subang Jaya before committing?',
@@ -117,7 +117,7 @@ const faqs = [
   },
   {
     q: 'What makes Genesis Life Care different from other nursing homes near Subang Jaya?',
-    a: 'Genesis Life Care stands out with our on-site doctor, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. Our PJ centre has a Google rating of ' + GOOGLE_RATINGS.pj.rating + ' from ' + GOOGLE_RATINGS.pj.reviews + ' reviews and our Puchong centre ' + GOOGLE_RATINGS.puchong.rating + ' from ' + GOOGLE_RATINGS.puchong.reviews + ' reviews.',
+    a: 'Genesis Life Care stands out with weekly doctor visits, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. Our PJ centre has a Google rating of ' + GOOGLE_RATINGS.pj.rating + ' from ' + GOOGLE_RATINGS.pj.reviews + ' reviews and our Puchong centre ' + GOOGLE_RATINGS.puchong.rating + ' from ' + GOOGLE_RATINGS.puchong.reviews + ' reviews.',
   },
 ];
 
@@ -137,7 +137,7 @@ const faqsZh = [
   },
   {
     q: '梳邦再也居民可以获得哪些服务？',
-    a: '我们附近的两间中心都提供老年人护理、失智症和记忆护理、中风康复、姑息治疗、术后恢复和老年人日间护理计划。所有服务都包括现场医生咨询。',
+    a: '我们附近的两间中心都提供老年人护理、失智症和记忆护理、中风康复、姑息治疗、术后恢复和老年人日间护理计划。每间中心均有每周医生到访及24小时护理。',
   },
   {
     q: '在承诺之前，我可以参观梳邦再也附近的养老院吗？',
@@ -145,7 +145,7 @@ const faqsZh = [
   },
   {
     q: 'Genesis Life Care与梳邦再也附近的其他养老院有什么不同？',
-    a: 'Genesis Life Care以我们的现场医生、心理学家主导的失智症计划、专业物理治疗团队和实惠的收费而脱颖而出。我们的PJ中心Google评分' + GOOGLE_RATINGS.pj.rating + '（' + GOOGLE_RATINGS.pj.reviews + '条评价），Puchong中心Google评分' + GOOGLE_RATINGS.puchong.rating + '（' + GOOGLE_RATINGS.puchong.reviews + '条评价）。',
+    a: 'Genesis Life Care以每周医生到访、心理学家主导的失智症计划、专业物理治疗团队和实惠的收费而脱颖而出。我们的PJ中心Google评分' + GOOGLE_RATINGS.pj.rating + '（' + GOOGLE_RATINGS.pj.reviews + '条评价），Puchong中心Google评分' + GOOGLE_RATINGS.puchong.rating + '（' + GOOGLE_RATINGS.puchong.reviews + '条评价）。',
   },
 ];
 
@@ -263,9 +263,9 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
                 <Bilingual
                   en={<>Families in Subang Jaya trust Genesis Life Care for quality nursing home
                   services. We have two centres nearby — Puchong and
-                  Petaling Jaya (PJS 1) — offering 24/7 nursing, on-site doctor
-                  consultations, dementia care, and comprehensive rehabilitation.</>}
-                  zh={<>梳邦再也的家庭信赖Genesis Life Care提供优质的养老院服务。我们附近有两间中心——Puchong和Petaling Jaya（PJS 1）——提供24/7护理、现场医生咨询、失智症护理以及全面的康复服务。</>}
+                  Petaling Jaya (PJS 1) — offering 24/7 nursing, weekly doctor
+                  visits, dementia care, and comprehensive rehabilitation.</>}
+                  zh={<>梳邦再也的家庭信赖Genesis Life Care提供优质的养老院服务。我们附近有两间中心——Puchong和Petaling Jaya（PJS 1）——提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
                 />
               </p>
 
@@ -340,10 +340,10 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
                   en={<>Genesis Life Care has two centres conveniently located near Subang Jaya. Our Puchong
                   centre at Taman Perindustrian Puchong (TPP) is one, while
                   our Petaling Jaya centre at PJS 1 is the other. Both facilities
-                  provide 24-hour nursing care, weekly on-site doctor consultations, psychologist-led
+                  provide 24-hour nursing care, weekly doctor visits, psychologist-led
                   dementia programmes, and full rehabilitation departments with physiotherapy and
                   occupational therapy.</>}
-                  zh="Genesis Life Care在梳邦再也附近设有两间交通便利的中心。我们位于Taman Perindustrian Puchong（TPP）的Puchong中心是其一，位于PJS 1的Petaling Jaya中心是其二。两间设施均提供24小时护理服务、每周现场医生诊疗、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
+                  zh="Genesis Life Care在梳邦再也附近设有两间交通便利的中心。我们位于Taman Perindustrian Puchong（TPP）的Puchong中心是其一，位于PJS 1的Petaling Jaya中心是其二。两间设施均提供24小时护理服务、每周医生到访、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
                 />
               </p>
               <p>

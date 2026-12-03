@@ -334,8 +334,8 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
                   <Bilingual
-                    en="Genesis Life Care Johor Bahru is our first centre outside the Klang Valley, bringing the same trusted care standards that families across Malaysia have come to rely on to the southern region. Located at Holiday Plaza on Jalan Dato Sulaiman, a well-known landmark in central Johor Bahru, our centre is purpose-built to provide the highest standard of elderly care."
-                    zh="Genesis Life Care新山中心是我们在巴生谷以外设立的第一间中心，将马来西亚各地家庭所信赖的护理水准延伸至南部地区。中心坐落于新山市中心著名地标——Jalan Dato Sulaiman的Holiday Plaza，专为提供最高水准的乐龄护理而设。"
+                    en="Genesis Life Care Johor Bahru is our first centre outside the Klang Valley, bringing the same trusted care standards that families across Malaysia have come to rely on to the southern region. Located at Holiday Plaza on Jalan Dato Sulaiman, a well-known landmark in central Johor Bahru, our centre is purpose-built for elderly care."
+                    zh="Genesis Life Care新山中心是我们在巴生谷以外设立的第一间中心，将马来西亚各地家庭所信赖的护理水准延伸至南部地区。中心坐落于新山市中心著名地标——Jalan Dato Sulaiman的Holiday Plaza，专为乐龄护理而设。"
                   />
                 </p>
                 <p>

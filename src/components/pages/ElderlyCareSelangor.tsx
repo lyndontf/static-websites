@@ -136,7 +136,7 @@ const servicesZh = [
 const faqs = [
   {
     q: 'How many Genesis Life Care centres are there in Selangor?',
-    a: 'Genesis Life Care operates 4 centres across Selangor — in Petaling Jaya (PJS 1), Klang, Kajang, and Puchong. Each centre provides 24/7 nursing care, dementia programmes, stroke rehabilitation, and on-site doctor consultations.',
+    a: 'Genesis Life Care operates 4 centres across Selangor — in Petaling Jaya (PJS 1), Klang, Kajang, and Puchong. Each centre provides 24/7 nursing care, dementia programmes, stroke rehabilitation, and weekly doctor visits.',
   },
   {
     q: 'Which is the best nursing home in Selangor?',
@@ -166,7 +166,7 @@ const faqs = [
 const faqsZh = [
   {
     q: '雪兰莪有多少间Genesis Life Care中心？',
-    a: 'Genesis Life Care在雪兰莪运营4间中心——位于Petaling Jaya（PJS 1）、Klang、Kajang和Puchong。每间中心提供24/7护理、失智症计划、中风康复和现场医生咨询。',
+    a: 'Genesis Life Care在雪兰莪运营4间中心——位于Petaling Jaya（PJS 1）、Klang、Kajang和Puchong。每间中心提供24/7护理、失智症计划、中风康复和每周医生到访。',
   },
   {
     q: '雪兰莪最好的养老院是哪一间？',
@@ -284,9 +284,9 @@ export function ElderlyCareSelangorContent({ locale = 'en' }: { locale?: 'en' | 
                 <Bilingual
                   en={<>Genesis Life Care operates 4 professional nursing homes across Selangor&apos;s
                   Klang Valley — in Petaling Jaya, Klang, Kajang, and Puchong. Each centre
-                  offers 24/7 nursing, on-site doctor consultations, dementia care, and
+                  offers 24/7 nursing, weekly doctor visits, dementia care, and
                   comprehensive rehabilitation services.</>}
-                  zh="Genesis Life Care在雪兰莪巴生谷设有4间专业养老院——分别位于Petaling Jaya、Klang、Kajang及Puchong。每间中心均提供24/7护理、现场医生咨询、失智症护理以及全面的康复服务。"
+                  zh="Genesis Life Care在雪兰莪巴生谷设有4间专业养老院——分别位于Petaling Jaya、Klang、Kajang及Puchong。每间中心均提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。"
                 />
               </p>
 
@@ -363,9 +363,9 @@ export function ElderlyCareSelangorContent({ locale = 'en' }: { locale?: 'en' | 
                   to ensure families in Selangor always have a quality nursing home within
                   reach. Whether you are in Petaling Jaya, Klang, Kajang, or Puchong, there
                   is a Genesis centre near you — each offering 24-hour nursing care, weekly
-                  on-site doctor consultations, psychologist-led dementia programmes, and a
+                  weekly doctor visits, psychologist-led dementia programmes, and a
                   full rehabilitation department.</>}
-                  zh="Genesis Life Care在巴生谷策略性地设有4间中心，确保雪兰莪各地家庭随时都能就近找到优质养老院。无论您身处Petaling Jaya、Klang、Kajang或Puchong，附近都有一间Genesis中心——每间均提供24小时护理服务、每周现场医生诊疗、心理学家主导的失智症护理计划，以及完整的康复部门。"
+                  zh="Genesis Life Care在巴生谷策略性地设有4间中心，确保雪兰莪各地家庭随时都能就近找到优质养老院。无论您身处Petaling Jaya、Klang、Kajang或Puchong，附近都有一间Genesis中心——每间均提供24小时护理服务、每周医生到访、心理学家主导的失智症护理计划，以及完整的康复部门。"
                 />
               </p>
               <p>

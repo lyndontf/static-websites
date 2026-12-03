@@ -482,8 +482,8 @@ export function OurServicesContent({ locale = 'en' }: { locale?: 'en' | 'zh' } =
               {
                 title: 'Qualified Medical Staff',
                 titleZh: '专业医疗人员',
-                desc: 'On-site doctors, registered nurses, physiotherapists, and psychologists across all centres.',
-                descZh: '所有中心均配备驻场医生、注册护士、物理治疗师与心理学家。',
+                desc: 'Weekly doctor visits, 24/7 registered nurses, physiotherapists and psychologists across all centres.',
+                descZh: '所有中心均有每周医生到访，并配备24小时注册护士、物理治疗师与心理学家。',
                 icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
               },
               {

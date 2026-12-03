@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   // Root layout wraps this in `%s | ${siteName}` automatically — no manual suffix.
   title: '白沙罗附近的老年人护理',
   description:
-    '白沙罗附近的老年人护理，Genesis Life Care Petaling Jaya中心位于PJS 1，八打灵再也。提供24/7护理、现场医生咨询、失智症护理及全面康复服务。立即预约参观。',
+    '白沙罗附近的老年人护理，Genesis Life Care Petaling Jaya中心位于PJS 1，八打灵再也。提供24/7护理、每周医生到访、失智症护理及全面康复服务。立即预约参观。',
   alternates: {
     canonical: 'https://genesiscare.com.my/zh/elderly-care-in-damansara',
     languages: {

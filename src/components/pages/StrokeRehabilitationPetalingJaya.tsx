@@ -353,12 +353,12 @@ export function StrokeRehabilitationPetalingJayaContent({ locale = 'en' }: { loc
               <p>
                 <Bilingual
                   en={<>Located at PJS 1, our Petaling Jaya centre offers 24-hour nursing care,
-                  on-site doctor consultations, and a dedicated rehabilitation department. Whether
+                  weekly doctor visits, and a dedicated rehabilitation department. Whether
                   your loved one is in the early stages of post-stroke recovery or needs ongoing
                   rehabilitation, Genesis Life Care provides a safe and supportive environment.
                   We have a Google rating of {centre.rating} from {centre.reviews} reviews
                   from families across the Klang Valley.</>}
-                  zh={<>我们位于PJS 1的八打灵再也中心提供24小时护理服务、驻场医生会诊及专属康复部门。无论您的至亲正处于中风康复的早期阶段，或需要持续的康复治疗，Genesis Life Care都能提供安全且具支持性的环境。我们Google评分为{centre.rating}，共获得来自巴生谷各地超过{centre.reviews}则家庭好评。</>}
+                  zh={<>我们位于PJS 1的八打灵再也中心提供24小时护理服务、每周医生到访及专属康复部门。无论您的至亲正处于中风康复的早期阶段，或需要持续的康复治疗，Genesis Life Care都能提供安全且具支持性的环境。我们Google评分为{centre.rating}，共获得来自巴生谷各地超过{centre.reviews}则家庭好评。</>}
                 />
               </p>
             </div>
