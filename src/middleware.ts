@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isCentreOnlyPath } from '@/lib/centre-only-paths';
 import { CONTACT_BLOCKED_COUNTRIES } from '@/lib/blocked-countries';
 import siteDomains from '@/generated/site-domains.json';
 
@@ -20,6 +21,9 @@ for (const [host, slug] of Object.entries(CANONICAL_HOST_TO_SITE)) {
   DOMAIN_TO_SITE['www.' + host] = slug;
   WWW_TO_CANONICAL['www.' + host] = host;
 }
+
+// Where the centre-only pages live (genesiscare.com.my).
+const CENTRE_ORIGIN = 'https://' + (Object.keys(CANONICAL_HOST_TO_SITE).find((h) => CANONICAL_HOST_TO_SITE[h] === 'centre') || 'genesiscare.com.my');
 
 // Path prefix to site slug mapping (for shared-domain hosting / dev)
 const PATH_TO_SITE: Record<string, string> = {
@@ -100,6 +104,14 @@ export function middleware(request: NextRequest) {
     const target = request.nextUrl.clone();
     target.pathname = sitePath;
     return NextResponse.redirect(target, 308);
+  }
+
+  // genesiscare.com.my's hand-built pages (src/lib/centre-only-paths.ts) exist on every domain, because the route tree is
+  // shared. On another site's own domain they would show that site's name around the care centres' content, so they go
+  // (permanently, query string kept) to the same address on genesiscare.com.my. Preview hosts and localhost keep them.
+  const domainSite = DOMAIN_TO_SITE[hostname];
+  if (domainSite && domainSite !== 'centre' && isCentreOnlyPath(sitePath)) {
+    return NextResponse.redirect(CENTRE_ORIGIN + sitePath + request.nextUrl.search, 308);
   }
 
   // The /sites/<slug>/... tree is internal. A visitor must never reach it by typing the URL, or the

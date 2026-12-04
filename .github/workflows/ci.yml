@@ -32,5 +32,6 @@ jobs:
       - run: node scripts/test-site-schema.mjs
       - run: node scripts/test-seo.mjs
       - run: node scripts/test-centre-redirects.mjs
+      - run: node scripts/test-centre-only-paths.mjs
       - run: npx tsc --noEmit
       - run: npx next lint
