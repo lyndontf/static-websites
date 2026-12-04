@@ -253,7 +253,7 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
     description:
       'Genesis Life Care operates 5 nursing homes across Malaysia, providing 24/7 professional nursing care, dementia care, stroke rehabilitation, and post-operative recovery services.',
     telephone: settings?.contact_phone || '+6019-325 0457',
-    email: settings?.contact_email || 'enquiries@genesiscare.com.my',
+    email: settings?.contact_email || 'hello@genesiscare.com.my',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '3, Jalan Istana, Kawasan 1',
@@ -379,7 +379,7 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
             </div>
 
             {/* Right — Quick enquiry card */}
-            <QuickEnquiryCard email={settings?.contact_email || 'enquiries@genesiscare.com.my'} />
+            <QuickEnquiryCard email={settings?.contact_email || 'hello@genesiscare.com.my'} />
           </div>
         </div>
       </section>

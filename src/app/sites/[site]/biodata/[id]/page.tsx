@@ -18,7 +18,7 @@ export function generateStaticParams() {
 // ─── Helpers ───
 
 const PHONE = '60193250457'; // GLC Hire enquiry WhatsApp
-const EMAIL = 'enquiries@genesiscare.com.my';
+const EMAIL = 'hello@genesiscare.com.my';
 
 function titleCase(s: string): string {
   return s
