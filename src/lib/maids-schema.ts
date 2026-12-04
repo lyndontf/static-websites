@@ -78,7 +78,7 @@ export function faqPairs(content: any[]): { question: string; answer: string }[]
       flush();
       const text = blockText(b);
       const level = Number(b.level || 2);
-      if (level >= 2 && text.endsWith('?')) current = { question: text, answer: [] };
+      if (level >= 2 && /[?？]$/.test(text)) current = { question: text, answer: [] };
     } else if (current && (b?.type === 'paragraph' || b?.type === 'html')) {
       const t = blockText(b);
       if (t) current.answer.push(t);
@@ -88,23 +88,31 @@ export function faqPairs(content: any[]): { question: string; answer: string }[]
   return pairs;
 }
 
-/** Page-level markup: breadcrumbs for every page, Article for guides, FAQPage for the FAQ. */
-export function maidsPageJsonLd(page: {
-  slug: string;
-  title: string;
-  meta_description?: string | null;
-  published_at?: string | null;
-  updated_at?: string | null;
-  content: any[];
-}): Json[] {
-  const url = `${MAIDS_BASE_URL}/${page.slug}`;
+/**
+ * Page-level markup: breadcrumbs for every page, Article for guides, FAQPage for the FAQ. With `lang: 'zh'` the markup
+ * describes the page's Chinese address (/zh/<slug>): pass the Chinese title, lead line and content in `page`.
+ */
+export function maidsPageJsonLd(
+  page: {
+    slug: string;
+    title: string;
+    meta_description?: string | null;
+    published_at?: string | null;
+    updated_at?: string | null;
+    content: any[];
+  },
+  lang: 'en' | 'zh' = 'en',
+): Json[] {
+  const zh = lang === 'zh';
+  const home = zh ? `${MAIDS_BASE_URL}/zh` : MAIDS_BASE_URL;
+  const url = zh ? `${MAIDS_BASE_URL}/zh/${page.slug}` : `${MAIDS_BASE_URL}/${page.slug}`;
   const out: Json[] = [];
 
   out.push({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: MAIDS_BASE_URL },
+      { '@type': 'ListItem', position: 1, name: zh ? '首页' : 'Home', item: home },
       { '@type': 'ListItem', position: 2, name: page.title, item: url },
     ],
   });
@@ -115,7 +123,7 @@ export function maidsPageJsonLd(page: {
       '@type': 'Article',
       headline: page.title,
       description: page.meta_description || undefined,
-      inLanguage: 'en-MY',
+      inLanguage: zh ? 'zh-Hans-MY' : 'en-MY',
       mainEntityOfPage: url,
       datePublished: page.published_at || undefined,
       dateModified: page.updated_at || page.published_at || undefined,

@@ -4,6 +4,8 @@ import { getPageBySlug } from '@/lib/supabase';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import CmsContentPage from '@/components/CmsContentPage';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
+import { hasContentZhUrls, parseSiteParam } from '@/lib/zh-urls';
+import { ContentZhPage, contentZhMetadata, zhSlugFromSegments } from '@/lib/content-zh-page';
 
 // Real, crawlable /zh/<slug> URLs for CMS-driven centre pages (e.g.
 // old-folks-home-in-klang, old-folks-home-in-puchong) — these are NOT the
@@ -18,6 +20,10 @@ import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 //
 // Only single-segment slugs are supported, plus the two-segment legal pages listed in ZH_LEGAL_SLUGS; other deeper paths
 // notFound() rather than guessing.
+//
+// Sites in CONTENT_ZH_SITES (maidsinmalaysia.com, src/lib/zh-urls.ts) are served here too, through
+// src/lib/content-zh-page.tsx: their slugs may be one level deep (/zh/guides/<x>, /zh/faq/<x>), and the
+// site param arrives as "<slug>.zh" so that the root layout writes <html lang="zh-Hans">.
 //
 // A legal page whose content_zh is one 'html' block (the privacy notices published 5 Dec 2026) is a body fragment:
 // it is rendered as it is, inside the site's shared header and footer (which start in Chinese on /zh routes). Its English
@@ -54,7 +60,12 @@ async function resolvePage(siteSlug: string, slugPath: string[] | undefined) {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slugPath, site } = await params;
+  const { slugPath, site: siteParam } = await params;
+  const { site } = parseSiteParam(siteParam);
+  if (hasContentZhUrls(site)) {
+    const slug = zhSlugFromSegments(slugPath);
+    return slug ? contentZhMetadata(site, slug) : { title: 'Page Not Found' };
+  }
   const page = await resolvePage(site, slugPath);
   if (!page) return { title: 'Page Not Found' };
 
@@ -108,7 +119,13 @@ export function generateStaticParams() {
 }
 
 export default async function ZhDynamicPage({ params }: PageProps) {
-  const { slugPath, site } = await params;
+  const { slugPath, site: siteParam } = await params;
+  const { site } = parseSiteParam(siteParam);
+  if (hasContentZhUrls(site)) {
+    const slug = zhSlugFromSegments(slugPath);
+    if (!slug || slug === 'home') notFound();
+    return <ContentZhPage site={site} slug={slug} />;
+  }
   const page = await resolvePage(site, slugPath);
   if (!page) notFound();
 

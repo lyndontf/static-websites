@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { isCentreOnlyPath } from '@/lib/centre-only-paths';
 import { CONTACT_BLOCKED_COUNTRIES } from '@/lib/blocked-countries';
 import siteDomains from '@/generated/site-domains.json';
+import { hasContentZhUrls, isZhPath, toEnPath, toZhPath, zhSiteParam } from '@/lib/zh-urls';
+import { ZH_TWIN_SLUGS } from '@/lib/zh-twins';
 
 // Which host serves which site comes from the CMS (cms_sites + cms_site_settings.website_url), written into
 // src/generated/site-domains.json by scripts/gen-site-domains.mjs at build time. Adding a site is a CMS edit plus a
@@ -91,10 +93,12 @@ export function middleware(request: NextRequest) {
 
   // Strip a path-prefix site marker (e.g. /lcs/features -> /features) when the request came in that way.
   let sitePath = pathname;
+  let pathPrefix = '';
   if (siteSlug) {
     const matchedPrefix = Object.entries(PATH_TO_SITE).find(([, s]) => s === siteSlug)?.[0];
     if (matchedPrefix && (pathname === matchedPrefix || pathname.startsWith(matchedPrefix + '/'))) {
       sitePath = pathname.slice(matchedPrefix.length) || '/';
+      pathPrefix = matchedPrefix;
     }
   }
 
@@ -125,11 +129,36 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Sites whose Chinese pages live at /zh/<slug> (src/lib/zh-urls.ts).
+  let routeSite = effectiveSlug;
+  if (hasContentZhUrls(effectiveSlug)) {
+    const zhPath = isZhPath(sitePath);
+    // The old ?lang=zh / ?lang=en addresses go (permanently) to the page's real address in that language, without the
+    // parameter. A page with no Chinese text sends /zh/<slug> back to the English page (zh/[...slugPath]/page.tsx).
+    const langParam = request.nextUrl.searchParams.get('lang');
+    if (langParam === 'zh' || langParam === 'en') {
+      const target = request.nextUrl.clone();
+      target.searchParams.delete('lang');
+      const path = langParam === 'zh' ? (zhPath ? sitePath : toZhPath(sitePath)) : toEnPath(sitePath);
+      target.pathname = pathPrefix ? (path === '/' ? pathPrefix : pathPrefix + path) : path;
+      return NextResponse.redirect(target, 308);
+    }
+    if (zhPath) {
+      // The centre site's hand-built Chinese pages (src/app/sites/[site]/zh/<twin>) are not this site's pages.
+      const first = sitePath.split('/')[2];
+      if (first && (ZH_TWIN_SLUGS as readonly string[]).includes(first)) {
+        return new NextResponse('Not Found', { status: 404 });
+      }
+      // The ".zh" on the site param is what lets the root layout write <html lang="zh-Hans">.
+      routeSite = zhSiteParam(effectiveSlug);
+    }
+  }
+
   // Every other request is rewritten to the route tree of its own site: /sites/<slug><path>. The site
   // is now part of the route, not a request header, so Next can render each page once and cache it
   // (ISR) instead of rendering it on every request. See src/app/sites/[site]/layout.tsx.
   const url = request.nextUrl.clone();
-  url.pathname = `/sites/${effectiveSlug}${sitePath === '/' ? '' : sitePath}`;
+  url.pathname = `/sites/${routeSite}${sitePath === '/' ? '' : sitePath}`;
   const response = NextResponse.rewrite(url);
   response.headers.set('x-site-slug', effectiveSlug);
   // Written here, on the response, so it reaches every visitor even when the page itself comes from the

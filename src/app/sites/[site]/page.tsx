@@ -9,6 +9,7 @@ import ContentRenderer from '@/components/ContentRenderer';
 import QuickEnquiryCard from '@/components/QuickEnquiryCard';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import { getLanguageAlternates } from '@/lib/seo-alternates';
+import { hasContentZhUrls } from '@/lib/zh-urls';
 import { AgencyCandidates, AgencyEligibility } from '@/components/AgencyHomeSections';
 import { GOOGLE_RATINGS, GOOGLE_GROUP } from '@/data/centres';
 
@@ -77,10 +78,12 @@ export async function generateMetadata({ params }: { params: Promise<SiteParams>
   // Falls back to the site's dedicated share image (or its logo) when the
   // homepage has no featured image of its own, so link previews never go bare.
   const ogImage = page?.featured_image_url || settings?.og_image_url || settings?.logo_url || undefined;
+  // A home page whose Chinese is its content_zh also has the address /zh (src/lib/zh-urls.ts): link both ways.
+  const zhFromContent = hasContentZhUrls(siteSlug) && Array.isArray(page?.content_zh) && page.content_zh.length > 0;
   return {
     title,
     description,
-    alternates: { canonical: baseUrl, languages: await getLanguageAlternates(siteId || undefined, baseUrl, 'home') },
+    alternates: { canonical: baseUrl, languages: await getLanguageAlternates(siteId || undefined, baseUrl, 'home', zhFromContent ? ['zh'] : []) },
     openGraph: {
       title,
       description,

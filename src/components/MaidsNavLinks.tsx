@@ -11,7 +11,8 @@ type Item = { href: string; label: string };
 export default function NavLinks({ items, variant }: { items: Item[]; variant: 'desktop' | 'mobile' }) {
   const path = (useSitePathname() || '/').replace(/^\/maids(?=\/|$)/, '') || '/';
   const links = items.map((n) => {
-    const current = n.href === '/' ? path === '/' : path === n.href || path.startsWith(n.href + '/');
+    // The home page ("/", or "/zh" on the Chinese pages) is current only on itself, not on every page below it.
+    const current = n.href === '/' || n.href === '/zh' ? path === n.href : path === n.href || path.startsWith(n.href + '/');
     return (
       <Link key={n.href} className={variant === 'desktop' ? 'nav__link' : undefined} href={n.href} aria-current={current ? 'page' : undefined}>
         <T>{n.label}</T>

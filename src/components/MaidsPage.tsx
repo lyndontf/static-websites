@@ -5,11 +5,14 @@ import { withMaidsExtras } from '@/lib/maids-extras';
 import { T } from '@/components/MaidsLang';
 import MaidsLangSwitch from '@/components/MaidsLangSwitch';
 import MaidsTitle from '@/components/MaidsTitle';
+import { localizeHref } from '@/lib/zh-urls';
 
 // Page layouts for maidsinmalaysia.com, from the Teal and Sand site template (public/images/maids/maids.css):
 // MaidsPage = the article layout (breadcrumb, hero with photo, contents list, reading column);
 // MaidsHome = the homepage (hero with photo, trust strip, situation cards, then the signed Home content).
 // Both only lay out the CMS blocks; none of the signed wording is written or changed here.
+// On a page's Chinese address (/zh/<slug>, `zhOnly`) only the Chinese is rendered, with links to the Chinese pages; on the
+// English address both are rendered and the visitor's saved language picks one (MaidsLangSwitch).
 
 type Block = { type: string; content?: string; text?: string; level?: number; [k: string]: any };
 
@@ -59,26 +62,27 @@ async function prepareZh(page: any, slug: string, blocksZh: Block[] | undefined)
   return { ...prep, body, lead };
 }
 
-function Breadcrumb({ slug, title, titleZh }: { slug: string; title: string; titleZh?: string }) {
+type Href = (href: string) => string;
+const same: Href = (h) => h;
+
+function Breadcrumb({ slug, title, titleZh, href = same, zhOnly = false }: { slug: string; title: string; titleZh?: string; href?: Href; zhOnly?: boolean }) {
   const section = sectionFor(slug);
   return (
     <nav className="breadcrumb" aria-label="Breadcrumb">
       <ol>
         <li>
-          <Link href="/">
+          <Link href={href('/')}>
             <T>Home</T>
           </Link>
         </li>
         {section ? (
           <li>
-            <Link href={section.href}>
+            <Link href={href(section.href)}>
               <T>{section.label}</T>
             </Link>
           </li>
         ) : null}
-        <li aria-current="page">
-          <MaidsLangSwitch en={title} zh={titleZh} />
-        </li>
+        <li aria-current="page">{zhOnly ? titleZh || title : <MaidsLangSwitch en={title} zh={titleZh} />}</li>
       </ol>
     </nav>
   );
@@ -110,23 +114,56 @@ function PageBody({ toc, body, showToc }: { toc: { id: string; label: string }[]
   );
 }
 
-export default async function MaidsPage({ page, blocks, blocksZh }: { page: any; blocks: Block[]; blocksZh?: Block[] }) {
+/** Links on a Chinese page: the /zh/ address of every page that has Chinese text. */
+const zhHref = (zhSlugs: string[] | undefined): Href => {
+  const set = new Set(zhSlugs || []);
+  return (h) => localizeHref(h, set);
+};
+
+/** Hero heading and lead line. */
+function HeroCopy({ title, lead, cls }: { title: string; lead?: string; cls: string }) {
+  return (
+    <>
+      <h1 className={cls}>{title}</h1>
+      {lead ? <p className="lead">{lead}</p> : null}
+    </>
+  );
+}
+
+export default async function MaidsPage({
+  page,
+  blocks,
+  blocksZh,
+  zhOnly = false,
+  zhSlugs,
+}: {
+  page: any;
+  blocks: Block[];
+  blocksZh?: Block[];
+  /** The page's Chinese address: render the Chinese only (blocksZh is required). */
+  zhOnly?: boolean;
+  /** Slugs of the pages with Chinese text, for the links on a Chinese page. */
+  zhSlugs?: string[];
+}) {
   const slug: string = page.slug || '';
-  const { title, body, toc, words } = prepare(page, await withMaidsExtras(slug, blocks));
   const zh = await prepareZh(page, slug, blocksZh);
+  const only = zhOnly && zh ? zh : null;
+  const { title, body, toc, words } = only || prepare(page, await withMaidsExtras(slug, blocks));
+  const href = only ? zhHref(zhSlugs) : same;
   const section = sectionFor(slug);
   const photo = page.featured_image_url
     ? { src: page.featured_image_url as string, alt: '', pos: undefined as string | undefined }
     : heroPhotoFor(slug);
   const lead: string = page.meta_description || '';
   const showToc = toc.length >= 5 && words >= 700;
+  const zhBody = zh ? <PageBody toc={zh.toc} body={zh.body} showToc={zh.toc.length >= 5 && zh.words >= 300} /> : null;
 
   return (
     <article>
-      <MaidsTitle zh={zh?.title} />
+      {only ? null : <MaidsTitle zh={zh?.title} />}
       <section className="page-hero">
         <div className="container page-hero__inner">
-          <Breadcrumb slug={slug} title={title} titleZh={zh?.title} />
+          <Breadcrumb slug={slug} title={title} titleZh={zh?.title} href={href} zhOnly={!!only} />
           <div className="page-hero__body split split--center">
             <div className="split__main page-hero__copy">
               {section ? (
@@ -134,22 +171,14 @@ export default async function MaidsPage({ page, blocks, blocksZh }: { page: any;
                   <T>{section.label === 'FAQ' ? 'Questions answered' : 'Step by step'}</T>
                 </span>
               ) : null}
-              <MaidsLangSwitch
-                en={
-                  <>
-                    <h1 className="h1">{title}</h1>
-                    {lead ? <p className="lead">{lead}</p> : null}
-                  </>
-                }
-                zh={
-                  zh ? (
-                    <>
-                      <h1 className="h1">{zh.title}</h1>
-                      {zh.lead ? <p className="lead">{zh.lead}</p> : null}
-                    </>
-                  ) : null
-                }
-              />
+              {only ? (
+                <HeroCopy title={only.title} lead={only.lead} cls="h1" />
+              ) : (
+                <MaidsLangSwitch
+                  en={<HeroCopy title={title} lead={lead} cls="h1" />}
+                  zh={zh ? <HeroCopy title={zh.title} lead={zh.lead} cls="h1" /> : null}
+                />
+              )}
             </div>
             <div className="split__media">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -159,10 +188,7 @@ export default async function MaidsPage({ page, blocks, blocksZh }: { page: any;
         </div>
       </section>
 
-      <MaidsLangSwitch
-        en={<PageBody toc={toc} body={body} showToc={showToc} />}
-        zh={zh ? <PageBody toc={zh.toc} body={zh.body} showToc={zh.toc.length >= 5 && zh.words >= 300} /> : null}
-      />
+      {only ? zhBody : <MaidsLangSwitch en={<PageBody toc={toc} body={body} showToc={showToc} />} zh={zhBody} />}
     </article>
   );
 }
@@ -176,39 +202,46 @@ const TRUST = [
   { title: 'Quick replies', text: 'A consultant replies within 1 working hour, 8am to 6pm Mon to Sat', icon: 'M12 7v5l3 2 M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
 ];
 
-export async function MaidsHome({ page, blocks, blocksZh }: { page: any; blocks: Block[]; blocksZh?: Block[] }) {
-  const { title, body } = prepare(page, await withMaidsExtras('home', blocks));
+export async function MaidsHome({
+  page,
+  blocks,
+  blocksZh,
+  zhOnly = false,
+  zhSlugs,
+}: {
+  page: any;
+  blocks: Block[];
+  blocksZh?: Block[];
+  /** The Chinese home page (/zh): render the Chinese only (blocksZh is required). */
+  zhOnly?: boolean;
+  zhSlugs?: string[];
+}) {
   const zh = await prepareZh(page, 'home', blocksZh);
+  const only = zhOnly && zh ? zh : null;
+  const { title, body } = only || prepare(page, await withMaidsExtras('home', blocks));
+  const href = only ? zhHref(zhSlugs) : same;
   const lead: string = page.meta_description || '';
   const photo = page.featured_image_url ? { src: page.featured_image_url as string, alt: '', pos: undefined as string | undefined } : MAIDS_PHOTOS.care;
 
   return (
     <article>
-      <MaidsTitle zh={zh?.title} />
+      {only ? null : <MaidsTitle zh={zh?.title} />}
       <section className="hero">
         <div className="container hero__inner split split--center">
           <div className="split__half hero__copy">
             <span className="eyebrow">
               <T>A hiring guide for families in Malaysia</T>
             </span>
-            <MaidsLangSwitch
-              en={
-                <>
-                  <h1 className="display">{title}</h1>
-                  {lead ? <p className="lead">{lead}</p> : null}
-                </>
-              }
-              zh={
-                zh ? (
-                  <>
-                    <h1 className="display">{zh.title}</h1>
-                    {zh.lead ? <p className="lead">{zh.lead}</p> : null}
-                  </>
-                ) : null
-              }
-            />
+            {only ? (
+              <HeroCopy title={only.title} lead={only.lead} cls="display" />
+            ) : (
+              <MaidsLangSwitch
+                en={<HeroCopy title={title} lead={lead} cls="display" />}
+                zh={zh ? <HeroCopy title={zh.title} lead={zh.lead} cls="display" /> : null}
+              />
+            )}
             <div className="btn-row">
-              <Link className="btn btn--primary" href="/guides/how-to-hire-a-maid-malaysia">
+              <Link className="btn btn--primary" href={href('/guides/how-to-hire-a-maid-malaysia')}>
                 <T>Start the guide</T>
               </Link>
               <a
@@ -250,24 +283,32 @@ export async function MaidsHome({ page, blocks, blocksZh }: { page: any; blocks:
         </div>
       </section>
 
-      <MaidsLangSwitch
-        en={
-          <div className="container page-body page-body--single">
-            <div className="mim-prose">
-              <ContentRenderer blocks={body as any} />
-            </div>
+      {only ? (
+        <div className="container page-body page-body--single">
+          <div className="mim-prose">
+            <ContentRenderer blocks={only.body as any} />
           </div>
-        }
-        zh={
-          zh ? (
+        </div>
+      ) : (
+        <MaidsLangSwitch
+          en={
             <div className="container page-body page-body--single">
               <div className="mim-prose">
-                <ContentRenderer blocks={zh.body as any} />
+                <ContentRenderer blocks={body as any} />
               </div>
             </div>
-          ) : null
-        }
-      />
+          }
+          zh={
+            zh ? (
+              <div className="container page-body page-body--single">
+                <div className="mim-prose">
+                  <ContentRenderer blocks={zh.body as any} />
+                </div>
+              </div>
+            ) : null
+          }
+        />
+      )}
     </article>
   );
 }
