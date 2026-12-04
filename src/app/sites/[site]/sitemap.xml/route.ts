@@ -1,8 +1,9 @@
-import { supabase, getPublishedJobListings } from '@/lib/supabase';
+import { supabase, getPublishedJobListings, getContentZhSlugs } from '@/lib/supabase';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import { ZH_TWIN_SLUGS } from '@/lib/zh-twins';
 import { buildLanguageMap, isNoindexSlug, pageUrl } from '@/lib/seo';
 import { CENTRE_EXTRA_SITEMAP_PATHS } from '@/lib/centre-sitemap';
+import { hasContentZhUrls } from '@/lib/zh-urls';
 
 // Domain-aware sitemap: only the URLs of the site being asked about (from the [site] route param), so each
 // domain's sitemap can be submitted to its own Search Console property without "URL not allowed" errors.
@@ -58,6 +59,9 @@ export async function GET(_req: Request, { params }: { params: Promise<SiteParam
       set.add(p.locale || 'en');
       localesBySlug.set(p.slug, set);
     }
+    // Pages whose Chinese is their content_zh have a /zh/<slug> address of their own (src/lib/zh-urls.ts).
+    const contentZhSlugs = hasContentZhUrls(siteSlug) ? await getContentZhSlugs(siteId) : [];
+    for (const slug of contentZhSlugs) localesBySlug.get(slug)?.add('zh');
     // the centre site's hardcoded Chinese twins (not in cms_pages)
     if (siteSlug === 'centre') {
       for (const slug of ZH_TWIN_SLUGS) {
@@ -74,19 +78,23 @@ export async function GET(_req: Request, { params }: { params: Promise<SiteParam
 
     const alternatesFor = (slug: string) => buildLanguageMap(baseUrl, slug, Array.from(localesBySlug.get(slug) ?? [])) ?? {};
 
+    const zhFromContent = new Set(contentZhSlugs);
     for (const page of pages || []) {
       // Pages on the site's noindex list stay reachable but are not offered to search engines.
       if (isNoindexSlug(siteSlug, page.slug)) continue;
       const locale = page.locale || 'en';
       const isHome = page.slug === 'home';
-      const url = urlFor(locale, page.slug);
-      entries.set(url, {
-        url,
-        lastModified: new Date(page.updated_at).toISOString(),
-        changeFrequency: isHome ? 'daily' : 'weekly',
-        priority: isHome ? 1.0 : 0.8,
-        alternates: alternatesFor(page.slug),
-      });
+      // the page itself, and its Chinese address when its Chinese is its content_zh (same row, same date)
+      for (const l of locale === 'en' && zhFromContent.has(page.slug) ? ['en', 'zh'] : [locale]) {
+        const url = urlFor(l, page.slug);
+        entries.set(url, {
+          url,
+          lastModified: new Date(page.updated_at).toISOString(),
+          changeFrequency: isHome ? 'daily' : 'weekly',
+          priority: isHome ? 1.0 : 0.8,
+          alternates: alternatesFor(page.slug),
+        });
+      }
     }
     // twins that have no cms_pages row of their own
     if (siteSlug === 'centre') {

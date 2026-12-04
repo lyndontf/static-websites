@@ -215,6 +215,21 @@ export const pageExistsForLocale = cache(async function pageExistsForLocale(slug
   return !!data;
 });
 
+// Slugs of the published English pages of a site that carry Chinese text (content_zh), i.e. the pages that have a
+// /zh/<slug> address on the sites in CONTENT_ZH_SITES (src/lib/zh-urls.ts). Only the slugs are read, not the text.
+export const getContentZhSlugs = cache(async function getContentZhSlugs(siteId?: string): Promise<string[]> {
+  if (!siteId) return [];
+  const { data } = await supabase
+    .from('cms_pages')
+    .select('slug')
+    .eq('site_id', siteId)
+    .eq('status', 'published')
+    .eq('locale', 'en')
+    .not('content_zh', 'is', null)
+    .neq('content_zh', '[]');
+  return (data || []).map((r: { slug: string }) => r.slug);
+});
+
 export async function getPublishedPosts(siteId?: string): Promise<CmsPost[]> {
   let query = supabase
     .from('cms_posts')

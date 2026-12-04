@@ -15,9 +15,10 @@ import SiteShell from '@/components/SiteShell';
 import JsonLd from '@/components/JsonLd';
 import { buildSiteJsonLd } from '@/lib/site-schema';
 import Script from 'next/script';
-import { getSiteSettings } from '@/lib/supabase';
+import { getSiteSettings, getContentZhSlugs } from '@/lib/supabase';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import { getFullHtmlSlugs } from '@/lib/full-html';
+import { parseSiteParam, hasContentZhUrls } from '@/lib/zh-urls';
 
 // This is the ONLY root layout, and it sits under the [site] route segment: middleware rewrites every
 // request to /sites/<slug>/<path>, so the site is a route param and not a request header. That is what
@@ -58,7 +59,7 @@ const hanken = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600'
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['800'], display: 'swap', variable: '--font-jakarta' });
 
 export async function generateMetadata({ params }: { params: Promise<SiteParams> }): Promise<Metadata> {
-  const { site: siteSlug } = await params;
+  const { site: siteSlug } = parseSiteParam((await params).site);
   const siteId = await getSiteIdBySlug(siteSlug);
   const settings = await getSiteSettings(siteId || undefined);
   const defaults = settings?.seo_defaults || {};
@@ -117,10 +118,15 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: Promise<SiteParams>;
 }) {
-  const { site: siteSlug } = await params;
+  // A Chinese address (/zh/... on a site in CONTENT_ZH_SITES) arrives as "<slug>.zh": see src/lib/zh-urls.ts.
+  const { site: siteSlug, lang } = parseSiteParam((await params).site);
   const siteId = await getSiteIdBySlug(siteSlug);
   const sid = siteId || undefined;
-  const [settings, fullHtmlSlugs] = await Promise.all([getSiteSettings(sid), getFullHtmlSlugs(sid, siteSlug)]);
+  const [settings, fullHtmlSlugs, zhSlugs] = await Promise.all([
+    getSiteSettings(sid),
+    getFullHtmlSlugs(sid, siteSlug),
+    hasContentZhUrls(siteSlug) ? getContentZhSlugs(sid) : Promise.resolve([] as string[]),
+  ]);
   const orgSchema = GENERATED_ORG_SCHEMA_SITES.includes(siteSlug) ? buildSiteJsonLd(settings, await getSiteBaseUrlBySlug(siteSlug)) : [];
 
   // Only the centre site's font depends on the page (see SiteShell); every other site sets it here, once.
@@ -132,7 +138,7 @@ export default async function RootLayout({
         : `${inter.className} flex flex-col min-h-screen`;
 
   return (
-    <html lang="en" suppressHydrationWarning {...(siteSlug === 'maids' ? { 'data-theme': 'bloom' } : {})}>
+    <html lang={lang === 'zh' ? 'zh-Hans' : 'en'} suppressHydrationWarning {...(siteSlug === 'maids' ? { 'data-theme': 'bloom' } : {})}>
       <head suppressHydrationWarning>
         {SORA_SITES.includes(siteSlug) && (
           <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/fonts/sora-latin-var.woff2" />
@@ -168,10 +174,10 @@ export default async function RootLayout({
           fullHtmlSlugs={fullHtmlSlugs}
           fontBloom={hanken.className}
           fontBase={inter.className}
-          maidsHeader={siteSlug === 'maids' ? <MaidsHeader siteName={settings?.site_name} /> : undefined}
+          maidsHeader={siteSlug === 'maids' ? <MaidsHeader siteName={settings?.site_name} lang={lang} zhSlugs={zhSlugs} /> : undefined}
           maidsFooter={
             siteSlug === 'maids' ? (
-              <MaidsFooter siteName={settings?.site_name} footerText={settings?.footer_text} email={settings?.contact_email} />
+              <MaidsFooter siteName={settings?.site_name} footerText={settings?.footer_text} email={settings?.contact_email} lang={lang} zhSlugs={zhSlugs} />
             ) : undefined
           }
           maidsWhatsApp={siteSlug === 'maids' ? <MaidsWhatsAppWidget phone="60192240457" /> : undefined}

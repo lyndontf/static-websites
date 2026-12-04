@@ -18,9 +18,11 @@ const textOf = (b: Block) => strip(String(b?.content ?? b?.text ?? ''));
 
 /** True when a block closes the question region (the related links or the sources list). */
 function endsQuestions(b: Block): boolean {
-  if (b.type !== 'paragraph' && b.type !== 'html' && b.type !== 'list') return false;
   const t = textOf(b);
-  return /^More answers/i.test(t) || /Sources used on this page/i.test(t);
+  // The Chinese pages (content_zh) close the questions with the same lines in Chinese; there the sources line is a heading.
+  if (b.type === 'heading') return /^本页引用的资料来源/.test(t);
+  if (b.type !== 'paragraph' && b.type !== 'html' && b.type !== 'list') return false;
+  return /^More answers/i.test(t) || /Sources used on this page/i.test(t) || /^更多解答/.test(t) || /本页引用的资料来源/.test(t);
 }
 
 export type FaqItem = { question: string; blocks: Block[] };

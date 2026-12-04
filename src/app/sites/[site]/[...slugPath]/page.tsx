@@ -11,6 +11,7 @@ import CmsContentPage from '@/components/CmsContentPage';
 import MaidsPage from '@/components/MaidsPage';
 import { transformMaidsBlocks } from '@/lib/maids-blocks';
 import { MaidsPageSchema } from '@/components/MaidsSchema';
+import { hasContentZhUrls } from '@/lib/zh-urls';
 
 // This REQUIRED catch-all (note: [...slugPath], not the optional [[...slugPath]]) merges
 // what used to be single-segment CMS page routes ([slug]/page.tsx) with locale-prefixed
@@ -130,7 +131,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ? isHome ? baseUrl : `${baseUrl}/${route.slug}`
       : isHome ? `${baseUrl}/${route.locale}` : `${baseUrl}/${route.locale}/${route.slug}`;
 
-  const languages = await getLanguageAlternates(siteId || undefined, baseUrl, route.slug);
+  // A page whose Chinese is its content_zh also has a /zh/<slug> address (src/lib/zh-urls.ts): link both ways.
+  const zhFromContent = hasContentZhUrls(siteSlug) && route.locale === 'en' && Array.isArray(page.content_zh) && page.content_zh.length > 0;
+  const languages = await getLanguageAlternates(siteId || undefined, baseUrl, route.slug, zhFromContent ? ['zh'] : []);
 
   // A meta title that already names the site (anywhere in it) must not get the layout's " | Site name"
   // template added a second time.
