@@ -39,6 +39,13 @@ const ADS_WHATSAPP_CONVERSION_SITES = ['centre'];
 // Sites advertised from another company's Google Ads account: they load only their own Ads tag, never the Genesis Life Care one.
 const OWN_ADS_ACCOUNT_SITES = ['lcs'];
 
+// The Google Ads tags a site configures once the visitor accepts: its own Ads id, plus the Genesis Life Care account's tag
+// (AW-837607499) unless the site is advertised from another company's account. Same ids the <head> script used to configure.
+function adsTagIds(adsId: string | null | undefined, siteSlug: string): string[] {
+  if (!adsId) return [];
+  return adsId !== 'AW-837607499' && !OWN_ADS_ACCOUNT_SITES.includes(siteSlug) ? [adsId, 'AW-837607499'] : [adsId];
+}
+
 // Sites whose CMS CSS uses the Sora font (the @font-face is in globals.css): they preload the self-hosted file from <head> so it
 // arrives before first paint. Do not add a site that does not use Sora: a preloaded font nobody uses is a wasted request.
 const SORA_SITES = ['lcs'];
@@ -144,19 +151,7 @@ export default async function RootLayout({
           </>
         )}
         {/* custom_head_html is injected from <body> below — placing this inline script in <head> via the App Router renders it as visible text */}
-        {settings?.google_analytics_id && (
-          <>
-            <script
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${settings.google_analytics_id}`}
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${settings.google_analytics_id}');${settings.google_ads_id ? `gtag('config','${settings.google_ads_id}');${settings.google_ads_id !== 'AW-837607499' && !OWN_ADS_ACCOUNT_SITES.includes(siteSlug) ? `gtag('config','AW-837607499');` : ''}` : ''}`,
-              }}
-            />
-          </>
-        )}
+        {/* Google Analytics / Google Ads are not added here: AnalyticsNotice loads them only after the visitor accepts the cookie notice. */}
       </head>
       <body className={bodyClass}>
         {siteSlug === 'gta' && <GtaOrgSchema />}
@@ -180,7 +175,12 @@ export default async function RootLayout({
         </SiteShell>
         <PageTransitionLoader />
         {settings?.google_analytics_id && (
-          <AnalyticsNotice privacyHref={PRIVACY_PATH[siteSlug]} ads={Boolean(settings.google_ads_id && ADS_CONVERSIONS[siteSlug])} />
+          <AnalyticsNotice
+            gaId={settings.google_analytics_id}
+            adsIds={adsTagIds(settings.google_ads_id, siteSlug)}
+            metaPixelId={settings.seo_defaults?.meta_pixel_id || undefined}
+            privacyHref={PRIVACY_PATH[siteSlug]}
+          />
         )}
         {settings?.google_analytics_id && <ConversionEvents ads={settings.google_ads_id ? ADS_CONVERSIONS[siteSlug] : undefined} />}
         <TrackingScript />
