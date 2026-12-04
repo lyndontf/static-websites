@@ -19,10 +19,10 @@ import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 // Only single-segment slugs are supported, plus the two-segment legal pages listed in ZH_LEGAL_SLUGS; other deeper paths
 // notFound() rather than guessing.
 //
-// A legal page whose content_zh is one 'html' block (the website and WhatsApp privacy notice, 5 Dec 2026) is a body fragment:
+// A legal page whose content_zh is one 'html' block (the privacy notices published 5 Dec 2026) is a body fragment:
 // it is rendered as it is, inside the site's shared header and footer (which start in Chinese on /zh routes). Its English
 // row is a full HTML page with its own header and footer, served by the hand-built /legal/<page> route.
-const ZH_LEGAL_SLUGS = ['legal/privacy-policy'];
+const ZH_LEGAL_SLUGS = ['legal/privacy-policy', 'legal/resident-family-privacy-notice', 'legal/staff-privacy-notice'];
 
 // The HTML of a content_zh that is exactly one 'html' block, else null.
 function htmlFragment(blocks: unknown): string | null {
