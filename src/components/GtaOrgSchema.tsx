@@ -1,6 +1,6 @@
 // Brand-level EducationalOrganization JSON-LD for Genesis Training Academy (gta site).
-// Confirmed with Lyndon 2026-07 that the HRD Corp registration and JPK accreditation
-// claims referenced here are true and current.
+// No HRD Corp or JPK wording here until Lyndon supplies the documents (gtacademy.com.my SEO map,
+// claims decision of 2026-12-04, lcs#3586). Phone and address match the CMS company facts (lcs#3587).
 const gtaOrgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
@@ -9,8 +9,8 @@ const gtaOrgJsonLd = {
   logo: 'https://hztfeqfnvwzkaeiwldmd.supabase.co/storage/v1/object/public/sites/gta/logo-genesis/Genesis-Logo-Horizontal.png',
   image: 'https://hztfeqfnvwzkaeiwldmd.supabase.co/storage/v1/object/public/sites/gta/logo-genesis/Genesis-Logo-Horizontal.png',
   description:
-    'HRD Corp registered and JPK-accredited caregiver training academy in Malaysia, a member of the Genesis group of companies.',
-  telephone: '+6012-321 0457',
+    'Caregiver training academy in Malaysia, a member of the Genesis group of companies.',
+  telephone: '+60 19-726 0457',
   email: 'careers@genesiscare.com.my',
   address: {
     '@type': 'PostalAddress',
