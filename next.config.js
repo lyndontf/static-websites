@@ -112,6 +112,9 @@ const nextConfig = {
         ['/privacy-policy', '/legal/privacy-policy'],
         ['/terms-of-service', '/legal/terms-of-service'],
       ]),
+      // The website and WhatsApp privacy notice moved to /legal/privacy-policy on 5 Dec 2026 (the app policy that was there is now
+      // /legal/app-privacy-policy). The full-HTML pages' footers still link the old address. Temporary (307) so it can be undone.
+      ...centreOnly([['/website-privacy-notice', '/legal/privacy-policy']], false),
 
       // ── agency.genesiscare.com.my only: the agency places caregivers, not nurses, so /home-nursing became /home-caregiver
       //    (Lyndon, 5 Dec 2026). The CMS slug is renamed right after this deploys. /ms/ and /zh/ versions never existed. ──

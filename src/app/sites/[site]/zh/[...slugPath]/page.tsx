@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getPageBySlug } from '@/lib/supabase';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import CmsContentPage from '@/components/CmsContentPage';
+import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 
 // Real, crawlable /zh/<slug> URLs for CMS-driven centre pages (e.g.
 // old-folks-home-in-klang, old-folks-home-in-puchong) — these are NOT the
@@ -15,8 +16,24 @@ import CmsContentPage from '@/components/CmsContentPage';
 // on this URL, it just starts on 'zh' instead of 'en' (root layout forces
 // that for any /zh/* path — see isZhRoute in src/app/layout.tsx).
 //
-// Only single-segment slugs are supported (matches every current use case);
-// deeper paths notFound() rather than guessing.
+// Only single-segment slugs are supported, plus the two-segment legal pages listed in ZH_LEGAL_SLUGS; other deeper paths
+// notFound() rather than guessing.
+//
+// A legal page whose content_zh is one 'html' block (the privacy notices published 5 Dec 2026) is a body fragment:
+// it is rendered as it is, inside the site's shared header and footer (which start in Chinese on /zh routes). Its English
+// row is a full HTML page with its own header and footer, served by the hand-built /legal/<page> route.
+const ZH_LEGAL_SLUGS = ['legal/privacy-policy', 'legal/resident-family-privacy-notice', 'legal/staff-privacy-notice'];
+
+// The HTML of a content_zh that is exactly one 'html' block, else null.
+function htmlFragment(blocks: unknown): string | null {
+  if (!Array.isArray(blocks) || blocks.length !== 1 || blocks[0]?.type !== 'html') return null;
+  return typeof blocks[0].content === 'string' ? blocks[0].content : '';
+}
+
+function zhHtmlTitle(html: string): string | null {
+  const m = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+  return m ? m[1].replace(/<[^>]+>/g, '').trim() || null : null;
+}
 
 interface PageProps {
   params: Promise<SiteParams & { slugPath: string[] }>;
@@ -24,12 +41,13 @@ interface PageProps {
 
 async function resolvePage(siteSlug: string, slugPath: string[] | undefined) {
   const segments = slugPath || [];
-  if (segments.length !== 1) return null;
+  const joined = segments.join('/');
+  if (segments.length !== 1 && !ZH_LEGAL_SLUGS.includes(joined)) return null;
 
   if (siteSlug !== 'centre') return null;
 
   const siteId = await getSiteIdBySlug(siteSlug);
-  const page = await getPageBySlug(segments[0], siteId || undefined, 'en');
+  const page = await getPageBySlug(joined, siteId || undefined, 'en');
   if (!page || !page.content_zh) return null; // no real translation — don't fake a zh URL
 
   return page;
@@ -41,7 +59,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!page) return { title: 'Page Not Found' };
 
   const baseUrl = await getSiteBaseUrlBySlug(site);
-  const slug = slugPath[0];
+  const slug = slugPath.join('/');
+
+  const zhHtml = htmlFragment(page.content_zh);
+  if (zhHtml !== null) {
+    const title = zhHtmlTitle(zhHtml) || page.meta_title || page.title;
+    return {
+      title: { absolute: `${title} | Genesis Life Care` },
+      alternates: {
+        canonical: `${baseUrl}/zh/${slug}`,
+        languages: { en: `${baseUrl}/${slug}`, zh: `${baseUrl}/zh/${slug}` },
+      },
+    };
+  }
 
   const headingZh = page.content_zh?.find((b: any) => b.type === 'heading' && (b.level === 1 || !b.level));
   const paragraphZh = page.content_zh?.find((b: any) => b.type === 'paragraph');
@@ -82,5 +112,7 @@ export default async function ZhDynamicPage({ params }: PageProps) {
   const page = await resolvePage(site, slugPath);
   if (!page) notFound();
 
+  const zhHtml = htmlFragment(page.content_zh);
+  if (zhHtml !== null) return <CmsHtmlRenderer html={zhHtml} />;
   return <CmsContentPage page={page} />;
 }

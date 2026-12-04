@@ -6,6 +6,9 @@ export const CENTRE_EXTRA_SITEMAP_PATHS = [
   'register-interest',
   'nursing-home-vs-home-care-cost',
   'legal/privacy-policy',
+  'legal/app-privacy-policy',
+  'legal/resident-family-privacy-notice',
+  'legal/staff-privacy-notice',
   'legal/terms-of-service',
   'legal/data-deletion',
 ] as const;
