@@ -24,8 +24,10 @@ import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 // row is a full HTML page with its own header and footer, served by the hand-built /legal/<page> route.
 const ZH_LEGAL_SLUGS = ['legal/privacy-policy'];
 
-function isHtmlFragment(blocks: any): boolean {
-  return Array.isArray(blocks) && blocks.length === 1 && blocks[0]?.type === 'html';
+// The HTML of a content_zh that is exactly one 'html' block, else null.
+function htmlFragment(blocks: unknown): string | null {
+  if (!Array.isArray(blocks) || blocks.length !== 1 || blocks[0]?.type !== 'html') return null;
+  return typeof blocks[0].content === 'string' ? blocks[0].content : '';
 }
 
 function zhHtmlTitle(html: string): string | null {
@@ -59,8 +61,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const baseUrl = await getSiteBaseUrlBySlug(site);
   const slug = slugPath.join('/');
 
-  if (isHtmlFragment(page.content_zh)) {
-    const title = zhHtmlTitle(page.content_zh[0].content || '') || page.meta_title || page.title;
+  const zhHtml = htmlFragment(page.content_zh);
+  if (zhHtml !== null) {
+    const title = zhHtmlTitle(zhHtml) || page.meta_title || page.title;
     return {
       title: { absolute: `${title} | Genesis Life Care` },
       alternates: {
@@ -109,6 +112,7 @@ export default async function ZhDynamicPage({ params }: PageProps) {
   const page = await resolvePage(site, slugPath);
   if (!page) notFound();
 
-  if (isHtmlFragment(page.content_zh)) return <CmsHtmlRenderer html={page.content_zh[0].content || ''} />;
+  const zhHtml = htmlFragment(page.content_zh);
+  if (zhHtml !== null) return <CmsHtmlRenderer html={zhHtml} />;
   return <CmsContentPage page={page} />;
 }
