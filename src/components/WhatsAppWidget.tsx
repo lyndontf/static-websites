@@ -6,7 +6,7 @@ import { useSiteLang } from '@/lib/useSiteLang';
 
 const WA_MESSAGES = {
   en: [
-    'Hello, this is Dr. Phang from Genesis. How can I help you?',
+    'Hi, this is the Genesis Life Care team — our assistant replies first and a team member follows.',
     'Would you like to schedule a no-obligations visit?',
     'Did you know our doctors conduct weekly consultations at every centre?',
     'Fees start from RM2,500/month — transparent pricing, no hidden fees.',
@@ -14,7 +14,7 @@ const WA_MESSAGES = {
     'Urgent cases can often be admitted within 24–48 hours.',
   ],
   zh: [
-    '您好，我是Genesis的庞医生，有什么可以帮您的吗？',
+    '您好，这里是Genesis Life Care团队——我们的助理会先回复，随后由团队成员跟进。',
     '您想预约一次参观吗？',
     '您知道吗？我们的医生每周到访每间中心。',
     '收费每月低至RM2,500起 — 价格透明，无隐藏费用。',
@@ -22,7 +22,7 @@ const WA_MESSAGES = {
     '紧急情况通常可在24至48小时内安排入住。',
   ],
 };
-const WA_NAME = 'Dr. Phang GLC';
+const WA_NAME = { en: 'Genesis Life Care Team', zh: 'Genesis Life Care 团队' };
 const WA_STATUS = 'online';
 
 interface WhatsAppWidgetProps {
@@ -90,11 +90,11 @@ export default function WhatsAppWidget({ phone }: WhatsAppWidgetProps) {
         <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer" className="block">
           <div className="flex items-center gap-2 bg-[#075E54] px-3 py-2.5">
             <div className="relative flex-none">
-              <img src="/images/team/wa-avatar-dr-phang.jpg" alt="Dr. Phang GLC" className="w-[30px] h-[30px] rounded-full object-cover" />
+              <img src="/images/logos/glc-bloom-apple-touch-180.png" alt="Genesis Life Care" className="w-[30px] h-[30px] rounded-full object-cover bg-white" />
               <span className="absolute -bottom-px -right-px w-[9px] h-[9px] rounded-full bg-[#31d158] border-2 border-[#075E54]" />
             </div>
             <div>
-              <div className="text-[13px] font-bold text-white">{WA_NAME}</div>
+              <div className="text-[13px] font-bold text-white">{WA_NAME[lang]}</div>
               <div className="text-[10px] text-[#d4ede9]">{WA_STATUS}</div>
             </div>
           </div>
