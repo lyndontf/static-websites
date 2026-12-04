@@ -16,13 +16,13 @@ const COMPANY = [
   { label: 'For Workers', href: '/for-workers' },
 ];
 
-const BRANCHES = [
-  { name: 'Klang', phone: '+60193250457', display: '+6019 325 0457' },
-  { name: 'Kajang', phone: '+60193340457', display: '+6019 334 0457' },
-  { name: 'Petaling Jaya', phone: '+60192950457', display: '+6019 295 0457' },
-  { name: 'Puchong', phone: '+60197590457', display: '+6019 759 0457' },
-  { name: 'Johor Bahru', phone: '+60192820457', display: '+6019 282 0457' },
-];
+// The agency has one office (Lyndon, 5 Dec 2026). The Genesis care centres' own numbers do not belong on the agency site.
+const OFFICE = {
+  address: 'Unit 26-01-01, 26th floor, Centro, No.8, Kawasan 16, Jalan Batu Tiga Lama, 41300 Klang, Selangor',
+  phone: '+60193250457',
+  display: '+6019 325 0457',
+  licence: 'JTKSM Licence B No. 1681',
+};
 
 export default function GlcHireFooter() {
   return (
@@ -74,15 +74,14 @@ export default function GlcHireFooter() {
           <div className="glc-footer__col">
             <h4>Contact Us</h4>
             <ul>
-              {BRANCHES.map((branch) => (
-                <li key={branch.name} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <svg className="w-3.5 h-3.5 flex-shrink-0" stroke="#7BA3A6" fill="none" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  <span style={{ fontWeight: 600, color: '#C9E3E5' }}>{branch.name}</span>
-                  <a href={`tel:${branch.phone}`}>{branch.display}</a>
-                </li>
-              ))}
+              <li style={{ color: '#C9E3E5' }}>{OFFICE.address}</li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <svg className="w-3.5 h-3.5 flex-shrink-0" stroke="#7BA3A6" fill="none" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <a href={`tel:${OFFICE.phone}`}>{OFFICE.display}</a>
+              </li>
+              <li style={{ color: '#C9E3E5' }}>{OFFICE.licence}</li>
             </ul>
             <a
               href={WHATSAPP}
