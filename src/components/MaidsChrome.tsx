@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import NavLinks from '@/components/MaidsNavLinks';
 import { LangToggle, T } from '@/components/MaidsLang';
+import { localizeHref } from '@/lib/zh-urls';
 
 // Header and footer for maidsinmalaysia.com (site slug `maids`), built on the Teal and Sand site template
 // (public/images/maids/maids.css). CMS sites hide the shared Header/Footer (LayoutWrapper), and the Maids pages carry no
 // chrome inside their content, so this is what lets a visitor move between pages and reach the privacy notice.
 // Plain server components: no client JS (the mobile menu is a native <details>).
+// On a Chinese address (/zh/...) every link to a page that has Chinese text points at its /zh/ address, so a visitor (and
+// a search engine) moving through the Chinese pages stays on them.
 
 const WHATSAPP =
   'https://api.whatsapp.com/send?phone=60192240457&text=Hi%2C%20I%27d%20like%20to%20hire%20a%20maid.%20Ref%3A%20IAPG2611-WB';
@@ -65,8 +68,17 @@ function BrandName({ name }: { name: string }) {
   return <span className="brand__name">{m ? <>{m[1]}<span className="brand__accent">{m[2]}</span></> : name}</span>;
 }
 
-export function MaidsHeader({ siteName }: { siteName?: string | null }) {
+type Lang = 'en' | 'zh';
+
+/** The menu/footer links in the page's language: the /zh/ address of every page that has Chinese text. */
+function linksFor<T extends { href: string }>(items: T[], lang: Lang, zh: ReadonlySet<string>): T[] {
+  return lang === 'zh' ? items.map((n) => ({ ...n, href: localizeHref(n.href, zh) })) : items;
+}
+
+export function MaidsHeader({ siteName, lang = 'en', zhSlugs = [] }: { siteName?: string | null; lang?: Lang; zhSlugs?: string[] }) {
   const name = siteName || 'Maids in Malaysia';
+  const zh = new Set(zhSlugs);
+  const nav = linksFor(NAV, lang, zh);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -74,13 +86,13 @@ export function MaidsHeader({ siteName }: { siteName?: string | null }) {
       </a>
       <header className="site-header">
         <div className="container site-header__inner">
-          <Link className="brand" href="/" aria-label={`${name} home`}>
+          <Link className="brand" href={lang === 'zh' ? localizeHref('/', zh) : '/'} aria-label={`${name} home`}>
             <LogoMark />
             <BrandName name={name} />
           </Link>
-          <NavLinks items={NAV} variant="desktop" />
+          <NavLinks items={nav} variant="desktop" />
           <div className="header-actions">
-            <LangToggle />
+            <LangToggle zhSlugs={zhSlugs} />
             <a className="btn btn--primary btn--sm" href={WHATSAPP}>
               <T>WhatsApp now</T>
             </a>
@@ -89,7 +101,7 @@ export function MaidsHeader({ siteName }: { siteName?: string | null }) {
                 <T>Menu</T>
               </summary>
               <nav className="menu-mobile__panel" aria-label="Menu">
-                <NavLinks items={NAV} variant="mobile" />
+                <NavLinks items={nav} variant="mobile" />
                 <a className="btn btn--primary btn--sm" href={WHATSAPP}>
                   <T>WhatsApp now</T>
                 </a>
@@ -106,22 +118,27 @@ export function MaidsFooter({
   siteName,
   footerText,
   email,
+  lang = 'en',
+  zhSlugs = [],
 }: {
   siteName?: string | null;
   footerText?: string | null;
   email?: string | null;
+  lang?: Lang;
+  zhSlugs?: string[];
 }) {
   void siteName;
   void footerText;
   void email;
+  const zh = new Set(zhSlugs);
   return (
     <footer className="site-footer" id="about">
       <div className="container site-footer__main">
         <div className="site-footer__cols">
           {[
-            { title: 'Learn', items: LEARN },
-            { title: 'Our services', items: SERVICES },
-            { title: 'About', items: ABOUT },
+            { title: 'Learn', items: linksFor(LEARN, lang, zh) },
+            { title: 'Our services', items: linksFor(SERVICES, lang, zh) },
+            { title: 'About', items: linksFor(ABOUT, lang, zh) },
           ].map((col) => (
             <nav key={col.title} className="site-footer__col" aria-label={col.title}>
               <h2>
@@ -145,7 +162,7 @@ export function MaidsFooter({
           © {new Date().getFullYear()} Maids in Malaysia. <T>All rights reserved.</T>
         </p>
         <ul className="site-footer__legal-links">
-          {LEGAL.map((l) => (
+          {linksFor(LEGAL, lang, zh).map((l) => (
             <li key={l.href}>
               <Link href={l.href}>
                 <T>{l.label}</T>

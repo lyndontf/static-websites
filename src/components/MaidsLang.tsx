@@ -2,10 +2,12 @@
 
 import { useEffect } from 'react';
 import { useLangToggle, useSiteLang } from '@/lib/useSiteLang';
+import { useSitePathname } from '@/lib/useSitePathname';
+import { isZhPath, slugOfPath, toEnPath, toZhPath } from '@/lib/zh-urls';
 
 // English / Mandarin toggle for Maids in Malaysia, the same system as the agency site (shared 'glc-lang' choice, saved in the
 // browser). The site's own labels (menu, buttons, footer, trust bar, WhatsApp callout, helper cards) have Chinese below.
-// Page text has no Chinese yet: it stays in English until the Chinese pages are written, checked and signed off.
+// A page with signed Chinese text (content_zh) also has its own Chinese address, /zh/<slug>, rendered in Chinese on the server.
 
 export const ZH: Record<string, string> = {
   // header, menu, footer
@@ -243,11 +245,47 @@ export function useIsZh() {
   return useSiteLang() === 'zh';
 }
 
-export function LangToggle({ className = '' }: { className?: string }) {
+export function LangToggle({ className = '', zhSlugs = [] }: { className?: string; zhSlugs?: string[] }) {
   const [lang, setLang] = useLangToggle();
+  // The local path-prefix preview (/maids/...) is not part of the page address.
+  const path = (useSitePathname() || '/').replace(/^\/maids(?=\/|$)/, '') || '/';
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
   }, [lang]);
+  // Each page with Chinese text has its own Chinese address (/zh/<slug>, src/lib/zh-urls.ts): the toggle is a real link
+  // between the two, so the language a visitor sees always matches the address (and search engines can follow it).
+  // A page without Chinese text keeps the in-page switch, which changes only the site's own labels.
+  const onZh = isZhPath(path);
+  const href = onZh ? toEnPath(path) : lang === 'en' && zhSlugs.includes(slugOfPath(path)) ? toZhPath(path) : null;
+  const icon = (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+    </svg>
+  );
+  if (href) {
+    const next = onZh ? 'en' : 'zh';
+    return (
+      <a
+        className={`lang-toggle ${className}`.trim()}
+        href={href}
+        hrefLang={next === 'zh' ? 'zh-Hans' : 'en'}
+        lang={next === 'zh' ? 'zh-Hans' : 'en'}
+        aria-label={next === 'en' ? 'Switch to English' : '切换到中文'}
+        onClick={() => {
+          // Remember the choice for the pages that have no address of their own in that language.
+          try {
+            localStorage.setItem('glc-lang', next);
+          } catch {
+            /* localStorage unavailable: the address alone decides */
+          }
+        }}
+      >
+        {icon}
+        <span>{next === 'en' ? 'EN' : '中文'}</span>
+      </a>
+    );
+  }
   return (
     <button
       type="button"
@@ -259,10 +297,7 @@ export function LangToggle({ className = '' }: { className?: string }) {
         document.documentElement.lang = next === 'zh' ? 'zh-Hans' : 'en';
       }}
     >
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
-      </svg>
+      {icon}
       <span>{lang === 'zh' ? 'EN' : '中文'}</span>
     </button>
   );

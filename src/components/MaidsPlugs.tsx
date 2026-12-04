@@ -1,11 +1,20 @@
 import Link from 'next/link';
 import { MAIDS_PLUGS, MAIDS_DISCLOSURE_SHORT } from '@/lib/maids-plugs';
 import { T } from '@/components/MaidsLang';
+import { useForcedLang } from '@/lib/LangContext';
+import { toZhPath } from '@/lib/zh-urls';
 
 // Renders one signed plug block (lib/maids-plugs.ts) in a labelled box, with the short disclosure beside it.
 // Text comes from the signed Deliverable; this component only lays it out. Never edit the wording here.
 
 const withCode = (href: string, code: string) => href.replace(/\{PAGE_CODE\}/g, encodeURIComponent(code));
+
+// On a Chinese address (/zh/...) a link to one of this site's pages goes to its Chinese address. Every page a plug links to
+// has Chinese text; if one ever lost it, its /zh/ address sends the visitor on to the English page.
+function useSiteHref() {
+  const zh = useForcedLang() === 'zh';
+  return (href: string) => (zh && href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/zh') ? toZhPath(href) : href);
+}
 
 function BodyText({ text }: { text: string }) {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -39,10 +48,11 @@ function BodyText({ text }: { text: string }) {
 }
 
 export function DisclosureShort() {
+  const siteHref = useSiteHref();
   return (
     <p className="mt-3 text-xs text-[color:var(--color-ink-soft)]">
       <T>{MAIDS_DISCLOSURE_SHORT.text}</T>{' '}
-      <Link href={MAIDS_DISCLOSURE_SHORT.link.href} className="underline">
+      <Link href={siteHref(MAIDS_DISCLOSURE_SHORT.link.href)} className="underline">
         <T>{MAIDS_DISCLOSURE_SHORT.link.label}</T>
       </Link>
       .
@@ -61,6 +71,7 @@ const CENTRE_INFO: Record<string, { address: string; phone: string; tel: string;
 };
 
 export default function MaidsPlugBox({ plugKey, code }: { plugKey: string; code: string }) {
+  const siteHref = useSiteHref();
   const p = MAIDS_PLUGS[plugKey];
   if (!p) return null;
 
@@ -72,7 +83,7 @@ export default function MaidsPlugBox({ plugKey, code }: { plugKey: string; code:
         </h2>
         <p>{p.body}</p>
         <p className="mt-2">
-          <Link href={p.ctaHref} className="font-bold text-[color:var(--color-primary)] underline">
+          <Link href={siteHref(p.ctaHref)} className="font-bold text-[color:var(--color-primary)] underline">
             <T>{p.ctaLabel}</T>
           </Link>
         </p>
@@ -150,12 +161,12 @@ export default function MaidsPlugBox({ plugKey, code }: { plugKey: string; code:
             <T>{p.ctaLabel}</T>
           </a>
         ) : (
-          <Link href={p.ctaHref} className="rounded-lg bg-[color:var(--color-primary)] px-5 py-2.5 text-sm font-bold text-white hover:opacity-90">
+          <Link href={siteHref(p.ctaHref)} className="rounded-lg bg-[color:var(--color-primary)] px-5 py-2.5 text-sm font-bold text-white hover:opacity-90">
             <T>{p.ctaLabel}</T>
           </Link>
         )}
         {p.moreLink && (
-          <Link href={p.moreLink.href} className="text-sm font-bold text-[color:var(--color-primary)] underline">
+          <Link href={siteHref(p.moreLink.href)} className="text-sm font-bold text-[color:var(--color-primary)] underline">
             <T>{p.moreLink.label}</T>
           </Link>
         )}

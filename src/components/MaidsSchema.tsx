@@ -19,7 +19,7 @@ export function MaidsSiteSchema() {
   );
 }
 
-/** Breadcrumbs, Article (guides) and FAQPage (the FAQ) for one CMS page. */
-export function MaidsPageSchema({ page }: { page: any }) {
-  return <>{maidsPageJsonLd(page).map((o, i) => ld(o, `p${i}`))}</>;
+/** Breadcrumbs, Article (guides) and FAQPage (the FAQ) for one CMS page, in English or (its /zh/ address) Chinese. */
+export function MaidsPageSchema({ page, lang = 'en' }: { page: any; lang?: 'en' | 'zh' }) {
+  return <>{maidsPageJsonLd(page, lang).map((o, i) => ld(o, `p${i}`))}</>;
 }
