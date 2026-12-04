@@ -57,9 +57,13 @@ check('no dead /about?lang=zh rule', !rules.some((r) => r.source === '/about' &&
 const centreSources = [...Object.keys(permanent)];
 check('the first rule for every new path (the one that wins) has a host condition', centreSources.every((s) => hostOnly(find(s)[0])));
 
+// 5b. The old website-notice address goes to the notice's new home (5 Dec 2026), centre host only, temporary so it can be undone.
+const wpn = find('/website-privacy-notice');
+check('/website-privacy-notice -> /legal/privacy-policy (temporary, centre host only, one rule)', wpn.length === 1 && wpn[0].destination === '/legal/privacy-policy' && wpn[0].permanent === false && hostOnly(wpn[0]));
+
 // 6. Sitemap extras: the pages decided on 21 Nov 2026 are listed.
 const list = readFileSync(new URL('../src/lib/centre-sitemap.ts', import.meta.url), 'utf8');
-for (const path of ['booking', 'register-interest', 'nursing-home-vs-home-care-cost', 'legal/privacy-policy', 'legal/terms-of-service', 'legal/data-deletion']) {
+for (const path of ['booking', 'register-interest', 'nursing-home-vs-home-care-cost', 'legal/privacy-policy', 'legal/app-privacy-policy', 'legal/terms-of-service', 'legal/data-deletion']) {
   check(`sitemap extras list ${path}`, list.includes(`'${path}'`));
 }
 const booking = readFileSync(new URL('../src/app/sites/[site]/booking/page.tsx', import.meta.url), 'utf8');
