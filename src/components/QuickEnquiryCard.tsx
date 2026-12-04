@@ -43,7 +43,7 @@ interface Props {
   lang?: 'en' | 'zh';
 }
 
-export default function QuickEnquiryCard({ email = 'enquiries@genesiscare.com.my', lang = 'en' }: Props) {
+export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', lang = 'en' }: Props) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const centre = CENTRES[selectedIdx];
   const l = qT[lang];

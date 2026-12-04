@@ -7,7 +7,7 @@ const orgJsonLd = {
   url: 'https://genesiscare.com.my',
   logo: 'https://hztfeqfnvwzkaeiwldmd.supabase.co/storage/v1/object/public/cms-media/a0000000-0000-0000-0000-000000000001/logo_1773027092609.svg',
   telephone: '+60193250457',
-  email: 'enquiries@genesiscare.com.my',
+  email: 'hello@genesiscare.com.my',
   medicalSpecialty: 'Geriatric',
   areaServed: [
     { '@type': 'City', name: 'Klang' },

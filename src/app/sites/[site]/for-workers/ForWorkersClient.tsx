@@ -177,7 +177,7 @@ export default function ForWorkersClient() {
           If you have any questions, contact us at{' '}
           <a href="tel:+60193250457">+6019 325 0457</a>{' '}
           or{' '}
-          <a href="mailto:enquiries@genesiscare.com.my">enquiries@genesiscare.com.my</a>
+          <a href="mailto:hello@genesiscare.com.my">hello@genesiscare.com.my</a>
         </p>
       </div>
     );
