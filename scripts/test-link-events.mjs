@@ -30,5 +30,11 @@ const layout = readFileSync('src/app/sites/[site]/layout.tsx', 'utf8');
 ok('the agency does not also report the care home action', /ADS_WHATSAPP_CONVERSION_SITES = \['centre'\];/.test(layout));
 ok('lcs never loads the Genesis Life Care Ads tag', /OWN_ADS_ACCOUNT_SITES = \['lcs'\]/.test(layout) && /!OWN_ADS_ACCOUNT_SITES\.includes\(siteSlug\)/.test(layout));
 ok('Ads conversions wait for the site setting', /ads=\{settings\.google_ads_id \? ADS_CONVERSIONS\[siteSlug\] : undefined\}/.test(layout));
-ok('the cookie bar names Google Ads only where Ads conversions run', /ads=\{Boolean\(settings\.google_ads_id && ADS_CONVERSIONS\[siteSlug\]\)\}/.test(layout) && /ads \? ADS_TEXT\[lang\] : t\.text/.test(readFileSync('src/components/AnalyticsNotice.tsx', 'utf8')));
+const notice = readFileSync('src/components/AnalyticsNotice.tsx', 'utf8');
+// The cookie bar names Google Ads wherever an Ads tag would load (it used to mention Ads only where ConversionEvents reported Ads actions,
+// which left out the centre site although its Ads tag and WhatsApp conversion run there).
+ok('the cookie bar names Google Ads wherever an Ads tag loads', /adsIds=\{adsTagIds\(settings\.google_ads_id, siteSlug\)\}/.test(layout) && /adsIds\.length \? t\.ads : t\.ga/.test(notice));
+ok('no Google tag in <head>: gtag.js loads only from the consent bar', !/googletagmanager\.com\/gtag\/js/.test(layout) && /googletagmanager\.com\/gtag\/js/.test(notice));
+ok('Consent Mode v2 default is set before any config', notice.indexOf("'consent', 'default'") > -1 && notice.indexOf("'consent', 'default'") < notice.indexOf("w.gtag('config', gaId)"));
+ok('the bar offers Accept and Necessary only', /necessary: 'Necessary only'/.test(notice) && /accept: 'Accept'/.test(notice));
 process.exit(bad ? 1 : 0);
