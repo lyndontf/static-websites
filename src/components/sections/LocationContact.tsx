@@ -121,8 +121,8 @@ export default function LocationContact({ centre, lang }: { centre: ContactInfo;
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-gray-900">{l.email}</p>
-                  <a href="mailto:enquiries@genesiscare.com.my" className="text-sm text-primary hover:underline">
-                    enquiries@genesiscare.com.my
+                  <a href="mailto:hello@genesiscare.com.my" className="text-sm text-primary hover:underline">
+                    hello@genesiscare.com.my
                   </a>
                 </div>
               </div>
