@@ -17,7 +17,7 @@ const centre = {
   slug: 'nursing-home-in-petaling-jaya',
   phone: '+6019 295 0457',
   phoneCTA: '+6019-295-0457',
-  address: '1, Petaling Utama Ave, PJS 1, 58200 Petaling Jaya, Selangor',
+  address: 'Lot 1, Petaling Utama Avenue, Jalan PJS 1/50, Taman Petaling Utama, 46150 Petaling Jaya, Selangor',
   rating: GOOGLE_RATINGS.pj.rating, reviews: GOOGLE_RATINGS.pj.reviews,
   beds: '50+',
   img: '/images/pj-centre.jpg',
@@ -192,10 +192,10 @@ function buildJsonLd(locale: 'en' | 'zh') {
       telephone: '+60192950457',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '1, Petaling Utama Ave, PJS 1',
+        streetAddress: 'Lot 1, Petaling Utama Avenue, Jalan PJS 1/50, Taman Petaling Utama',
         addressLocality: 'Petaling Jaya',
         addressRegion: 'Selangor',
-        postalCode: '58200',
+        postalCode: '46150',
         addressCountry: 'MY',
       },
       areaServed: [

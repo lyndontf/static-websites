@@ -13,6 +13,19 @@ function centreOnly(pairs, permanent = true) {
   }));
 }
 
+/**
+ * Redirect rules for agency.genesiscare.com.my (CMS site glc-hire) only, for the same reason as centreOnly above: redirects()
+ * is shared by every site on this deployment.
+ */
+function agencyOnly(pairs, permanent = true) {
+  return pairs.map(([source, destination]) => ({
+    source,
+    destination,
+    permanent,
+    has: [{ type: 'host', value: 'agency.genesiscare.com.my' }],
+  }));
+}
+
 const nextConfig = {
   trailingSlash: false,
   images: {
@@ -98,6 +111,12 @@ const nextConfig = {
         // The real legal pages (the generic rules below send these to the home page on every other site)
         ['/privacy-policy', '/legal/privacy-policy'],
         ['/terms-of-service', '/legal/terms-of-service'],
+      ]),
+
+      // ── agency.genesiscare.com.my only: the agency places caregivers, not nurses, so /home-nursing became /home-caregiver
+      //    (Lyndon, 5 Dec 2026). The CMS slug is renamed right after this deploys. /ms/ and /zh/ versions never existed. ──
+      ...agencyOnly([
+        ['/home-nursing', '/home-caregiver'],
       ]),
 
       // ── lcs blog: the buyer's guide lost "best" from its address (21 Nov 2026) ──

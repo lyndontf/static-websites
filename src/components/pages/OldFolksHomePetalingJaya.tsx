@@ -11,7 +11,7 @@ const centre = {
   fullName: 'Genesis Life Care Petaling Jaya',
   phone: '+6019 295 0457',
   phoneCTA: '+6019-295-0457',
-  address: '1, Petaling Utama Ave, PJS 1, 58200 Petaling Jaya, Selangor',
+  address: 'Lot 1, Petaling Utama Avenue, Jalan PJS 1/50, Taman Petaling Utama, 46150 Petaling Jaya, Selangor',
   rating: GOOGLE_RATINGS.pj.rating, reviews: GOOGLE_RATINGS.pj.reviews,
   established: '2020',
   beds: '50+',
@@ -205,10 +205,10 @@ function buildJsonLd(locale: 'en' | 'zh') {
       telephone: centre.phone,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '1, Petaling Utama Ave, PJS 1',
+        streetAddress: 'Lot 1, Petaling Utama Avenue, Jalan PJS 1/50, Taman Petaling Utama',
         addressLocality: 'Petaling Jaya',
         addressRegion: 'Selangor',
-        postalCode: '58200',
+        postalCode: '46150',
         addressCountry: 'MY',
       },
       geo: { '@type': 'GeoCoordinates', latitude: centre.lat, longitude: centre.lng },
@@ -334,8 +334,8 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
                   <Bilingual
-                    en="Finding the right old folks home for your loved one is one of the most important decisions a family can make. Our Petaling Jaya centre, located on Petaling Utama Ave, PJS 1, is our flagship facility — purpose-built for elderly care in the Klang Valley."
-                    zh="为亲人找到合适的老年人之家，是家庭需要做出的最重要决定之一。我们位于Petaling Utama Ave、PJS 1的八打灵再也中心是我们的旗舰设施——专为巴生谷的乐龄护理而设。"
+                    en="Finding the right old folks home for your loved one is one of the most important decisions a family can make. Our Petaling Jaya centre, located on Petaling Utama Avenue in Taman Petaling Utama, is our flagship facility — purpose-built for elderly care in the Klang Valley."
+                    zh="为亲人找到合适的老年人之家，是家庭需要做出的最重要决定之一。我们位于Taman Petaling Utama（Petaling Utama Avenue）的八打灵再也中心是我们的旗舰设施——专为巴生谷的乐龄护理而设。"
                   />
                 </p>
                 <p>

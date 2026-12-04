@@ -20,7 +20,7 @@ const selangorCentres = [
     beds: '50+',
     tag: 'Flagship Centre',
     img: '/images/pj-centre.jpg',
-    address: '1, Petaling Utama Ave, PJS 1, 58200 Petaling Jaya, Selangor',
+    address: 'Lot 1, Petaling Utama Avenue, Jalan PJS 1/50, Taman Petaling Utama, 46150 Petaling Jaya, Selangor',
     areas: 'PJ, Kota Damansara, Damansara, Bangsar, Mont Kiara',
   },
   {

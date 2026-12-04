@@ -123,7 +123,7 @@ export const centres: Record<string, CentreData> = {
     slug: 'nursing-home-in-petaling-jaya',
     phone: '+6019 295 0457',
     phoneCTA: '+6019-295-0457',
-    address: '1, Petaling Utama Ave, PJS 1, 58200 Petaling Jaya, Selangor',
+    address: 'Lot 1, Petaling Utama Avenue, Jalan PJS 1/50, Taman Petaling Utama, 46150 Petaling Jaya, Selangor',
     rating: GOOGLE_RATINGS.pj.rating, reviews: GOOGLE_RATINGS.pj.reviews,
     established: '2020',
     beds: '50+',
