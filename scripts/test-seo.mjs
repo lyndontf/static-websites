@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 const js = ts.transpileModule(readFileSync('src/lib/seo.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2019 } }).outputText;
 const mod = { exports: {} }; new Function('module', 'exports', js)(mod, mod.exports);
-const { NOINDEX_SLUGS, isNoindexSlug, pageUrl, buildLanguageMap, titleWithBrandOnce, articleTimes } = mod.exports;
+const { NOINDEX_SLUGS, isNoindexSlug, REDIRECTED_SLUGS, isRedirectedSlug, pageUrl, buildLanguageMap, titleWithBrandOnce, articleTimes } = mod.exports;
 let bad = 0; const ok = (n, c) => { console.log(c ? 'ok  ' : 'FAIL', n); if (!c) bad++; };
 const B = 'https://x.test';
 
@@ -29,6 +29,13 @@ ok('lcs list is the decided four', same(NOINDEX_SLUGS.lcs, ['test-account-terms'
 ok('listed slug is noindex on lcs', ['test-account-terms', 'privacy', 'website-privacy-notice', 'notis-privasi-laman-web'].every((s) => isNoindexSlug('lcs', s)));
 ok('other lcs pages stay indexed', !isNoindexSlug('lcs', 'pricing') && !isNoindexSlug('lcs', 'home') && !isNoindexSlug('lcs', 'security-and-privacy'));
 ok('other sites are not affected', !isNoindexSlug('centre', 'privacy') && !isNoindexSlug('gta', 'privacy') && !isNoindexSlug('nosuchsite', 'privacy'));
+
+// 5. redirected CMS pages stay out of the sitemap, and each one really has a redirect in next.config.js
+ok('centre: /website-privacy-notice is redirected', isRedirectedSlug('centre', 'website-privacy-notice'));
+ok('centre: its target and other pages are not', !isRedirectedSlug('centre', 'legal/privacy-policy') && !isRedirectedSlug('centre', 'home'));
+ok('other sites are not affected (lcs keeps its own /website-privacy-notice)', !isRedirectedSlug('lcs', 'website-privacy-notice') && !isRedirectedSlug('nosuchsite', 'x'));
+const nextConfig = readFileSync('next.config.js', 'utf8');
+ok('every redirected slug has a redirect source', Object.values(REDIRECTED_SLUGS).flat().every((s) => nextConfig.includes(`'/${s}'`)));
 
 // 6. article times
 const t = articleTimes({ published_at: '2026-01-02T00:00:00Z', updated_at: '2026-02-03T04:05:06+08:00' });

@@ -14,6 +14,20 @@ export function isNoindexSlug(site: string, slug: string): boolean {
   return (NOINDEX_SLUGS[site] || []).includes(slug);
 }
 
+/**
+ * Published CMS pages whose address redirects to another page of the same site (next.config.js), per site slug. They are
+ * left out of sitemap.xml: listed, they showed search engines a second address with the redirect target's title and
+ * description (a duplicate in site audits). Remove a slug here when its redirect is undone.
+ */
+export const REDIRECTED_SLUGS: Record<string, readonly string[]> = {
+  // /website-privacy-notice -> /legal/privacy-policy (5 Dec 2026)
+  centre: ['website-privacy-notice'],
+};
+
+export function isRedirectedSlug(site: string, slug: string): boolean {
+  return (REDIRECTED_SLUGS[site] || []).includes(slug);
+}
+
 /** The address of one page in one language. The English home page is the bare base URL. */
 export function pageUrl(baseUrl: string, locale: string, slug: string): string {
   if (locale === 'en') return slug === 'home' ? baseUrl : `${baseUrl}/${slug}`;
