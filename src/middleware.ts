@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { isCentreOnlyPath } from '@/lib/centre-only-paths';
 import { CONTACT_BLOCKED_COUNTRIES } from '@/lib/blocked-countries';
 import siteDomains from '@/generated/site-domains.json';
-import { hasContentZhUrls, isZhPath, toEnPath, toZhPath, zhSiteParam } from '@/lib/zh-urls';
+import { hasContentZhUrls, hasZhPaths, isZhPath, toEnPath, toZhPath, zhSiteParam } from '@/lib/zh-urls';
 import { ZH_TWIN_SLUGS } from '@/lib/zh-twins';
 
 // Which host serves which site comes from the CMS (cms_sites + cms_site_settings.website_url), written into
@@ -149,9 +149,12 @@ export function middleware(request: NextRequest) {
       if (first && (ZH_TWIN_SLUGS as readonly string[]).includes(first)) {
         return new NextResponse('Not Found', { status: 404 });
       }
-      // The ".zh" on the site param is what lets the root layout write <html lang="zh-Hans">.
-      routeSite = zhSiteParam(effectiveSlug);
     }
+  }
+  // Chinese addresses (/zh, /zh/...) of the sites in ZH_PATH_SITES: the ".zh" on the site param is what lets the root
+  // layout write <html lang="zh-Hans">. English addresses keep the plain slug, and lang="en".
+  if (hasZhPaths(effectiveSlug) && isZhPath(sitePath)) {
+    routeSite = zhSiteParam(effectiveSlug);
   }
 
   // Every other request is rewritten to the route tree of its own site: /sites/<slug><path>. The site

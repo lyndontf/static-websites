@@ -77,7 +77,8 @@ export default function CmsContentPage({ page, plainHero = false }: { page: any;
 
         <BilingualHero
           en={{ label: heroLabel, title: heroTitle, subtitle: heroSubtitle }}
-          zh={heroTitleZh ? { label: heroLabel, title: heroTitleZh, subtitle: heroSubtitleZh } : null}
+          // The Chinese label is the Chinese title (the first Chinese H1, also the page's Chinese <title>), not the English one.
+          zh={heroTitleZh ? { label: heroTitleZh, title: heroTitleZh, subtitle: heroSubtitleZh } : null}
         />
       </section>
 
