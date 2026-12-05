@@ -436,7 +436,8 @@ export function ElderlyCareBukitJalilContent({ locale = 'en' }: { locale?: 'en' 
         </div>
       </section>
 
-      <LocationContact centre={centre} />
+      {/* The card names the centre this page promotes (Lyndon, 5 Dec 2026): address, phone and WhatsApp. */}
+      <LocationContact centre={centres['puchong']} />
 
       {/* ── FAQ ────────────────────────────────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-gray-50">

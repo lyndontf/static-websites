@@ -154,4 +154,9 @@ ok('the chat card is told the page\'s centre', /<WhatsAppWidget[\s\S]*?centre=\{
 const widget = readFileSync('src/components/WhatsAppWidget.tsx', 'utf8');
 ok('the chat card uses the centre\'s own number when it has one', /const phone = own \? own\.digits : centralPhone;/.test(widget));
 ok('the chat card keeps the routing code and campaign ref', /withCampaignRef\(code \? `\$\{typed\} \(Ref: \$\{code\}\)` : typed\)/.test(widget) && /wa\.me\/\$\{phone\}\?text=/.test(widget));
+// an area page's Location & Contact card is the centre the page promotes, so its WhatsApp matches the chat card
+for (const [file, key] of [['ElderlyCareBukitJalil', 'puchong'], ['ElderlyCareCheras', 'kajang']]) {
+  const page = readFileSync(`src/components/pages/${file}.tsx`, 'utf8');
+  ok(`${file} card is ${key}, the promoted centre`, page.includes(`<LocationContact centre={centres['${key}']} />`) && new RegExp(`name: '${key === 'kajang' ? 'Kajang' : 'Puchong'}'`).test(page));
+}
 process.exit(bad ? 1 : 0);
