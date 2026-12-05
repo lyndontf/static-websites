@@ -22,6 +22,7 @@ jobs:
       - run: node scripts/check-cacheable.mjs
       # The list of Chinese twin pages used by the sitemap must match the folders.
       - run: node scripts/check-zh-twins.mjs
+      - run: node scripts/test-zh-urls.mjs
       # The public key may read only some CMS columns: a wildcard select on pages or posts would take every site down.
       - run: node scripts/test-cms-columns.mjs
       - run: node scripts/test-lazy-images.mjs
