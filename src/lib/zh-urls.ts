@@ -6,6 +6,7 @@
 //   middleware.ts  ->  rewrite to /sites/maids.zh/zh/faq/process
 //   [site] = "maids.zh": the root layout reads the ".zh" to write <html lang="zh-Hans"> (a layout cannot see the
 //   path), and every page strips it again with parseSiteParam() before looking the site up.
+//   genesiscare.com.my's /zh/ pages travel the same way (/sites/centre.zh/zh/our-services): see ZH_PATH_SITES.
 //   src/app/sites/[site]/zh/page.tsx (home) and zh/[...slugPath]/page.tsx (every other page) render the page.
 
 /** Sites whose pages with `content_zh` are served at /zh/<slug>. The centre site uses hand-built twins instead (zh-twins.ts). */
@@ -15,6 +16,16 @@ const ZH_PARAM_SUFFIX = '.zh';
 
 export function hasContentZhUrls(site: string): boolean {
   return CONTENT_ZH_SITES.includes(site);
+}
+
+/**
+ * Sites whose /zh and /zh/... addresses are Chinese pages, so they render <html lang="zh-Hans">: the CONTENT_ZH_SITES, plus
+ * genesiscare.com.my (centre), whose /zh/ pages are its hand-built twins (zh-twins.ts) and its CMS pages' content_zh.
+ */
+export const ZH_PATH_SITES: readonly string[] = [...CONTENT_ZH_SITES, 'centre'];
+
+export function hasZhPaths(site: string): boolean {
+  return ZH_PATH_SITES.includes(site);
 }
 
 /** The internal [site] route param of a Chinese address: "maids" -> "maids.zh". Set only by middleware.ts. */

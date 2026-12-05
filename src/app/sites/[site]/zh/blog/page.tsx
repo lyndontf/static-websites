@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import { BlogContent } from '@/components/pages/Blog';
+import { parseSiteParam } from '@/lib/zh-urls';
 
 // Real, server-rendered Chinese page at a stable URL — for search engines,
 // ad-quality crawlers, and anyone sharing a direct link, none of which
@@ -9,7 +10,7 @@ import { BlogContent } from '@/components/pages/Blog';
 // pairs for the actual EN/ZH text), just wrapped so it defaults to Chinese
 // instead of English on first paint.
 export async function generateMetadata({ params }: { params: Promise<SiteParams> }): Promise<Metadata> {
-  const { site } = await params;
+  const { site } = parseSiteParam((await params).site);
   const baseUrl = await getSiteBaseUrlBySlug(site);
   return {
     // Root layout wraps this in `%s | ${siteName}` automatically — no manual suffix.
@@ -30,6 +31,6 @@ export async function generateMetadata({ params }: { params: Promise<SiteParams>
 export const revalidate = 60;
 
 export default async function BlogPageZh({ params }: { params: Promise<SiteParams> }) {
-  const { site } = await params;
+  const { site } = parseSiteParam((await params).site);
   return <BlogContent site={site} locale="zh" />;
 }

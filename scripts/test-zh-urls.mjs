@@ -9,6 +9,8 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // site param
 ok('maids has /zh/ addresses, centre and lcs do not', z.hasContentZhUrls('maids') && !z.hasContentZhUrls('centre') && !z.hasContentZhUrls('lcs'));
+ok('/zh/ addresses are Chinese (lang zh-Hans) on maids and centre only', z.hasZhPaths('maids') && z.hasZhPaths('centre') && !z.hasZhPaths('lcs') && !z.hasZhPaths('glc-hire'));
+ok('centre param round trip', same(z.parseSiteParam(z.zhSiteParam('centre')), { site: 'centre', lang: 'zh' }) && same(z.parseSiteParam('centre'), { site: 'centre', lang: 'en' }));
 ok('param round trip', same(z.parseSiteParam(z.zhSiteParam('maids')), { site: 'maids', lang: 'zh' }));
 ok('plain param is English', same(z.parseSiteParam('maids'), { site: 'maids', lang: 'en' }) && same(z.parseSiteParam('glc-hire'), { site: 'glc-hire', lang: 'en' }));
 ok('a bare ".zh" is not a site', same(z.parseSiteParam('.zh'), { site: '.zh', lang: 'en' }));
