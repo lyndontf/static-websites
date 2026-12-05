@@ -340,8 +340,8 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
                 </p>
                 <p>
                   <Bilingual
-                    en="Petaling Jaya is ideal for families looking for accessible, high-quality senior care. Our centre is conveniently located near major hospitals including Sunway Medical Centre and Assunta Hospital."
-                    zh="八打灵再也非常适合寻求便利、高品质乐龄护理的家庭。我们的中心邻近双威医疗中心（Sunway Medical Centre）及安顺医院（Assunta Hospital）等主要医院。"
+                    en="Petaling Jaya is ideal for families looking for accessible, high-quality senior care. Our centre is in PJS 1, Petaling Jaya, easily reached from the major highways."
+                    zh="八打灵再也非常适合寻求便利、高品质乐龄护理的家庭。我们的中心位于八打灵再也 PJS 1，从各主要大道前往都很方便。"
                   />
                 </p>
                 <p>

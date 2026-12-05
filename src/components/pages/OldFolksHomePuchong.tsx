@@ -345,8 +345,8 @@ export function OldFolksHomePuchongContent({ locale = 'en' }: { locale?: 'en' | 
                 </p>
                 <p>
                   <Bilingual
-                    en="Our centre serves many Klang Valley families. We are near Columbia Asia Hospital Puchong and KPJ Damansara Specialist Hospital, and ideal for families from Puchong, Subang Jaya, USJ, Cyberjaya, and Putrajaya."
-                    zh="我们的中心服务许多巴生谷家庭。我们邻近哥伦比亚亚洲医院蒲种分院（Columbia Asia Hospital Puchong）及KPJ白沙罗专科医院，非常适合来自蒲种、梳邦再也、USJ、赛城及布城的家庭。"
+                    en="Our centre serves many Klang Valley families. We are near Columbia Asia Hospital Puchong, with access from the LDP and ELITE highways, and ideal for families from Puchong, Subang Jaya, USJ, Cyberjaya, and Putrajaya."
+                    zh="我们的中心服务许多巴生谷家庭。我们邻近哥伦比亚亚洲医院蒲种分院（Columbia Asia Hospital Puchong），可经LDP及ELITE大道抵达，非常适合来自蒲种、梳邦再也、USJ、赛城及布城的家庭。"
                   />
                 </p>
               </div>
