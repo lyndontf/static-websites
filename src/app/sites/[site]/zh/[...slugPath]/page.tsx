@@ -72,11 +72,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const baseUrl = await getSiteBaseUrlBySlug(site);
   const slug = slugPath.join('/');
 
+  // meta_title_zh / meta_description_zh: the page's own Chinese search title and description, when the CMS has them.
+  const metaTitleZh = page.meta_title_zh?.trim() || null;
+  const metaDescriptionZh = page.meta_description_zh?.trim() || null;
+
   const zhHtml = htmlFragment(page.content_zh);
   if (zhHtml !== null) {
-    const title = zhHtmlTitle(zhHtml) || page.meta_title || page.title;
+    const title = metaTitleZh || zhHtmlTitle(zhHtml) || page.meta_title || page.title;
     return {
       title: { absolute: `${title} | Genesis Life Care` },
+      ...(metaDescriptionZh ? { description: metaDescriptionZh } : {}),
       alternates: {
         canonical: `${baseUrl}/zh/${slug}`,
         languages: { en: `${baseUrl}/${slug}`, zh: `${baseUrl}/zh/${slug}` },
@@ -86,8 +91,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const headingZh = page.content_zh?.find((b: any) => b.type === 'heading' && (b.level === 1 || !b.level));
   const paragraphZh = page.content_zh?.find((b: any) => b.type === 'paragraph');
-  const title = headingZh?.content || headingZh?.text || page.meta_title || page.title;
-  const description = paragraphZh?.content || paragraphZh?.text || page.meta_description || undefined;
+  const title = metaTitleZh || headingZh?.content || headingZh?.text || page.meta_title || page.title;
+  const description = metaDescriptionZh || paragraphZh?.content || paragraphZh?.text || page.meta_description || undefined;
 
   return {
     title,

@@ -74,6 +74,10 @@ export interface CmsPage {
   // same URL, no separate zh- page/locale row. Null/absent means this page
   // has no Chinese translation yet, and the toggle simply has no effect on it.
   content_zh?: ContentBlock[] | null;
+  // Chinese <title> and meta description of the page's /zh/ address (lyndontf/lcs 20280415093000_cms_pages_zh_meta).
+  // Empty: the first Chinese H1 and first Chinese paragraph are used instead.
+  meta_title_zh?: string | null;
+  meta_description_zh?: string | null;
   featured_image_url: string | null;
   status: 'draft' | 'published' | 'archived';
   template: string;
@@ -108,7 +112,7 @@ export interface CmsPost {
 // a line here and a database migration that grants it (lyndontf/lcs, the *_cms_public_columns migration).
 // (One string literal each, so supabase-js can type the rows.)
 export const CMS_PAGE_COLUMNS =
-  'id, site_id, slug, locale, status, template, title, meta_title, meta_description, content, content_zh, featured_image_url, sort_order, published_at, updated_at';
+  'id, site_id, slug, locale, status, template, title, meta_title, meta_description, meta_title_zh, meta_description_zh, content, content_zh, featured_image_url, sort_order, published_at, updated_at';
 export const CMS_POST_COLUMNS =
   'id, site_id, slug, status, template, title, meta_title, meta_description, excerpt, content, featured_image_url, category, tags, author_name, published_at, updated_at';
 

@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
 import { OldFolksHomePuchongContent } from '@/components/pages/OldFolksHomePuchong';
+import { withZhTwinMeta } from '@/lib/zh-twins';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withZhTwinMeta('old-folks-home-in-puchong', {
   title: '蒲种老年人之家',
   description:
     '蒲种现代化老年人之家。24/7护理、康复服务、痴呆症护理及营养膳食。价格实惠。立即预约参观。',
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     description: '蒲种现代化老年人之家。24/7护理、康复服务、痴呆症护理及营养膳食，价格实惠。立即预约参观。',
     images: ['/images/puchong-centre.jpeg'],
   },
-};
+});
 
 export const revalidate = 60;
 

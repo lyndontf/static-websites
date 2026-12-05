@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { ElderlyCareBangsarContent } from '@/components/pages/ElderlyCareBangsar';
+import { withZhTwinMeta } from '@/lib/zh-twins';
 
 // Real, server-rendered Chinese page at a stable URL — for search engines,
 // ad-quality crawlers, and anyone sharing a direct link, none of which
@@ -7,7 +8,7 @@ import { ElderlyCareBangsarContent } from '@/components/pages/ElderlyCareBangsar
 // as /elderly-care-in-bangsar (single source of the page body — see that
 // file's <Bilingual> pairs for the actual EN/ZH text), just wrapped so it
 // defaults to Chinese instead of English on first paint.
-export const metadata: Metadata = {
+export const metadata: Metadata = withZhTwinMeta('elderly-care-in-bangsar', {
   // Root layout wraps this in `%s | ${siteName}` automatically — no manual suffix.
   title: '孟沙附近的老年人护理',
   description:
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     description: '专业老年人护理，靠近孟沙。24/7护理、失智症护理、中风康复。参观我们的Petaling Jaya中心——位于PJS 1，八打灵再也。',
     images: ['/images/pj-centre.jpg'],
   },
-};
+});
 
 export const revalidate = 60;
 
