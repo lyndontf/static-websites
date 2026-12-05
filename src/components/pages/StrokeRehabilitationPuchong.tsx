@@ -13,7 +13,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Puchong',
-  fullName: 'Genesis Life Care Puchong',
+  fullName: 'Genesis Life Care Centre Puchong',
   slug: 'nursing-home-in-puchong',
   phone: '+6019 759 0457',
   phoneCTA: '+6019-759-0457',
@@ -187,7 +187,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
     '@graph': [
       {
         '@type': 'MedicalBusiness',
-        name: 'Genesis Life Care Puchong',
+        name: 'Genesis Life Care Centre Puchong',
         description: 'Professional stroke rehabilitation centre in Puchong offering physiotherapy, occupational therapy, and speech therapy for stroke recovery.',
         url: `https://genesiscare.com.my${urlPrefix}/stroke-rehabilitation-in-puchong`,
         telephone: '+60197590457',

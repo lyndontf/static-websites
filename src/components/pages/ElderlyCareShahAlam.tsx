@@ -13,7 +13,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const nearestCentre = {
   name: 'Klang',
-  fullName: 'Genesis Life Care Klang',
+  fullName: 'Genesis Life Care Centre Klang',
   slug: 'nursing-home-in-klang',
   phone: '+6012 321 0457',
   phoneCTA: '+6012-321-0457',
@@ -144,7 +144,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
   '@graph': [
     {
       '@type': 'MedicalBusiness',
-      name: 'Genesis Life Care Klang',
+      name: 'Genesis Life Care Centre Klang',
       description: 'Professional elderly care and nursing home near Shah Alam, Klang.',
       url: `https://genesiscare.com.my${urlPrefix}/elderly-care-in-shah-alam`,
       telephone: '+60123210457',
@@ -257,7 +257,7 @@ export function ElderlyCareShahAlamContent({ locale = 'en' }: { locale?: 'en' | 
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
                 <img
                   src={nearestCentre.img}
-                  alt="Genesis Life Care Klang — nearest elderly care to Shah Alam"
+                  alt="Genesis Life Care Centre Klang — nearest elderly care to Shah Alam"
                   className="w-full h-[420px] object-cover"
                 />
               </div>

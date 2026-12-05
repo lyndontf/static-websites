@@ -8,7 +8,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Petaling Jaya',
-  fullName: 'Genesis Life Care Petaling Jaya',
+  fullName: 'Genesis Life Care Centre Petaling Jaya',
   phone: '+6019 295 0457',
   phoneCTA: '+6019-295-0457',
   address: 'Lot 1, Petaling Utama Avenue, Jalan PJS 1/50, Taman Petaling Utama, 46150 Petaling Jaya, Selangor',

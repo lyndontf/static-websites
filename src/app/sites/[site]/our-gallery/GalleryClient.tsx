@@ -45,11 +45,11 @@ const galleryImages: GalleryImage[] = [
   { src: '/images/services/halal-lunch.jpg',  alt: 'Balanced lunch meal for residents',         category: 'Dining' },
 
   // ── Our Centres ──
-  { src: '/images/pj-centre.jpg',        alt: 'Genesis Life Care Petaling Jaya centre',   category: 'Our Centres' },
-  { src: '/images/klang-centre.jpg',     alt: 'Genesis Life Care Klang centre',            category: 'Our Centres' },
-  { src: '/images/kajang-centre.jpeg',   alt: 'Genesis Life Care Kajang centre',            category: 'Our Centres' },
-  { src: '/images/puchong-centre.jpeg',  alt: 'Genesis Life Care Puchong centre',           category: 'Our Centres' },
-  { src: '/images/jb-centre.jpeg',       alt: 'Genesis Life Care Johor Bahru centre',       category: 'Our Centres' },
+  { src: '/images/pj-centre.jpg',        alt: 'Genesis Life Care Centre Petaling Jaya',   category: 'Our Centres' },
+  { src: '/images/klang-centre.jpg',     alt: 'Genesis Life Care Centre Klang',            category: 'Our Centres' },
+  { src: '/images/kajang-centre.jpeg',   alt: 'Genesis Life Care Centre Kajang',            category: 'Our Centres' },
+  { src: '/images/puchong-centre.jpeg',  alt: 'Genesis Life Care Centre Puchong',           category: 'Our Centres' },
+  { src: '/images/jb-centre.jpeg',       alt: 'Genesis Life Care Centre Johor Bahru',       category: 'Our Centres' },
 ];
 
 /* ── Component ─────────────────────────────────────────────────────── */

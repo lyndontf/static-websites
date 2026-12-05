@@ -24,7 +24,7 @@ export const metadata: Metadata = withZhTwinMeta('elderly-care-in-damansara', {
   openGraph: {
     title: '白沙罗附近老年人护理 - Genesis Life Care PJ',
     description: '专业老年人护理，靠近白沙罗。24/7护理、失智症护理、中风康复。参观我们位于PJS 1的旗舰中心。',
-    images: [{ url: '/images/pj-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Petaling Jaya — 白沙罗附近老年人护理' }],
+    images: [{ url: '/images/pj-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Petaling Jaya — 白沙罗附近老年人护理' }],
   },
   twitter: {
     card: 'summary_large_image',

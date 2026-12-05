@@ -13,7 +13,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Kajang',
-  fullName: 'Genesis Life Care Kajang',
+  fullName: 'Genesis Life Care Centre Kajang',
   slug: 'nursing-home-kajang',
   phone: '+6019 334 0457',
   phoneCTA: '+6019-334-0457',
@@ -187,7 +187,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
   '@graph': [
     {
       '@type': 'MedicalBusiness',
-      name: 'Genesis Life Care Kajang',
+      name: 'Genesis Life Care Centre Kajang',
       description: 'Professional stroke rehabilitation centre in Kajang offering physiotherapy, occupational therapy, and speech therapy for stroke recovery.',
       url: `https://genesiscare.com.my${urlPrefix}/stroke-rehabilitation-in-kajang`,
       telephone: '+60193340457',

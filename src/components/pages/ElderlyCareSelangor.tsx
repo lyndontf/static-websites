@@ -14,7 +14,7 @@ import { GOOGLE_RATINGS, GOOGLE_SELANGOR } from '@/data/centres';
 const selangorCentres = [
   {
     name: 'Petaling Jaya',
-    fullName: 'Genesis Life Care Petaling Jaya',
+    fullName: 'Genesis Life Care Centre Petaling Jaya',
     slug: 'nursing-home-in-petaling-jaya',
     rating: GOOGLE_RATINGS.pj.rating, reviews: GOOGLE_RATINGS.pj.reviews,
     beds: '50+',
@@ -25,7 +25,7 @@ const selangorCentres = [
   },
   {
     name: 'Klang',
-    fullName: 'Genesis Life Care Klang',
+    fullName: 'Genesis Life Care Centre Klang',
     slug: 'nursing-home-in-klang',
     rating: GOOGLE_RATINGS.klang.rating, reviews: GOOGLE_RATINGS.klang.reviews,
     beds: '120+',
@@ -36,7 +36,7 @@ const selangorCentres = [
   },
   {
     name: 'Kajang',
-    fullName: 'Genesis Life Care Kajang',
+    fullName: 'Genesis Life Care Centre Kajang',
     slug: 'nursing-home-kajang',
     rating: GOOGLE_RATINGS.kajang.rating, reviews: GOOGLE_RATINGS.kajang.reviews,
     beds: '120+',
@@ -47,7 +47,7 @@ const selangorCentres = [
   },
   {
     name: 'Puchong',
-    fullName: 'Genesis Life Care Puchong',
+    fullName: 'Genesis Life Care Centre Puchong',
     slug: 'nursing-home-in-puchong',
     rating: GOOGLE_RATINGS.puchong.rating, reviews: GOOGLE_RATINGS.puchong.reviews,
     beds: '120+',

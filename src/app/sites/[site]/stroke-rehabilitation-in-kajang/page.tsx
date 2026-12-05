@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Stroke Rehabilitation in Kajang - Genesis Life Care',
     description:
       'Comprehensive stroke rehabilitation in Kajang. Physiotherapy, occupational therapy, speech therapy & personalised recovery plans. Visit our Kajang centre.',
-    images: [{ url: '/images/kajang-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Kajang' }],
+    images: [{ url: '/images/kajang-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Kajang' }],
   },
 };
 

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Dementia Care in Klang - Genesis Life Care',
     description:
       'Professional dementia and memory care in Klang. Psychologist-led programmes, 24/7 nursing, safe & secure environment. Book a visit.',
-    images: [{ url: '/images/klang-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Klang — Dementia Care' }],
+    images: [{ url: '/images/klang-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Klang — Dementia Care' }],
   },
 };
 

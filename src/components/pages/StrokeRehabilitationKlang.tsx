@@ -13,7 +13,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Klang',
-  fullName: 'Genesis Life Care Klang',
+  fullName: 'Genesis Life Care Centre Klang',
   slug: 'nursing-home-in-klang',
   phone: '+6012 321 0457',
   phoneCTA: '+6012-321-0457',
@@ -187,7 +187,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
   '@graph': [
     {
       '@type': 'MedicalBusiness',
-      name: 'Genesis Life Care Klang',
+      name: 'Genesis Life Care Centre Klang',
       description: 'Professional stroke rehabilitation centre in Klang offering physiotherapy, occupational therapy, and speech therapy for stroke recovery.',
       url: `https://genesiscare.com.my${urlPrefix}/stroke-rehabilitation-in-klang`,
       telephone: '+60123210457',

@@ -13,7 +13,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const nearestCentre = {
   name: 'Johor Bahru',
-  fullName: 'Genesis Life Care Johor Bahru',
+  fullName: 'Genesis Life Care Centre Johor Bahru',
   slug: 'nursing-home-in-johor-bahru',
   phone: '+6019 282 0457',
   phoneCTA: '+6019-282-0457',
@@ -146,7 +146,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
   '@graph': [
     {
       '@type': 'MedicalBusiness',
-      name: 'Genesis Life Care Johor Bahru',
+      name: 'Genesis Life Care Centre Johor Bahru',
       description: 'Professional elderly care and nursing home in Johor Bahru, Johor.',
       url: `https://genesiscare.com.my${urlPrefix}/elderly-care-in-johor`,
       telephone: '+60192820457',
@@ -262,7 +262,7 @@ export function ElderlyCareJohorContent({ locale = 'en' }: { locale?: 'en' | 'zh
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
                 <img
                   src={nearestCentre.img}
-                  alt="Genesis Life Care Johor Bahru — elderly care in Johor"
+                  alt="Genesis Life Care Centre Johor Bahru — elderly care in Johor"
                   className="w-full h-[420px] object-cover"
                 />
               </div>

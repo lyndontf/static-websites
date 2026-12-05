@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Stroke Rehabilitation in Klang - Genesis Life Care',
     description:
       'Comprehensive stroke rehabilitation in Klang. Physiotherapy, occupational therapy, speech therapy & personalised recovery plans. Visit our Klang centre.',
-    images: [{ url: '/images/klang-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Klang' }],
+    images: [{ url: '/images/klang-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Klang' }],
   },
 };
 

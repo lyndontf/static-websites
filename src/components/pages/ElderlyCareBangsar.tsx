@@ -13,7 +13,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const nearestCentre = {
   name: 'Petaling Jaya',
-  fullName: 'Genesis Life Care Petaling Jaya',
+  fullName: 'Genesis Life Care Centre Petaling Jaya',
   slug: 'nursing-home-in-petaling-jaya',
   phone: '+6019 295 0457',
   phoneCTA: '+6019-295-0457',
@@ -145,7 +145,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
   '@graph': [
     {
       '@type': 'MedicalBusiness',
-      name: 'Genesis Life Care Petaling Jaya',
+      name: 'Genesis Life Care Centre Petaling Jaya',
       description: 'Professional elderly care and nursing home near Bangsar, Petaling Jaya.',
       url: `https://genesiscare.com.my${urlPrefix}/elderly-care-in-bangsar`,
       telephone: '+60192950457',
@@ -258,7 +258,7 @@ export function ElderlyCareBangsarContent({ locale = 'en' }: { locale?: 'en' | '
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
                 <img
                   src={nearestCentre.img}
-                  alt="Genesis Life Care Petaling Jaya — nearest elderly care to Bangsar"
+                  alt="Genesis Life Care Centre Petaling Jaya — nearest elderly care to Bangsar"
                   className="w-full h-[420px] object-cover"
                 />
               </div>
