@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { captureAttribution } from '@/lib/attribution';
+import { captureAttribution, whatsAppHrefWithCampaign } from '@/lib/attribution';
 
 // Remembers the landing page's UTM tags / campaign code so the enquiry forms can send them (lcs#974).
 //
@@ -16,6 +16,21 @@ export default function TrackingScript() {
   useEffect(() => {
     captureAttribution();
   }, [pathname]);
+
+  // static-websites#8 rebuilt: a WhatsApp link with pre-filled text gets the visit's utm_campaign as a short "Ref:" at the moment it is
+  // tapped (so links written in CMS pages are covered too). Nothing is sent anywhere: the visitor sees the text in WhatsApp and sends it.
+  // Capture phase, so the link already carries the ref when the browser follows it.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.('a');
+      const href = link?.getAttribute('href');
+      if (!link || !href) return;
+      const next = whatsAppHrefWithCampaign(href);
+      if (next) link.setAttribute('href', next);
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
 
   return null;
 }

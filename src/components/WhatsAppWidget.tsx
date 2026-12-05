@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { pageWhatsAppCode } from '@/lib/attribution';
+import { pageWhatsAppCode, withCampaignRef } from '@/lib/attribution';
 import { useSiteLang } from '@/lib/useSiteLang';
 
 const WA_MESSAGES = {
@@ -60,7 +60,8 @@ export default function WhatsAppWidget({ phone }: WhatsAppWidgetProps) {
   function sendMessage() {
     const typed = input.trim() || 'Hello, I have a question about Genesis Life Care.';
     const code = pageWhatsAppCode();   // lcs#977: routes the chat to the page's centre in LCS
-    const text = code ? `${typed} (Ref: ${code})` : typed;
+    // static-websites#8 rebuilt: a visit that came with a utm_campaign also names it, after the routing code
+    const text = withCampaignRef(code ? `${typed} (Ref: ${code})` : typed);
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 
