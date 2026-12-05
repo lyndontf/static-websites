@@ -5,12 +5,21 @@ import { getSiteIdBySlug, getSiteBaseUrlBySlug } from '@/lib/site-context';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import { getLanguageAlternates } from '@/lib/seo-alternates';
 import { isNoindexSlug } from '@/lib/seo';
+import { zhExtraLocales } from '@/lib/zh-urls';
+import { ZH_TWIN_SLUGS } from '@/lib/zh-twins';
+
+/** Whether `slug` has a hand-built Chinese twin at /zh/<slug> (genesiscare.com.my only, zh-twins.ts). */
+export function isZhTwinSlug(slug: string): boolean {
+  return (ZH_TWIN_SLUGS as readonly string[]).includes(slug);
+}
 
 export async function generateCmsMetadata(site: string, slug: string): Promise<Metadata> {
   const [siteId, baseUrl] = await Promise.all([getSiteIdBySlug(site), getSiteBaseUrlBySlug(site)]);
   const page = await getPageBySlug(slug, siteId || undefined);
   if (!page) return {};
-  const languages = await getLanguageAlternates(siteId || undefined, baseUrl, slug);
+  // A page with a Chinese version (its content_zh, or a hand-built twin such as /zh/blog) names it, so the hreflang is
+  // two-way: the Chinese page always names this one.
+  const languages = await getLanguageAlternates(siteId || undefined, baseUrl, slug, zhExtraLocales(site, slug, page.content_zh, isZhTwinSlug(slug)));
   return {
     title: { absolute: page.meta_title || page.title },
     description: page.meta_description || undefined,

@@ -5,8 +5,14 @@ export const metadata: Metadata = {
   title: "Elderly Care Services in Malaysia",
   description:
     'Elderly care services at 5 centres: 24/7 nursing, dementia care, stroke rehab, palliative care, post-op recovery, respite care and day care. Book a visit.',
+  // Canonical + reciprocal hreflang: the Chinese twin already points back at this page.
   alternates: {
     canonical: 'https://genesiscare.com.my/our-services',
+    languages: {
+      en: 'https://genesiscare.com.my/our-services',
+      zh: 'https://genesiscare.com.my/zh/our-services',
+      'x-default': 'https://genesiscare.com.my/our-services',
+    },
   },
   openGraph: {
     title: 'Elderly Care Services in Malaysia | Genesis Life Care',

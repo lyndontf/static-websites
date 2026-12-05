@@ -1,7 +1,9 @@
 import { Metadata } from 'next';
 import { getSiteBaseUrlBySlug, getSiteIdBySlug, type SiteParams } from '@/lib/site-context';
 import { getSiteSettings } from '@/lib/supabase';
-import { generateCmsMetadata } from '@/lib/cms-html-page';
+import { generateCmsMetadata, isZhTwinSlug } from '@/lib/cms-html-page';
+import { getLanguageAlternates } from '@/lib/seo-alternates';
+import { zhExtraLocales } from '@/lib/zh-urls';
 import { BlogContent } from '@/components/pages/Blog';
 
 export async function generateMetadata({ params }: { params: Promise<SiteParams> }): Promise<Metadata> {
@@ -18,6 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<SiteParams>
     description: siteName ? `News and updates from ${siteName}` : undefined,
     alternates: {
       canonical: `${baseUrl}/blog`,
+      // genesiscare.com.my's /zh/blog twin names this page, so this one names it back.
+      languages: await getLanguageAlternates(siteId || undefined, baseUrl, 'blog', zhExtraLocales(site, 'blog', null, isZhTwinSlug('blog'))),
     },
   };
 }
