@@ -83,7 +83,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ...(metaDescriptionZh ? { description: metaDescriptionZh } : {}),
       alternates: {
         canonical: `${baseUrl}/zh/${slug}`,
-        languages: { en: `${baseUrl}/${slug}`, zh: `${baseUrl}/zh/${slug}` },
+        languages: { en: `${baseUrl}/${slug}`, zh: `${baseUrl}/zh/${slug}`, 'x-default': `${baseUrl}/${slug}` },
       },
     };
   }
@@ -101,6 +101,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       languages: {
         en: `${baseUrl}/${slug}`,
         zh: `${baseUrl}/zh/${slug}`,
+        'x-default': `${baseUrl}/${slug}`,
       },
     },
     openGraph: {
