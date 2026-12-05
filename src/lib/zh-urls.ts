@@ -43,6 +43,23 @@ export function isCentreZhCmsSlug(slug: string): boolean {
   return /^[a-z0-9-]+$/.test(slug) || CENTRE_ZH_LEGAL_SLUGS.includes(slug);
 }
 
+/**
+ * The languages an English page has besides its own rows, for getLanguageAlternates() (seo-alternates.ts): ['zh'] when
+ * the page also has a /zh/<slug> address, else []. Every English page with a Chinese version must name it in hreflang,
+ * because the Chinese page always names the English one (the links must be two-way). The Chinese address exists when:
+ * - CONTENT_ZH_SITES (maids): the page has content_zh (zh/[...slugPath] and zh/page.tsx via content-zh-page.tsx);
+ * - centre (genesiscare.com.my): the slug is a hand-built twin (`isCentreTwin`, ZH_TWIN_SLUGS in zh-twins.ts), or the
+ *   page has content_zh and zh/[...slugPath]/page.tsx serves its slug (isCentreZhCmsSlug; never 'home': /zh is not a page
+ *   there).
+ * A page with no Chinese version gets no zh alternate.
+ */
+export function zhExtraLocales(site: string, slug: string, contentZh: unknown, isCentreTwin = false): string[] {
+  const hasContentZh = Array.isArray(contentZh) && contentZh.length > 0;
+  if (hasContentZhUrls(site)) return hasContentZh ? ['zh'] : [];
+  if (site === 'centre') return isCentreTwin || (hasContentZh && slug !== 'home' && isCentreZhCmsSlug(slug)) ? ['zh'] : [];
+  return [];
+}
+
 /** The internal [site] route param of a Chinese address: "maids" -> "maids.zh". Set only by middleware.ts. */
 export function zhSiteParam(site: string): string {
   return site + ZH_PARAM_SUFFIX;
