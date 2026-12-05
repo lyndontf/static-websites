@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Dementia Care in Puchong - Genesis Life Care',
     description:
       'Professional dementia and memory care in Puchong. Psychologist-led programmes, 24/7 nursing, safe & secure environment. Book a visit.',
-    images: [{ url: '/images/puchong-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Puchong — Dementia Care' }],
+    images: [{ url: '/images/puchong-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Puchong — Dementia Care' }],
   },
 };
 

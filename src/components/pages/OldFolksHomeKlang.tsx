@@ -8,7 +8,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Klang',
-  fullName: 'Genesis Life Care Klang',
+  fullName: 'Genesis Life Care Centre Klang',
   phone: '+6012 321 0457',
   phoneCTA: '+6012-321-0457',
   address: '3, Jalan Istana, Kawasan 1, 41000 Klang, Selangor',

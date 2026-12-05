@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Stroke Rehabilitation in Johor Bahru - Genesis Life Care',
     description:
       'Comprehensive stroke rehabilitation in JB. Physiotherapy, occupational therapy, speech therapy & personalised recovery plans. Visit our Johor Bahru centre.',
-    images: [{ url: '/images/jb-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Johor Bahru' }],
+    images: [{ url: '/images/jb-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Johor Bahru' }],
   },
 };
 

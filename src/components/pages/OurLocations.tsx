@@ -166,7 +166,7 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
                 <div className="md:w-2/5 aspect-[4/3] md:aspect-auto overflow-hidden bg-[#eaf3f6] flex-shrink-0">
                   <img
                     src={c.img}
-                    alt={`Genesis Life Care ${c.name} centre`}
+                    alt={`Genesis Life Care Centre ${c.name}`}
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -186,7 +186,7 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
                   </div>
 
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-[#173039] mb-2 tracking-tight">
-                    Genesis Life Care {c.name}
+                    Genesis Life Care Centre {c.name}
                   </h2>
 
                   {/* Rating */}

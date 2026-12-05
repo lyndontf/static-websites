@@ -24,7 +24,7 @@ export const metadata: Metadata = withZhTwinMeta('elderly-care-in-shah-alam', {
   openGraph: {
     title: '莎阿南附近的老年人护理 - Genesis Life Care Klang',
     description: '莎阿南附近的专业老年人护理。24/7护理、失智症护理、中风康复。参观我们位于Jalan Istana，Klang的Klang中心。',
-    images: [{ url: '/images/klang-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Klang' }],
+    images: [{ url: '/images/klang-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Klang' }],
   },
   twitter: {
     card: 'summary_large_image',

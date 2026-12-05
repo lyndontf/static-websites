@@ -8,7 +8,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Johor Bahru',
-  fullName: 'Genesis Life Care Johor Bahru',
+  fullName: 'Genesis Life Care Centre Johor Bahru',
   phone: '+6019 282 0457',
   phoneCTA: '+6019-282-0457',
   address: 'Level 6, Holiday Plaza Tower, Jalan Dato Sulaiman, Taman Century, 80250 Johor Bahru, Johor',

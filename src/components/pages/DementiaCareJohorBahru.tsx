@@ -13,7 +13,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Johor Bahru',
-  fullName: 'Genesis Life Care Johor Bahru',
+  fullName: 'Genesis Life Care Centre Johor Bahru',
   slug: 'nursing-home-in-johor-bahru',
   phone: '+6019 282 0457',
   phoneCTA: '+6019-282-0457',
@@ -186,7 +186,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
   '@graph': [
     {
       '@type': 'MedicalBusiness',
-      name: 'Genesis Life Care Johor Bahru — Dementia Care',
+      name: 'Genesis Life Care Centre Johor Bahru — Dementia Care',
       description: 'Specialised dementia and memory care in Johor Bahru, Johor.',
       url: `https://genesiscare.com.my${urlPrefix}/dementia-care-in-johor-bahru`,
       telephone: '+60192820457',
@@ -275,7 +275,7 @@ export function DementiaCareJBContent({ locale = 'en' }: { locale?: 'en' | 'zh' 
 
             <div className="relative hidden lg:block">
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
-                <img src={centre.img} alt="Genesis Life Care Johor Bahru — dementia care centre" className="w-full h-[420px] object-cover" />
+                <img src={centre.img} alt="Genesis Life Care Centre Johor Bahru — dementia care centre" className="w-full h-[420px] object-cover" />
               </div>
               <div className="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-lg px-5 py-3 flex items-center gap-3">
                 <div className="bg-primary/10 rounded-full p-2">

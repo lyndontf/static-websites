@@ -13,7 +13,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Klang',
-  fullName: 'Genesis Life Care Klang',
+  fullName: 'Genesis Life Care Centre Klang',
   slug: 'nursing-home-in-klang',
   phone: '+6012 321 0457',
   phoneCTA: '+6012-321-0457',
@@ -186,7 +186,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
   '@graph': [
     {
       '@type': 'MedicalBusiness',
-      name: 'Genesis Life Care Klang — Dementia Care',
+      name: 'Genesis Life Care Centre Klang — Dementia Care',
       description: 'Specialised dementia and memory care in Klang, Selangor.',
       url: `https://genesiscare.com.my${urlPrefix}/dementia-care-in-klang`,
       telephone: '+60123210457',
@@ -293,7 +293,7 @@ export function DementiaCareKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
                 <img
                   src={centre.img}
-                  alt="Genesis Life Care Klang — dementia care centre"
+                  alt="Genesis Life Care Centre Klang — dementia care centre"
                   className="w-full h-[420px] object-cover"
                 />
               </div>

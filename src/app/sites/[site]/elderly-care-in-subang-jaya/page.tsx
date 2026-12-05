@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Elderly Care Near Subang Jaya - Genesis Life Care',
     description:
       'Professional elderly care near Subang Jaya. Two nearby centres in PJ and Puchong. 24/7 nursing, dementia care, stroke rehabilitation.',
-    images: [{ url: '/images/pj-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Petaling Jaya' }],
+    images: [{ url: '/images/pj-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Petaling Jaya' }],
   },
 };
 

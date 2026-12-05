@@ -49,7 +49,7 @@ export type CentreData = {
 export const centres: Record<string, CentreData> = {
   klang: {
     name: 'Klang',
-    fullName: 'Genesis Life Care Klang',
+    fullName: 'Genesis Life Care Centre Klang',
     slug: 'nursing-home-in-klang',
     phone: '+6012 321 0457',
     phoneCTA: '+6012-321-0457',
@@ -68,7 +68,7 @@ export const centres: Record<string, CentreData> = {
       { label: 'Care Team', value: '25+', sub: 'Professionals' },
     ],
     facilityImages: [
-      { src: '/images/klang-centre.jpg', alt: 'Genesis Life Care Klang exterior' },
+      { src: '/images/klang-centre.jpg', alt: 'Genesis Life Care Centre Klang exterior' },
       { src: '/images/services/rehab-department.jpg', alt: 'Rehabilitation area' },
       { src: '/images/services/bedded-room.jpg', alt: 'Comfortable living space' },
       { src: '/images/services/common-area-scenic.jpg', alt: 'Common area' },
@@ -119,7 +119,7 @@ export const centres: Record<string, CentreData> = {
 
   'petaling-jaya': {
     name: 'Petaling Jaya',
-    fullName: 'Genesis Life Care Petaling Jaya',
+    fullName: 'Genesis Life Care Centre Petaling Jaya',
     slug: 'nursing-home-in-petaling-jaya',
     phone: '+6019 295 0457',
     phoneCTA: '+6019-295-0457',
@@ -138,7 +138,7 @@ export const centres: Record<string, CentreData> = {
       { label: 'Care Team', value: '30+', sub: 'Professionals' },
     ],
     facilityImages: [
-      { src: '/images/pj-centre.jpg', alt: 'Genesis Life Care Petaling Jaya exterior' },
+      { src: '/images/pj-centre.jpg', alt: 'Genesis Life Care Centre Petaling Jaya exterior' },
       { src: '/images/services/rehab-department.jpg', alt: 'Rehabilitation area' },
       { src: '/images/services/bedded-room.jpg', alt: 'Comfortable living space' },
       { src: '/images/services/common-area-scenic.jpg', alt: 'Common area' },
@@ -189,7 +189,7 @@ export const centres: Record<string, CentreData> = {
 
   puchong: {
     name: 'Puchong',
-    fullName: 'Genesis Life Care Puchong',
+    fullName: 'Genesis Life Care Centre Puchong',
     slug: 'nursing-home-in-puchong',
     phone: '+6019 759 0457',
     phoneCTA: '+6019-759-0457',
@@ -208,7 +208,7 @@ export const centres: Record<string, CentreData> = {
       { label: 'Care Team', value: '20+', sub: 'Professionals' },
     ],
     facilityImages: [
-      { src: '/images/puchong-centre.jpeg', alt: 'Genesis Life Care Puchong exterior' },
+      { src: '/images/puchong-centre.jpeg', alt: 'Genesis Life Care Centre Puchong exterior' },
       { src: '/images/services/rehab-department.jpg', alt: 'Rehabilitation area' },
       { src: '/images/services/bedded-room.jpg', alt: 'Comfortable living space' },
       { src: '/images/services/common-area-scenic.jpg', alt: 'Common area' },
@@ -259,7 +259,7 @@ export const centres: Record<string, CentreData> = {
 
   kajang: {
     name: 'Kajang',
-    fullName: 'Genesis Life Care Kajang',
+    fullName: 'Genesis Life Care Centre Kajang',
     slug: 'nursing-home-kajang',
     phone: '+6019 334 0457',
     phoneCTA: '+6019-334-0457',
@@ -278,7 +278,7 @@ export const centres: Record<string, CentreData> = {
       { label: 'Care Team', value: '20+', sub: 'Professionals' },
     ],
     facilityImages: [
-      { src: '/images/kajang-centre.jpeg', alt: 'Genesis Life Care Kajang exterior' },
+      { src: '/images/kajang-centre.jpeg', alt: 'Genesis Life Care Centre Kajang exterior' },
       { src: '/images/services/rehab-department.jpg', alt: 'Rehabilitation area' },
       { src: '/images/services/bedded-room.jpg', alt: 'Comfortable living space' },
       { src: '/images/services/common-area-scenic.jpg', alt: 'Common area' },
@@ -329,7 +329,7 @@ export const centres: Record<string, CentreData> = {
 
   'johor-bahru': {
     name: 'Johor Bahru',
-    fullName: 'Genesis Life Care Johor Bahru',
+    fullName: 'Genesis Life Care Centre Johor Bahru',
     slug: 'nursing-home-in-johor-bahru',
     phone: '+6019 282 0457',
     phoneCTA: '+6019-282-0457',
@@ -348,7 +348,7 @@ export const centres: Record<string, CentreData> = {
       { label: 'Care Team', value: '20+', sub: 'Professionals' },
     ],
     facilityImages: [
-      { src: '/images/jb-centre.jpeg', alt: 'Genesis Life Care Johor Bahru exterior' },
+      { src: '/images/jb-centre.jpeg', alt: 'Genesis Life Care Centre Johor Bahru exterior' },
       { src: '/images/services/rehab-department.jpg', alt: 'Rehabilitation area' },
       { src: '/images/services/bedded-room.jpg', alt: 'Comfortable living space' },
       { src: '/images/services/common-area-scenic.jpg', alt: 'Common area' },

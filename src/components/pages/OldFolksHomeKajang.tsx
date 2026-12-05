@@ -8,7 +8,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Kajang',
-  fullName: 'Genesis Life Care Kajang',
+  fullName: 'Genesis Life Care Centre Kajang',
   phone: '+6019 334 0457',
   phoneCTA: '+6019-334-0457',
   address: '41, Jalan Ria 1, Kawasan Perindustrian Ria, 43500 Kajang, Selangor',

@@ -759,7 +759,7 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
                 <div className="aspect-[4/3] w-full overflow-hidden bg-gray-100">
                   <img
                     src={loc.img}
-                    alt={`Genesis Life Care ${loc.name} centre`}
+                    alt={`Genesis Life Care Centre ${loc.name}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>

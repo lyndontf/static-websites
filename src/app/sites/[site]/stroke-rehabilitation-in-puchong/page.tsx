@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Stroke Rehabilitation in Puchong - Genesis Life Care',
     description:
       'Comprehensive stroke rehabilitation in Puchong. Physiotherapy, occupational therapy, speech therapy & personalised recovery plans. Visit our Puchong centre.',
-    images: [{ url: '/images/puchong-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Puchong' }],
+    images: [{ url: '/images/puchong-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Puchong' }],
   },
 };
 

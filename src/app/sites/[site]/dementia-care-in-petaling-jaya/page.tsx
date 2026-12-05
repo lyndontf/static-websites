@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Dementia Care in Petaling Jaya - Genesis Life Care',
     description:
       'Professional dementia and memory care in Petaling Jaya. Psychologist-led programmes, 24/7 nursing, safe & secure environment. Book a visit.',
-    images: [{ url: '/images/pj-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Petaling Jaya — Dementia Care' }],
+    images: [{ url: '/images/pj-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Petaling Jaya — Dementia Care' }],
   },
 };
 

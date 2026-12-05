@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Stroke Rehabilitation in Petaling Jaya - Genesis Life Care',
     description:
       'Comprehensive stroke rehabilitation in PJ. Physiotherapy, occupational therapy, speech therapy & personalised recovery plans. Visit our Petaling Jaya centre.',
-    images: [{ url: '/images/pj-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Petaling Jaya' }],
+    images: [{ url: '/images/pj-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Petaling Jaya' }],
   },
 };
 

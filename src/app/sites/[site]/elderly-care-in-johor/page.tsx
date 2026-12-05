@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Elderly Care in Johor - Genesis Life Care Johor Bahru',
     description:
       'Professional elderly care in Johor. 24/7 nursing, dementia care, stroke rehabilitation at our Johor Bahru centre. Book a visit.',
-    images: [{ url: '/images/jb-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Johor Bahru' }],
+    images: [{ url: '/images/jb-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Johor Bahru' }],
   },
 };
 

@@ -14,7 +14,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 const centre = {
   name: 'Johor Bahru',
   shortName: 'JB',
-  fullName: 'Genesis Life Care Johor Bahru',
+  fullName: 'Genesis Life Care Centre Johor Bahru',
   slug: 'nursing-home-in-johor-bahru',
   phone: '+6019 282 0457',
   phoneCTA: '+6019-282-0457',
@@ -188,7 +188,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
   '@graph': [
     {
       '@type': 'MedicalBusiness',
-      name: 'Genesis Life Care Johor Bahru',
+      name: 'Genesis Life Care Centre Johor Bahru',
       description: 'Professional stroke rehabilitation centre in Johor Bahru offering physiotherapy, occupational therapy, and speech therapy for stroke recovery.',
       url: `https://genesiscare.com.my${urlPrefix}/stroke-rehabilitation-in-johor-bahru`,
       telephone: '+60192820457',

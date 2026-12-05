@@ -8,7 +8,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Puchong',
-  fullName: 'Genesis Life Care Puchong',
+  fullName: 'Genesis Life Care Centre Puchong',
   phone: '+6019 759 0457',
   phoneCTA: '+6019-759-0457',
   address: '16, Jln TPP 1/1, Taman Perindustrian Puchong, 47100 Puchong, Selangor',

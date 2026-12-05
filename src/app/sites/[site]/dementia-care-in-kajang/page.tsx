@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: 'Dementia Care in Kajang - Genesis Life Care',
     description:
       'Professional dementia and memory care in Kajang. Psychologist-led programmes, 24/7 nursing, safe & secure environment. Book a visit.',
-    images: [{ url: '/images/kajang-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Kajang — Dementia Care' }],
+    images: [{ url: '/images/kajang-centre.jpeg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Kajang — Dementia Care' }],
   },
 };
 

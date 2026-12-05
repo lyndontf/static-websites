@@ -13,7 +13,7 @@ import { GOOGLE_RATINGS } from '@/data/centres';
 
 const centre = {
   name: 'Petaling Jaya',
-  fullName: 'Genesis Life Care Petaling Jaya',
+  fullName: 'Genesis Life Care Centre Petaling Jaya',
   slug: 'nursing-home-in-petaling-jaya',
   phone: '+6019 295 0457',
   phoneCTA: '+6019-295-0457',
@@ -187,7 +187,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
     '@graph': [
       {
         '@type': 'MedicalBusiness',
-        name: 'Genesis Life Care Petaling Jaya',
+        name: 'Genesis Life Care Centre Petaling Jaya',
         description: 'Professional stroke rehabilitation centre in Petaling Jaya offering physiotherapy, occupational therapy, and speech therapy for stroke recovery.',
         url: `https://genesiscare.com.my${urlPrefix}/stroke-rehabilitation-in-petaling-jaya`,
         telephone: '+60192950457',

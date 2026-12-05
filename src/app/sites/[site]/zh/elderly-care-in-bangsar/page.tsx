@@ -24,7 +24,7 @@ export const metadata: Metadata = withZhTwinMeta('elderly-care-in-bangsar', {
   openGraph: {
     title: '孟沙附近老年人护理 - Genesis Life Care PJ',
     description: '专业老年人护理，靠近孟沙。24/7护理、失智症护理、中风康复。参观我们的Petaling Jaya中心——位于PJS 1，八打灵再也。',
-    images: [{ url: '/images/pj-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Petaling Jaya — 孟沙附近老年人护理' }],
+    images: [{ url: '/images/pj-centre.jpg', width: 1200, height: 630, alt: 'Genesis Life Care Centre Petaling Jaya — 孟沙附近老年人护理' }],
   },
   twitter: {
     card: 'summary_large_image',
