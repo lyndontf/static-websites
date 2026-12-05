@@ -106,4 +106,52 @@ ok('Maids chat widget adds the campaign', /withCampaignRef\(`\$\{typed\} Ref: \$
 const sb = readFileSync('src/lib/supabase.ts', 'utf8');
 ok('booking sends code / utm / landing with the form', /form_type: 'booking', \.\.\.booking,\s*code: meta\.code, utm: meta\.utm, landing: meta\.landing/.test(sb));
 ok('attribution module sets no cookie and calls nothing', !/document\.cookie|fetch\(|sendBeacon/.test(readFileSync('src/lib/attribution.ts', 'utf8')));
+// ── Centre pages chat with the centre's own WhatsApp (Lyndon, 5 Dec 2026; src/lib/centre-whatsapp.ts) ──
+const cwJs = ts.transpileModule(readFileSync('src/lib/centre-whatsapp.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2019 } }).outputText;
+const cwm = { exports: {} }; new Function('module', 'exports', cwJs)(cwm, cwm.exports);
+const CW = cwm.exports;
+const OWN = { klang: '60123210457', 'petaling-jaya': '60192950457', puchong: '60197590457', kajang: '60193340457', 'johor-bahru': '60192820457' };
+ok('central line is 60193250457', CW.CENTRAL_WHATSAPP === '60193250457');
+for (const [key, digits] of Object.entries(OWN)) {
+  ok(`${key} uses its own number ${digits}`, CW.CENTRE_WHATSAPP[key].digits === digits);
+  const nursing = key === 'kajang' ? 'nursing-home-kajang' : `nursing-home-in-${key}`;
+  for (const page of [nursing, `dementia-care-in-${key}`, `old-folks-home-in-${key}`, `stroke-rehabilitation-in-${key}`]) {
+    for (const path of [`/${page}`, `/zh/${page}`, `/${page}/`]) ok(`${path} -> ${key}`, CW.centreForPath(path) === key && CW.whatsAppForPath(path) === digits);
+  }
+}
+for (const [area, key] of Object.entries({ bangsar: 'petaling-jaya', damansara: 'petaling-jaya', 'bukit-jalil': 'puchong', cheras: 'kajang', 'shah-alam': 'klang', johor: 'johor-bahru' })) {
+  ok(`/elderly-care-in-${area} -> nearest centre ${key}`, CW.centreForPath(`/elderly-care-in-${area}`) === key && CW.centreForPath(`/zh/elderly-care-in-${area}`) === key);
+}
+for (const path of ['/', '/zh', '/our-services', '/zh/our-services', '/pricing', '/blog', '/blog/old-folks-home-in-klang-guide', '/legal/privacy-policy', '/careers',
+  '/contact', '/our-locations', '/zh/our-locations', '/dementia-care', '/stroke-rehabilitation-centre', '/elderly-care-in-subang-jaya',
+  '/elderly-care-in-selangor', '/nursing-home-in-kuala-lumpur', '/nursing-home-cost-malaysia', '/old-folks-home-in-klang-extra', '', null, undefined]) {
+  ok(`group page ${JSON.stringify(path)} keeps the central line`, CW.centreForPath(path) === null && CW.whatsAppForPath(path) === '60193250457');
+}
+ok('a mobile becomes wa.me digits', CW.whatsAppDigits('+6012 321 0457') === '60123210457' && CW.whatsAppDigits('0193340457') === '60193340457' && CW.whatsAppDigits('+60192820457') === '60192820457');
+ok('a landline cannot take WhatsApp: central line', CW.whatsAppDigits('+603 3382 1457') === '60193250457' && CW.whatsAppDigits('03-3382 1457') === '60193250457' && CW.whatsAppDigits('07-123 4567') === '60193250457');
+ok('no phone: central line', CW.whatsAppDigits('') === '60193250457' && CW.whatsAppDigits(undefined) === '60193250457');
+// the numbers must agree with the centre data the pages show (src/data/centres.ts) and the Quick Enquiry card
+const centresSrc = readFileSync('src/data/centres.ts', 'utf8');
+for (const [key, digits] of Object.entries(OWN)) {
+  const at = centresSrc.indexOf(`slug: '${key === 'kajang' ? 'nursing-home-kajang' : `nursing-home-in-${key}`}'`);
+  const phone = at < 0 ? undefined : /phone: '([^']+)'/.exec(centresSrc.slice(at))?.[1];
+  ok(`centres.ts ${key} phone ${phone} is the same WhatsApp`, !!phone && CW.whatsAppDigits(phone) === digits);
+  ok(`Quick Enquiry card ${key} WhatsApp is the same`, readFileSync('src/components/QuickEnquiryCard.tsx', 'utf8').includes(`wa: '${digits}'`));
+}
+// Google Ads "Centre WhatsApp click" / "Agency WhatsApp click" and GA4 whatsapp_click match the kind of link, never the number
+for (const digits of [...Object.values(OWN), '60193250457']) {
+  ok(`wa.me/${digits} counts as a WhatsApp click`, linkEventFor(`https://wa.me/${digits}`) === 'whatsapp_click' && linkEventFor(`https://wa.me/${digits}?text=Hi%20(Ref%3A%20GKLG2610-WB)`) === 'whatsapp_click');
+  ok(`wa.me/${digits} with text gets the campaign ref`, (() => { visit('https://genesiscare.com.my/dementia-care-in-klang?utm_campaign=jan'); return A.whatsAppHrefWithCampaign(`https://wa.me/${digits}?text=Hi%20(Ref%3A%20GKLG2610-WB)`) === `https://wa.me/${digits}?text=Hi%20(Ref%3A%20GKLG2610-WB%2C%20jan)`; })());
+}
+const centreAdsScript = /ADS_WHATSAPP_CONVERSION_SITES\.includes\(siteSlug\)[\s\S]*?__html: `([^`]*)`/.exec(layout)?.[1] || '';
+ok('the centre Ads WhatsApp conversion matches any wa.me / api.whatsapp.com link', /indexOf\('wa\.me'\)!==-1\|\|h\.indexOf\('api\.whatsapp\.com'\)!==-1/.test(centreAdsScript) && !/601\d{8,9}/.test(centreAdsScript));
+ok('ConversionEvents and link-events never read a number', !/601\d{8,9}/.test(src) && !/601\d{8,9}/.test(readFileSync('src/lib/link-events.ts', 'utf8')));
+// wiring: the Location & Contact button and the chat card use the page's centre
+const lc = readFileSync('src/components/sections/LocationContact.tsx', 'utf8');
+ok('Location & Contact WhatsApp is the centre card\'s own number', /href=\{`https:\/\/wa\.me\/\$\{whatsAppDigits\(centre\.phone\)\}`\}/.test(lc) && !lc.includes('wa.me/60193250457'));
+const shell = readFileSync('src/components/SiteShell.tsx', 'utf8');
+ok('the chat card is told the page\'s centre', /<WhatsAppWidget[\s\S]*?centre=\{centreForPath\(pathname\)\}/.test(shell));
+const widget = readFileSync('src/components/WhatsAppWidget.tsx', 'utf8');
+ok('the chat card uses the centre\'s own number when it has one', /const phone = own \? own\.digits : centralPhone;/.test(widget));
+ok('the chat card keeps the routing code and campaign ref', /withCampaignRef\(code \? `\$\{typed\} \(Ref: \$\{code\}\)` : typed\)/.test(widget) && /wa\.me\/\$\{phone\}\?text=/.test(widget));
 process.exit(bad ? 1 : 0);

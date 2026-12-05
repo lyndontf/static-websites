@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useSiteLang } from '@/lib/useSiteLang';
+import { whatsAppDigits } from '@/lib/centre-whatsapp';
 
 type ContactInfo = {
   fullName: string;
@@ -138,8 +139,9 @@ export default function LocationContact({ centre, lang }: { centre: ContactInfo;
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </Link>
+              {/* The centre's own WhatsApp, not the central line (Lyndon, 5 Dec 2026): see src/lib/centre-whatsapp.ts */}
               <a
-                href="https://wa.me/60193250457"
+                href={`https://wa.me/${whatsAppDigits(centre.phone)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-green-500 text-white font-bold px-6 py-3 rounded-lg hover:bg-green-600 transition-colors text-sm"

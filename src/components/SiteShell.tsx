@@ -11,6 +11,7 @@ import { LangProvider } from '@/lib/LangContext';
 import { useSitePathname } from '@/lib/useSitePathname';
 import type { SiteSettings } from '@/lib/supabase';
 import { PRIVACY_PATH } from '@/lib/privacy-path';
+import { centreForPath } from '@/lib/centre-whatsapp';
 
 interface SiteShellProps {
   siteSlug: string;
@@ -77,7 +78,11 @@ export default function SiteShell({
         {maidsFooter}
         {maidsWhatsApp}
         {!isCmsSite && !isFullHtmlPage && (
-          <WhatsAppWidget phone={(settings?.contact_phone || '60193250457').replace(/[^\d]/g, '')} />
+          // A centre's own page chats with that centre's own WhatsApp; every other page with the central line.
+          <WhatsAppWidget
+            phone={(settings?.contact_phone || '60193250457').replace(/[^\d]/g, '')}
+            centre={centreForPath(pathname)}
+          />
         )}
         {/* Sites without a chat card of their own turn the plain button on with seo_defaults.whatsapp_fab_phone. */}
         {isCmsSite && siteSlug !== 'maids' && settings?.seo_defaults?.whatsapp_fab_phone && (
