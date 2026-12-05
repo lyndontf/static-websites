@@ -25,7 +25,8 @@ const nearestCentre = {
   img: '/images/kajang-centre.jpeg',
 };
 
-const centre = centres['puchong'];
+// The centre this page promotes: its figures, gallery, testimonials and card; "other centres" leaves it out (Lyndon, 5 Dec 2026).
+const centre = centres['kajang'];
 const otherCentres = getOtherCentres(centre.name);
 
 const services = [
@@ -435,8 +436,7 @@ export function ElderlyCareCherasContent({ locale = 'en' }: { locale?: 'en' | 'z
         </div>
       </section>
 
-      {/* The card names the centre this page promotes (Lyndon, 5 Dec 2026): address, phone and WhatsApp. */}
-      <LocationContact centre={centres['kajang']} />
+      <LocationContact centre={centre} />
 
       {/* ── FAQ ────────────────────────────────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-gray-50">
