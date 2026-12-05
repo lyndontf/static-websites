@@ -692,11 +692,18 @@ export async function submitBooking(booking: {
   // The booking goes through the submit-website-form function: origin, trap field, rate, fields and Cloudflare Turnstile are checked there,
   // then submit_booking_safe runs with the server key (it keeps its own 3-per-phone-per-day limit and its full-slot check), and the function
   // sends the enquiries-inbox notification and the visitor's confirmation itself.
+  // static-websites#8 rebuilt: the visit's campaign code and UTM tags go with the booking as they do with the contact forms.
+  // The server keeps them once lyndontf/lcs (booking.attribution) is live; until then it ignores the extra fields.
+  const meta = formMetadata();
   try {
     const res = await fetch(`${supabaseUrl}/functions/v1/submit-website-form`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ form_type: 'booking', ...booking, ...guard }),
+      body: JSON.stringify({
+        form_type: 'booking', ...booking,
+        code: meta.code, utm: meta.utm, landing: meta.landing, referrer: meta.referrer, path: meta.path,
+        ...guard,
+      }),
     });
     if (res.status === 409) return { success: false, full: true, duplicate: true };
     if (!res.ok) return { success: false };

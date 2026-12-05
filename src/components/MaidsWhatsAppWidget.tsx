@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSitePathname } from '@/lib/useSitePathname';
 import { MAIDS_DEFAULT_PAGE_CODE, MAIDS_PAGE_CODES } from '@/lib/maids-plugs';
+import { withCampaignRef } from '@/lib/attribution';
 import { T, useT } from '@/components/MaidsLang';
 
 // Floating WhatsApp callout for every Maids in Malaysia page, in the style of the agency site's chat card.
@@ -62,7 +63,7 @@ export default function MaidsWhatsAppWidget({ phone }: { phone: string }) {
 
   const send = () => {
     const typed = input.trim() || "Hi, I'd like to speak to a consultant about hiring a maid.";
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`${typed} Ref: ${code}`)}`, '_blank', 'noopener');
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(withCampaignRef(`${typed} Ref: ${code}`))}`, '_blank', 'noopener');
   };
 
   return (
