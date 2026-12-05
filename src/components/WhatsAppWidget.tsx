@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { pageWhatsAppCode, withCampaignRef } from '@/lib/attribution';
 import { useSiteLang } from '@/lib/useSiteLang';
+import { CENTRE_WHATSAPP, type CentreKey } from '@/lib/centre-whatsapp';
 
 const WA_MESSAGES = {
   en: [
@@ -25,11 +26,23 @@ const WA_MESSAGES = {
 const WA_NAME = { en: 'Genesis Life Care Team', zh: 'Genesis Life Care 团队' };
 const WA_STATUS = 'online';
 
+// On a centre's own page the card chats with that centre's own WhatsApp, which has no assistant answering first
+// (Lyndon, 5 Dec 2026), so its greeting names the centre's team instead.
+const centreGreeting = (c: { en: string; zh: string }) => ({
+  en: `Hi, this is the Genesis Life Care ${c.en} team.`,
+  zh: `您好，这里是Genesis Life Care ${c.zh}团队。`,
+});
+
 interface WhatsAppWidgetProps {
+  /** The central line, used on every page that is not one centre's. */
   phone: string;
+  /** The centre this page belongs to (src/lib/centre-whatsapp.ts), if any: its own number replaces the central line. */
+  centre?: CentreKey | null;
 }
 
-export default function WhatsAppWidget({ phone }: WhatsAppWidgetProps) {
+export default function WhatsAppWidget({ phone: centralPhone, centre }: WhatsAppWidgetProps) {
+  const own = centre ? CENTRE_WHATSAPP[centre] : undefined;
+  const phone = own ? own.digits : centralPhone;
   const [dismissed, setDismissed] = useState(false);
   const [msgIndex, setMsgIndex] = useState(0);
   const [input, setInput] = useState('');
@@ -95,13 +108,13 @@ export default function WhatsAppWidget({ phone }: WhatsAppWidgetProps) {
               <span className="absolute -bottom-px -right-px w-[9px] h-[9px] rounded-full bg-[#31d158] border-2 border-[#075E54]" />
             </div>
             <div>
-              <div className="text-[13px] font-bold text-white">{WA_NAME[lang]}</div>
+              <div className="text-[13px] font-bold text-white">{own ? `Genesis Life Care ${own[lang]}` : WA_NAME[lang]}</div>
               <div className="text-[10px] text-[#d4ede9]">{WA_STATUS}</div>
             </div>
           </div>
           <div className="bg-[#E5DDD5] px-2.5 py-3.5">
             <div className="relative bg-white rounded-tr-lg rounded-bl-lg rounded-br-lg px-2.5 py-2 text-[12.5px] text-[#111b21] leading-snug shadow-[0_1px_1px_rgba(0,0,0,0.15)]">
-              {WA_MESSAGES[lang][msgIndex]}
+              {own && msgIndex === 0 ? centreGreeting(own)[lang] : WA_MESSAGES[lang][msgIndex]}
               <span className="block text-right text-[10px] text-[#8696a0] mt-1">10:24 AM</span>
             </div>
           </div>
