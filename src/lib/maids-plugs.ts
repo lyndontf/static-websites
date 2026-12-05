@@ -1,5 +1,7 @@
 // Signed plug blocks for maidsinmalaysia.com (marketing agency campaign 86b1b36e, signed off by Lyndon 5 Nov 2026).
 // Text is copied from the signed Deliverable versions; do not edit by hand. Change it through a new signed version.
+// Exception: the five centre names read "Genesis Life Care Centre <Town>" (the Google Business Profile names) by Lyndon's
+// decision of 5 Dec 2026; the signed version 1 of Deliverable 5d991559 still says "Genesis Life Care — <Town>".
 // {PAGE_CODE} in a link is replaced by the host page's campaign code, so attribution follows the page.
 
 export type MaidsPlug = {
@@ -67,31 +69,31 @@ export const MAIDS_PLUGS: Record<string, MaidsPlug> = {
     "ctaHref": "https://genesiscare.com.my",
     "centres": [
       {
-        "name": "Genesis Life Care — Kajang",
+        "name": "Genesis Life Care Centre Kajang",
         "image": "/images/kajang-centre.jpeg",
         "town": "Kajang, Selangor",
         "whatsapp": "https://api.whatsapp.com/send?phone=60193340457&text=Hi%2C%20I%27d%20like%20to%20ask%20about%20care%20for%20my%20parent.%20Ref%3A%20{PAGE_CODE}"
       },
       {
-        "name": "Genesis Life Care — Klang",
+        "name": "Genesis Life Care Centre Klang",
         "image": "/images/klang-centre.jpg",
         "town": "Klang, Selangor",
         "whatsapp": "https://api.whatsapp.com/send?phone=60123210457&text=Hi%2C%20I%27d%20like%20to%20ask%20about%20care%20for%20my%20parent.%20Ref%3A%20{PAGE_CODE}"
       },
       {
-        "name": "Genesis Life Care — Petaling Jaya",
+        "name": "Genesis Life Care Centre Petaling Jaya",
         "image": "/images/pj-centre.jpg",
         "town": "Petaling Jaya, Selangor",
         "whatsapp": "https://api.whatsapp.com/send?phone=60192950457&text=Hi%2C%20I%27d%20like%20to%20ask%20about%20care%20for%20my%20parent.%20Ref%3A%20{PAGE_CODE}"
       },
       {
-        "name": "Genesis Life Care — Puchong",
+        "name": "Genesis Life Care Centre Puchong",
         "image": "/images/puchong-centre.jpeg",
         "town": "Puchong, Selangor",
         "whatsapp": "https://api.whatsapp.com/send?phone=60197590457&text=Hi%2C%20I%27d%20like%20to%20ask%20about%20care%20for%20my%20parent.%20Ref%3A%20{PAGE_CODE}"
       },
       {
-        "name": "Genesis Life Care — Johor Bahru",
+        "name": "Genesis Life Care Centre Johor Bahru",
         "image": "/images/jb-centre.jpeg",
         "town": "Johor Bahru, Johor",
         "whatsapp": "https://api.whatsapp.com/send?phone=60192820457&text=Hi%2C%20I%27d%20like%20to%20ask%20about%20care%20for%20my%20parent.%20Ref%3A%20{PAGE_CODE}"
