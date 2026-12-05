@@ -29,8 +29,8 @@ const WA_STATUS = 'online';
 // On a centre's own page the card chats with that centre's own WhatsApp, which has no assistant answering first
 // (Lyndon, 5 Dec 2026), so its greeting names the centre's team instead.
 const centreGreeting = (c: { en: string; zh: string }) => ({
-  en: `Hi, this is the Genesis Life Care ${c.en} team.`,
-  zh: `您好，这里是Genesis Life Care ${c.zh}团队。`,
+  en: `Hi, this is the Genesis Life Care Centre ${c.en} team.`,
+  zh: `您好，这里是Genesis Life Care Centre ${c.zh}团队。`,
 });
 
 interface WhatsAppWidgetProps {
@@ -108,7 +108,7 @@ export default function WhatsAppWidget({ phone: centralPhone, centre }: WhatsApp
               <span className="absolute -bottom-px -right-px w-[9px] h-[9px] rounded-full bg-[#31d158] border-2 border-[#075E54]" />
             </div>
             <div>
-              <div className="text-[13px] font-bold text-white">{own ? `Genesis Life Care ${own[lang]}` : WA_NAME[lang]}</div>
+              <div className="text-[13px] font-bold text-white">{own ? `Genesis Life Care Centre ${own[lang]}` : WA_NAME[lang]}</div>
               <div className="text-[10px] text-[#d4ede9]">{WA_STATUS}</div>
             </div>
           </div>
