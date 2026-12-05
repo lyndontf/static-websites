@@ -73,7 +73,7 @@ export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', l
           >
             {CENTRES.map((c, i) => (
               <option key={c.name} value={i}>
-                Genesis Life Care — {c.name}
+                Genesis Life Care Centre {c.name}
               </option>
             ))}
           </select>
