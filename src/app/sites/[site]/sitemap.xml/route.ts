@@ -1,7 +1,7 @@
 import { supabase, getPublishedJobListings, getContentZhSlugs } from '@/lib/supabase';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import { ZH_TWIN_SLUGS } from '@/lib/zh-twins';
-import { buildLanguageMap, isNoindexSlug, pageUrl } from '@/lib/seo';
+import { buildLanguageMap, isNoindexSlug, isRedirectedSlug, pageUrl } from '@/lib/seo';
 import { CENTRE_EXTRA_SITEMAP_PATHS } from '@/lib/centre-sitemap';
 import { hasContentZhUrls } from '@/lib/zh-urls';
 
@@ -80,8 +80,9 @@ export async function GET(_req: Request, { params }: { params: Promise<SiteParam
 
     const zhFromContent = new Set(contentZhSlugs);
     for (const page of pages || []) {
-      // Pages on the site's noindex list stay reachable but are not offered to search engines.
-      if (isNoindexSlug(siteSlug, page.slug)) continue;
+      // Pages on the site's noindex list stay reachable but are not offered to search engines; a page whose address
+      // redirects elsewhere is not listed either (the target is).
+      if (isNoindexSlug(siteSlug, page.slug) || isRedirectedSlug(siteSlug, page.slug)) continue;
       const locale = page.locale || 'en';
       const isHome = page.slug === 'home';
       // the page itself, and its Chinese address when its Chinese is its content_zh (same row, same date)
