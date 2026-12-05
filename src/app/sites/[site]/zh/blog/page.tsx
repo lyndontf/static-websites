@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import { BlogContent } from '@/components/pages/Blog';
 import { parseSiteParam } from '@/lib/zh-urls';
+import { withZhTwinMeta } from '@/lib/zh-twins';
 
 // Real, server-rendered Chinese page at a stable URL — for search engines,
 // ad-quality crawlers, and anyone sharing a direct link, none of which
@@ -12,7 +13,7 @@ import { parseSiteParam } from '@/lib/zh-urls';
 export async function generateMetadata({ params }: { params: Promise<SiteParams> }): Promise<Metadata> {
   const { site } = parseSiteParam((await params).site);
   const baseUrl = await getSiteBaseUrlBySlug(site);
-  return {
+  return withZhTwinMeta('blog', {
     // Root layout wraps this in `%s | ${siteName}` automatically — no manual suffix.
     title: '部落格',
     description: 'Genesis Life Care的最新消息与更新',
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<SiteParams>
         'x-default': `${baseUrl}/blog`,
       },
     },
-  };
+  });
 }
 
 export const revalidate = 60;

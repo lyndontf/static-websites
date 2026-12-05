@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { StrokeRehabilitationKajangContent } from '@/components/pages/StrokeRehabilitationKajang';
+import { withZhTwinMeta } from '@/lib/zh-twins';
 
 // Real, server-rendered Chinese page at a stable URL — for search engines,
 // ad-quality crawlers, and anyone sharing a direct link, none of which
@@ -7,7 +8,7 @@ import { StrokeRehabilitationKajangContent } from '@/components/pages/StrokeReha
 // as /stroke-rehabilitation-in-kajang (single source of the page body — see
 // that file's <Bilingual> pairs for the actual EN/ZH text), just wrapped so
 // it defaults to Chinese instead of English on first paint.
-export const metadata: Metadata = {
+export const metadata: Metadata = withZhTwinMeta('stroke-rehabilitation-in-kajang', {
   // Root layout wraps this in `%s | ${siteName}` automatically — no manual suffix.
   title: '加影中风康复',
   description:
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     description: '加影专业中风康复。物理治疗、职业治疗、言语治疗及个性化康复计划。立即咨询我们的护理顾问。',
     images: ['/images/kajang-centre.jpeg'],
   },
-};
+});
 
 export const revalidate = 60;
 

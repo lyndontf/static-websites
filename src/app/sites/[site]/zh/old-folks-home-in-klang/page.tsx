@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
 import { OldFolksHomeKlangContent } from '@/components/pages/OldFolksHomeKlang';
+import { withZhTwinMeta } from '@/lib/zh-twins';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withZhTwinMeta('old-folks-home-in-klang', {
   title: '巴生老年人之家',
   description:
     '巴生值得信赖的老年人之家，自2018年起服务至今。Genesis Life Care提供24/7护理、痴呆症护理、康复服务及营养膳食。价格实惠。立即预约参观。',
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     description: '巴生值得信赖的老年人之家。24/7护理、痴呆症护理、康复服务及营养膳食，价格实惠。立即预约参观。',
     images: ['/images/klang-centre.jpg'],
   },
-};
+});
 
 export const revalidate = 60;
 

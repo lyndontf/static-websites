@@ -10,8 +10,9 @@ import { MaidsPageSchema } from '@/components/MaidsSchema';
 
 // The Chinese address of a CMS page whose Chinese text is its content_zh (sites in CONTENT_ZH_SITES, src/lib/zh-urls.ts):
 // /zh (home) and /zh/<slug>, rendered in Chinese on the server. Used by src/app/sites/[site]/zh/page.tsx and
-// zh/[...slugPath]/page.tsx. Titles and descriptions come from the signed Chinese text itself (its H1 and first
-// paragraph); nothing is written here.
+// zh/[...slugPath]/page.tsx. The title and description are the page's meta_title_zh / meta_description_zh when the CMS
+// has them (search-led, written and checked for the page); otherwise they come from the signed Chinese text itself (its
+// H1 and first paragraph). Nothing is written here.
 
 type Block = { type: string; content?: string; text?: string; level?: number; [k: string]: any };
 
@@ -47,14 +48,14 @@ export async function contentZhMetadata(site: string, slug: string): Promise<Met
 
   const [baseUrl, settings] = await Promise.all([getSiteBaseUrlBySlug(site), getSiteSettings(siteId)]);
   const { title: h1, lead } = zhHeadline(zhBlocks);
-  const title = h1 || page.title;
-  const description = lead ? zhDescription(lead) : undefined;
+  const title = page.meta_title_zh?.trim() || h1 || page.title;
+  const description = page.meta_description_zh?.trim() || (lead ? zhDescription(lead) : undefined);
   const url = `${baseUrl}${pathOfSlug(slug, 'zh')}`;
   const languages = await getLanguageAlternates(siteId, baseUrl, slug, ['zh']);
   const shareImageUrl = page.featured_image_url || settings?.og_image_url || settings?.logo_url || undefined;
 
   return {
-    // The Chinese H1 is the title on its own: the site's titles never get a " | site name" suffix (catch-all page).
+    // The title on its own: the site's titles never get a " | site name" suffix (catch-all page).
     title: { absolute: title },
     description,
     alternates: { canonical: url, languages },

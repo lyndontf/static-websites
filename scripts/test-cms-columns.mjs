@@ -14,7 +14,8 @@ const list = (name) => {
 };
 // The database's grant, written out. Changing a list here needs the matching migration in lyndontf/lcs first.
 const GRANTED = {
-  cms_pages: 'id site_id slug locale status template title meta_title meta_description content content_zh featured_image_url sort_order published_at updated_at'.split(' '),
+  // meta_title_zh, meta_description_zh: lyndontf/lcs 20280415093000_cms_pages_zh_meta (applied 5 Dec 2026)
+  cms_pages: 'id site_id slug locale status template title meta_title meta_description meta_title_zh meta_description_zh content content_zh featured_image_url sort_order published_at updated_at'.split(' '),
   cms_posts: 'id site_id slug status template title meta_title meta_description excerpt content featured_image_url category tags author_name published_at updated_at'.split(' '),
 };
 const NAMED = { cms_pages: 'CMS_PAGE_COLUMNS', cms_posts: 'CMS_POST_COLUMNS' };
