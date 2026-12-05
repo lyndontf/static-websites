@@ -48,4 +48,9 @@ const d = z.zhDescription(long);
 ok('long lead cut at a sentence end', d.endsWith('。') && d.length <= 120);
 const noStop = '没有句号'.repeat(60);
 ok('no sentence end: cut with an ellipsis', z.zhDescription(noStop).length === 120 && z.zhDescription(noStop).endsWith('…'));
+
+// genesiscare.com.my CMS pages with a /zh/ address (zh/[...slugPath]/page.tsx and the sitemap)
+ok('centre: one-segment CMS slugs have a /zh/ address', z.isCentreZhCmsSlug('contact') && z.isCentreZhCmsSlug('nursing-home-in-kuala-lumpur') && z.isCentreZhCmsSlug('top-10-nursing-homes-in-klang'));
+ok('centre: the three privacy notices do, other deeper slugs do not', z.isCentreZhCmsSlug('legal/privacy-policy') && z.isCentreZhCmsSlug('legal/staff-privacy-notice') && !z.isCentreZhCmsSlug('legal/terms-of-service') && !z.isCentreZhCmsSlug('nursing-home-guide/kajang'));
+ok('centre: home and odd slugs do not', !z.isCentreZhCmsSlug('') && !z.isCentreZhCmsSlug('Contact') && !z.isCentreZhCmsSlug('a/b/c'));
 process.exit(bad ? 1 : 0);

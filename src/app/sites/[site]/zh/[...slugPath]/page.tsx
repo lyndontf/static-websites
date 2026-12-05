@@ -4,7 +4,7 @@ import { getPageBySlug } from '@/lib/supabase';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import CmsContentPage from '@/components/CmsContentPage';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
-import { hasContentZhUrls, parseSiteParam } from '@/lib/zh-urls';
+import { hasContentZhUrls, isCentreZhCmsSlug, parseSiteParam } from '@/lib/zh-urls';
 import { ContentZhPage, contentZhMetadata, zhSlugFromSegments } from '@/lib/content-zh-page';
 
 // Real, crawlable /zh/<slug> URLs for CMS-driven centre pages (e.g.
@@ -25,11 +25,10 @@ import { ContentZhPage, contentZhMetadata, zhSlugFromSegments } from '@/lib/cont
 // src/lib/content-zh-page.tsx: their slugs may be one level deep (/zh/guides/<x>, /zh/faq/<x>), and the
 // site param arrives as "<slug>.zh" so that the root layout writes <html lang="zh-Hans">.
 //
+// Which centre pages have a /zh/ address is isCentreZhCmsSlug() in src/lib/zh-urls.ts (the sitemap lists the same ones).
 // A legal page whose content_zh is one 'html' block (the privacy notices published 5 Dec 2026) is a body fragment:
 // it is rendered as it is, inside the site's shared header and footer (which start in Chinese on /zh routes). Its English
 // row is a full HTML page with its own header and footer, served by the hand-built /legal/<page> route.
-const ZH_LEGAL_SLUGS = ['legal/privacy-policy', 'legal/resident-family-privacy-notice', 'legal/staff-privacy-notice'];
-
 // The HTML of a content_zh that is exactly one 'html' block, else null.
 function htmlFragment(blocks: unknown): string | null {
   if (!Array.isArray(blocks) || blocks.length !== 1 || blocks[0]?.type !== 'html') return null;
@@ -48,7 +47,7 @@ interface PageProps {
 async function resolvePage(siteSlug: string, slugPath: string[] | undefined) {
   const segments = slugPath || [];
   const joined = segments.join('/');
-  if (segments.length !== 1 && !ZH_LEGAL_SLUGS.includes(joined)) return null;
+  if (!isCentreZhCmsSlug(joined)) return null;
 
   if (siteSlug !== 'centre') return null;
 
