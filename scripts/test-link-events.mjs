@@ -157,6 +157,9 @@ ok('the chat card keeps the routing code and campaign ref', /withCampaignRef\(co
 // an area page's Location & Contact card is the centre the page promotes, so its WhatsApp matches the chat card
 for (const [file, key] of [['ElderlyCareBukitJalil', 'puchong'], ['ElderlyCareCheras', 'kajang']]) {
   const page = readFileSync(`src/components/pages/${file}.tsx`, 'utf8');
-  ok(`${file} card is ${key}, the promoted centre`, page.includes(`<LocationContact centre={centres['${key}']} />`) && new RegExp(`name: '${key === 'kajang' ? 'Kajang' : 'Puchong'}'`).test(page));
+  // the whole page (figures, gallery, testimonials, card, "other centres") follows the promoted centre
+  ok(`${file} is all ${key}, the promoted centre`, page.includes(`const centre = centres['${key}'];`) && page.includes('<LocationContact centre={centre} />')
+    && page.includes('const otherCentres = getOtherCentres(centre.name);') && new RegExp(`name: '${key === 'kajang' ? 'Kajang' : 'Puchong'}'`).test(page)
+    && /<AtAGlance highlights=\{centre\.highlights\} \/>/.test(page) && /<FacilityGallery images=\{centre\.facilityImages\}/.test(page) && /<Testimonials testimonials=\{centre\.testimonials\}/.test(page));
 }
 process.exit(bad ? 1 : 0);
