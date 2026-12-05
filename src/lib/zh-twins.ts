@@ -72,59 +72,59 @@ export const ZH_TWIN_META: Partial<Record<ZhTwinSlug, { title: string; descripti
   },
   'elderly-care-in-bangsar': {
     title: '孟沙附近老人院：八打灵再也长者护理',
-    description: '为孟沙家庭提供长者护理：离孟沙最近的是我们位于八打灵再也 PJS 1 的 Genesis Life Care 中心，提供长期住宿护理、术后康复护理及失智症照护。',
+    description: '为孟沙家庭提供长者护理：离孟沙最近的是我们位于八打灵再也 PJS 1 的 Genesis Life Care 中心，提供长期住宿护理、每周医生到访及失智症照护。',
   },
   'elderly-care-in-bukit-jalil': {
     title: '武吉加里尔附近老人院：蒲种护理中心',
-    description: '为武吉加里尔家庭提供长者护理：离武吉加里尔最近的是我们的 Genesis Life Care 蒲种中心，提供长期住宿护理、术后康复护理及失智症照护。',
+    description: '为武吉加里尔家庭提供长者护理：离武吉加里尔最近的是我们的 Genesis Life Care 蒲种中心，提供长期住宿护理、每周医生到访及失智症照护。',
   },
   'elderly-care-in-cheras': {
     title: '蕉赖附近老人院：加影长者护理中心',
-    description: '为蕉赖家庭提供长者护理：离蕉赖最近的是我们的 Genesis Life Care 加影中心，提供长期住宿护理、术后康复护理及失智症照护，服务蕉赖一带的家庭。',
+    description: '为蕉赖家庭提供长者护理：离蕉赖最近的是我们的 Genesis Life Care 加影中心，提供长期住宿护理、每周医生到访及失智症照护，服务蕉赖一带的家庭。',
   },
   'elderly-care-in-damansara': {
     title: '白沙罗附近安老院：八打灵再也护理中心',
-    description: '为白沙罗家庭提供长者护理：离白沙罗最近的是我们的八打灵再也中心（PJS 1），提供长期住宿护理、术后康复护理和失智症照护等乐龄护理服务。',
+    description: '为白沙罗家庭提供长者护理：离白沙罗最近的是我们的八打灵再也中心（PJS 1），提供长期住宿护理、每周医生到访和失智症照护等乐龄护理服务。',
   },
   'elderly-care-in-johor': {
     title: '柔佛老人院与长者护理：新山护理中心',
-    description: '在柔佛寻找老人院？Genesis Life Care 新山中心为柔佛各地家庭提供长者护理，包括24小时护理服务、长期住宿护理、术后康复和失智症照护。',
+    description: '在柔佛寻找老人院？Genesis Life Care 新山中心为柔佛各地家庭提供长者护理，包括24小时护理服务、每周医生到访、长期住宿护理和失智症照护。',
   },
   'elderly-care-in-selangor': {
     title: '雪兰莪老人院：巴生谷4间长者护理中心',
-    description: 'Genesis Life Care 在雪兰莪巴生谷设有4间护理中心，分别位于八打灵再也、巴生、加影和蒲种，每间都提供24/7护理、失智症照护和康复服务。',
+    description: 'Genesis Life Care 在雪兰莪巴生谷设有4间护理中心，分别位于八打灵再也、巴生、加影和蒲种，每间都提供24/7护理、每周医生到访、失智症照护和康复服务。',
   },
   'elderly-care-in-shah-alam': {
     title: '莎阿南附近老人院：巴生长者护理中心',
-    description: '为莎阿南家庭提供长者护理：离莎阿南最近的是我们位于巴生 Jalan Istana 的 Genesis Life Care 中心，提供长期住宿护理、术后康复及失智症照护。',
+    description: '为莎阿南家庭提供长者护理：离莎阿南最近的是我们位于巴生 Jalan Istana 的 Genesis Life Care 中心，提供长期住宿护理、每周医生到访及失智症照护。',
   },
   'elderly-care-in-subang-jaya': {
     title: '梳邦再也附近老人院：蒲种与八打灵中心',
-    description: '为梳邦再也家庭提供长者护理：我们在附近设有两间中心，蒲种和八打灵再也（PJS 1），提供长期住宿护理、术后康复护理与失智症照护等乐龄护理服务。',
+    description: '为梳邦再也家庭提供长者护理：我们在附近设有两间中心，蒲种和八打灵再也（PJS 1），提供长期住宿护理、每周医生到访与失智症照护等乐龄护理服务。',
   },
   'old-folks-home-in-johor-bahru': {
     title: '新山老人院：安老院与长者住宿护理',
-    description: 'Genesis Life Care 新山老人院是我们在巴生谷以外的第一间中心，提供温暖、家庭般的居住环境、失智症照护、康复设施和全天候护理团队，服务新山家庭。',
+    description: 'Genesis Life Care 新山老人院是我们在巴生谷以外的第一间中心，提供温暖、家庭般的居住环境、失智症照护、每周医生到访和全天候护理团队，服务新山家庭。',
   },
   'old-folks-home-in-kajang': {
     title: '加影老人院：24小时护理的安老院',
-    description: 'Genesis Life Care 加影老人院提供24/7护理、中心内部厨房、失智症照护和康复设施，环境温暖、家庭友好，服务加影、万宜及南巴生谷一带的家庭。',
+    description: 'Genesis Life Care 加影老人院提供24/7护理、每周医生到访、中心内部厨房、失智症照护和康复设施，环境温暖、家庭友好，服务加影及南巴生谷一带。',
   },
   'old-folks-home-in-klang': {
     title: '巴生老人院：2018年成立的长者护理中心',
-    description: 'Genesis Life Care 巴生老人院是我们2018年成立的首间中心，提供24/7护理、失智症照护、康复服务及营养膳食，让长者在温暖、像家一样的环境中生活。',
+    description: 'Genesis Life Care 巴生老人院是我们2018年成立的首间中心，提供24/7护理、每周医生到访、失智症照护、康复服务及营养膳食，环境温暖、像家一样。',
   },
   'old-folks-home-in-petaling-jaya': {
     title: '八打灵再也老人院：设记忆护理部门',
-    description: 'Genesis Life Care 八打灵再也（PJ）老人院设有专门的记忆护理部门、康复设施和全天候护理团队，为长者提供温暖、家庭般、有尊严的居住环境。',
+    description: 'Genesis Life Care 八打灵再也（PJ）老人院设有专门的记忆护理部门、康复设施、全天候护理团队及每周医生到访，为长者提供温暖、家庭般的居住环境。',
   },
   'old-folks-home-in-puchong': {
     title: '蒲种老人院：现代化安老院与长者护理',
-    description: 'Genesis Life Care 蒲种老人院是现代化、专门建造的设施，提供全天候护理、营养膳食、康复服务和日常活动，服务蒲种及巴生谷各地的家庭。',
+    description: 'Genesis Life Care 蒲种老人院是现代化、专门建造的设施，提供全天候护理、每周医生到访、营养膳食、康复服务和日常活动，服务蒲种一带家庭。',
   },
   'our-locations': {
     title: '老人院地点：巴生、八打灵、加影、蒲种、新山',
-    description: '寻找离您最近的 Genesis Life Care 护理院：5间中心分布于八打灵再也、巴生、加影、蒲种（雪兰莪）及新山（柔佛），每间都提供24小时护理。',
+    description: '寻找离您最近的 Genesis Life Care 护理院：5间中心分布于八打灵再也、巴生、加影、蒲种（雪兰莪）及新山（柔佛），每间都提供24小时护理和每周医生到访。',
   },
   'our-services': {
     title: '长者护理服务：住宿护理、失智症照护、康复',
