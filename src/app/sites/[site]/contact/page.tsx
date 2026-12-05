@@ -4,6 +4,7 @@ import { getPageBySlug } from '@/lib/supabase';
 import { generateCmsMetadata } from '@/lib/cms-html-page';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import ContactFormClient from './ContactFormClient';
+import CentreContactDirectory from '@/components/CentreContactDirectory';
 import MaidsContent, { generateMetadata as maidsMetadata } from '../[...slugPath]/page';
 
 export const revalidate = 60;
@@ -43,6 +44,11 @@ export default async function ContactPage({ params }: { params: Promise<SitePara
     return <CmsHtmlRenderer html={page.content[0].content || ''} />;
   }
 
-  // Otherwise fall back to the default contact form
-  return <ContactFormClient />;
+  // Otherwise the default contact form, followed by the five centres and what happens after you get in touch
+  return (
+    <>
+      <ContactFormClient />
+      <CentreContactDirectory />
+    </>
+  );
 }

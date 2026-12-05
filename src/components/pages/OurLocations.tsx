@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { zhCommon } from '@/data/zhCommon';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
+import { OurLocationsGuide } from '@/components/pages/OurLocationsGuide';
 
 const centres = [
   {
@@ -111,9 +112,9 @@ const trustSignalsZh = [
 ];
 
 /* ─── Page Component ────────────────────────────────────────────────── */
-// `locale` is accepted for consistency with the other extracted page
-// components even though this page has no JSON-LD; the visible content
-// still follows the site-wide language toggle (see Bilingual / useSiteLang),
+// `locale` picks the English-only centre guide and FAQ (OurLocationsGuide,
+// with its FAQPage JSON-LD), which the /zh/ twin does not render yet; the
+// rest of the visible content follows the site-wide language toggle (see Bilingual / useSiteLang),
 // which the root layout forces to 'zh' for any /zh/* route. Lives outside
 // src/app so both /our-locations/page.tsx and /zh/our-locations/page.tsx
 // can import it — a Next.js route file (page.tsx) is only allowed to export
@@ -121,7 +122,6 @@ const trustSignalsZh = [
 // this can't live in either one.
 
 export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } = {}) {
-  void locale;
   return (
     <>
       {/* ─── HERO ─── */}
@@ -252,6 +252,9 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
           </div>
         </div>
       </section>
+
+      {/* ─── CENTRE GUIDE + FAQ (English page only; the /zh/ twin keeps its current text) ─── */}
+      {locale === 'en' && <OurLocationsGuide />}
 
       {/* ─── TRUST SIGNALS ─── */}
       <section className="bg-white py-12 sm:py-16">

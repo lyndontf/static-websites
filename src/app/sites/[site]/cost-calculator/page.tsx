@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import CostCalculatorClient from '@/components/CostCalculatorClient';
+import CostCalculatorGuide from '@/components/CostCalculatorGuide';
 
 export const metadata: Metadata = {
   // Canonical + reciprocal hreflang: the Chinese twin already points back at this page.
@@ -25,6 +26,8 @@ export default function CostCalculatorPage() {
   return (
     <div className="min-h-screen bg-[#edf1f3]">
       <CostCalculatorClient />
+      {/* English page only: how the estimate is built and the published starting fees (from /pricing). */}
+      <CostCalculatorGuide />
     </div>
   );
 }
