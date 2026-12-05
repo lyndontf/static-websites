@@ -28,6 +28,21 @@ export function hasZhPaths(site: string): boolean {
   return ZH_PATH_SITES.includes(site);
 }
 
+/**
+ * genesiscare.com.my's two-segment CMS pages that also have a /zh/ address (zh/[...slugPath]/page.tsx). Their content_zh
+ * is one 'html' block (the privacy notices published 5 Dec 2026).
+ */
+export const CENTRE_ZH_LEGAL_SLUGS: readonly string[] = ['legal/privacy-policy', 'legal/resident-family-privacy-notice', 'legal/staff-privacy-notice'];
+
+/**
+ * Whether a genesiscare.com.my CMS page with content_zh is served at /zh/<slug> by zh/[...slugPath]/page.tsx: one-segment
+ * slugs, plus CENTRE_ZH_LEGAL_SLUGS. (A slug that is also a hand-built twin, zh-twins.ts, is served by the twin at the same
+ * address.) Deeper pages have no Chinese address.
+ */
+export function isCentreZhCmsSlug(slug: string): boolean {
+  return /^[a-z0-9-]+$/.test(slug) || CENTRE_ZH_LEGAL_SLUGS.includes(slug);
+}
+
 /** The internal [site] route param of a Chinese address: "maids" -> "maids.zh". Set only by middleware.ts. */
 export function zhSiteParam(site: string): string {
   return site + ZH_PARAM_SUFFIX;

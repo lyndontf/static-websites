@@ -3,7 +3,7 @@ import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/si
 import { ZH_TWIN_SLUGS } from '@/lib/zh-twins';
 import { buildLanguageMap, isNoindexSlug, isRedirectedSlug, pageUrl } from '@/lib/seo';
 import { CENTRE_EXTRA_SITEMAP_PATHS } from '@/lib/centre-sitemap';
-import { hasContentZhUrls } from '@/lib/zh-urls';
+import { hasContentZhUrls, isCentreZhCmsSlug } from '@/lib/zh-urls';
 
 // Domain-aware sitemap: only the URLs of the site being asked about (from the [site] route param), so each
 // domain's sitemap can be submitted to its own Search Console property without "URL not allowed" errors.
@@ -59,8 +59,13 @@ export async function GET(_req: Request, { params }: { params: Promise<SiteParam
       set.add(p.locale || 'en');
       localesBySlug.set(p.slug, set);
     }
-    // Pages whose Chinese is their content_zh have a /zh/<slug> address of their own (src/lib/zh-urls.ts).
-    const contentZhSlugs = hasContentZhUrls(siteSlug) ? await getContentZhSlugs(siteId) : [];
+    // Pages whose Chinese is their content_zh have a /zh/<slug> address of their own (src/lib/zh-urls.ts). On genesiscare.com.my
+    // only the CMS pages that zh/[...slugPath]/page.tsx serves (isCentreZhCmsSlug); its hand-built twins are added below.
+    const contentZhSlugs = hasContentZhUrls(siteSlug)
+      ? await getContentZhSlugs(siteId)
+      : siteSlug === 'centre'
+        ? (await getContentZhSlugs(siteId)).filter(isCentreZhCmsSlug)
+        : [];
     for (const slug of contentZhSlugs) localesBySlug.get(slug)?.add('zh');
     // the centre site's hardcoded Chinese twins (not in cms_pages)
     if (siteSlug === 'centre') {
