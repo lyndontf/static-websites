@@ -1222,6 +1222,7 @@ body.mim { --font-sans: var(--font-hanken), "Hanken Grotesk", system-ui, -apple-
 .centre-card__facts { margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); font-size: var(--fs-small); color: var(--color-ink); }
 .centre-card__facts dt { font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-soft); }
 .centre-card__facts dd { margin: 0; line-height: 1.4; }
+.centre-card__page { margin-top: var(--space-3); font-size: var(--fs-small); font-weight: var(--fw-bold); color: var(--color-primary); text-decoration: underline; }
 .mim .mim-prose .centre-card__facts a { color: var(--color-primary); font-weight: var(--fw-bold); text-decoration: none; }
 
 /* Labelled "Our service" / "From our group" boxes: full width on laptop and desktop, like the care centres box */

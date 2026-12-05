@@ -62,12 +62,13 @@ export function DisclosureShort() {
 
 // Address and phone of each care centre, from the centre records (public details; the phone is the WhatsApp number on the button).
 // Beds = beds in the LCS app that are not retired (retired beds are never counted), checked 7 Nov 2026. Update when the bed list changes.
-const CENTRE_INFO: Record<string, { address: string; phone: string; tel: string; beds: number }> = {
-  'Genesis Life Care — Kajang': { address: '41, Jalan Ria 1, Kawasan Perindustrian Ria, 43500 Kajang, Selangor', phone: '+60 19-334 0457', tel: '+60193340457', beds: 73 },
-  'Genesis Life Care — Klang': { address: '3, Jalan Istana, Kawasan 1, 41000 Klang, Selangor', phone: '+60 12-321 0457', tel: '+60123210457', beds: 110 },
-  'Genesis Life Care — Petaling Jaya': { address: 'Lot 1, Petaling Utama Avenue, Jalan PJS 1/50, Taman Petaling Utama, 46150 Petaling Jaya, Selangor', phone: '+60 19-295 0457', tel: '+60192950457', beds: 51 },
-  'Genesis Life Care — Puchong': { address: '16, Jln TPP 1/1, Taman Perindustrian Puchong, 47100 Puchong, Selangor', phone: '+60 19-759 0457', tel: '+60197590457', beds: 54 },
-  'Genesis Life Care — Johor Bahru': { address: 'Level 6, Holiday Plaza Tower, Jalan Dato Sulaiman, Taman Century, 80250 Johor Bahru, Johor', phone: '+60 19-282 0457', tel: '+60192820457', beds: 52 },
+// page / pageLabel = the centre's own town page on genesiscare.com.my (backlink plan, 5 Dec 2026), so a family can read about the centre.
+const CENTRE_INFO: Record<string, { address: string; phone: string; tel: string; beds: number; page: string; pageLabel: string }> = {
+  'Genesis Life Care — Kajang': { address: '41, Jalan Ria 1, Kawasan Perindustrian Ria, 43500 Kajang, Selangor', phone: '+60 19-334 0457', tel: '+60193340457', beds: 73, page: 'https://genesiscare.com.my/nursing-home-kajang', pageLabel: 'Nursing home in Kajang' },
+  'Genesis Life Care — Klang': { address: '3, Jalan Istana, Kawasan 1, 41000 Klang, Selangor', phone: '+60 12-321 0457', tel: '+60123210457', beds: 110, page: 'https://genesiscare.com.my/nursing-home-in-klang', pageLabel: 'Nursing home in Klang' },
+  'Genesis Life Care — Petaling Jaya': { address: 'Lot 1, Petaling Utama Avenue, Jalan PJS 1/50, Taman Petaling Utama, 46150 Petaling Jaya, Selangor', phone: '+60 19-295 0457', tel: '+60192950457', beds: 51, page: 'https://genesiscare.com.my/nursing-home-in-petaling-jaya', pageLabel: 'Nursing home in Petaling Jaya' },
+  'Genesis Life Care — Puchong': { address: '16, Jln TPP 1/1, Taman Perindustrian Puchong, 47100 Puchong, Selangor', phone: '+60 19-759 0457', tel: '+60197590457', beds: 54, page: 'https://genesiscare.com.my/nursing-home-in-puchong', pageLabel: 'Nursing home in Puchong' },
+  'Genesis Life Care — Johor Bahru': { address: 'Level 6, Holiday Plaza Tower, Jalan Dato Sulaiman, Taman Century, 80250 Johor Bahru, Johor', phone: '+60 19-282 0457', tel: '+60192820457', beds: 52, page: 'https://genesiscare.com.my/nursing-home-in-johor-bahru', pageLabel: 'Nursing home in Johor Bahru' },
 };
 
 export default function MaidsPlugBox({ plugKey, code }: { plugKey: string; code: string }) {
@@ -138,6 +139,11 @@ export default function MaidsPlugBox({ plugKey, code }: { plugKey: string; code:
                       </dd>
                     </div>
                   </dl>
+                ) : null}
+                {CENTRE_INFO[c.name] ? (
+                  <a href={CENTRE_INFO[c.name].page} className="centre-card__page">
+                    <T>{CENTRE_INFO[c.name].pageLabel}</T>
+                  </a>
                 ) : null}
                 <a href={withCode(c.whatsapp, code)} className="centre-card__cta">
                   <T>WhatsApp this centre</T>
