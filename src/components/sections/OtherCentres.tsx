@@ -65,7 +65,8 @@ export default function OtherCentres({
             {l.heading}
           </h2>
           <p className="text-gray-500 mt-3">
-            {l.subtext(currentCentreName)}
+            {/* zh: the town in Chinese ("不在蒲种附近"), as on the cards below; en unchanged */}
+            {l.subtext(resolvedLang === 'zh' ? (CENTRE_NAME_ZH[currentCentreName] || currentCentreName) : currentCentreName)}
           </p>
         </div>
 

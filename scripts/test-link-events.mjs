@@ -162,4 +162,10 @@ for (const [file, key] of [['ElderlyCareBukitJalil', 'puchong'], ['ElderlyCareCh
     && page.includes('const otherCentres = getOtherCentres(centre.name);') && new RegExp(`name: '${key === 'kajang' ? 'Kajang' : 'Puchong'}'`).test(page)
     && /<AtAGlance highlights=\{centre\.highlights\} \/>/.test(page) && /<FacilityGallery images=\{centre\.facilityImages\}/.test(page) && /<Testimonials testimonials=\{centre\.testimonials\}/.test(page));
 }
+// /zh/ pages: the "other centres" line names the town in Chinese; English keeps the English name (centres.ts name stays the town)
+const oc = readFileSync('src/components/sections/OtherCentres.tsx', 'utf8');
+ok('zh "not near" line uses the Chinese town name', /l\.subtext\(resolvedLang === 'zh' \? \(CENTRE_NAME_ZH\[currentCentreName\] \|\| currentCentreName\) : currentCentreName\)/.test(oc));
+for (const [en, zh] of [['Klang', '巴生'], ['Petaling Jaya', '八打灵再也'], ['Puchong', '蒲种'], ['Kajang', '加影'], ['Johor Bahru', '新山']]) {
+  ok(`${en} -> ${zh} in the zh name list, and centres.ts name is still '${en}'`, oc.includes(`${/ /.test(en) ? `'${en}'` : en}: '${zh}'`) && centresSrc.includes(`    name: '${en}',`));
+}
 process.exit(bad ? 1 : 0);
