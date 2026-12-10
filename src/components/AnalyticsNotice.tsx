@@ -3,14 +3,20 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
-// Cookie consent for the group sites. Measurement and advertising tags are loaded from here, and ONLY after the visitor presses
-// Accept: Google Analytics (gtag.js), the Google Ads tags that share it, and a Meta Pixel if a site ever gets one. Until then the page
-// makes no request to Google or Meta, sets none of their cookies, and has no window.gtag / dataLayer / fbq. "Necessary only" keeps the
-// site fully working: forms, the WhatsApp widget, phone links and the language toggle do not depend on any of these tags.
+// Cookie consent for the group sites. Measurement and advertising tags are loaded from here: Google Analytics (gtag.js), the Google Ads
+// tags that share it, and a Meta Pixel if a site ever gets one. On most sites they load ONLY after the visitor presses Accept: until then
+// the page makes no request to Google or Meta, sets none of their cookies, and has no window.gtag / dataLayer / fbq.
+//
+// The ad-counting sites (adsByDefault: genesiscare.com.my and the agency, Lyndon 11 Dec 2026) differ in one thing: the Google Ads tag
+// also loads for a visitor who has not chosen, to count which adverts lead to contact (ad_storage granted; ad_personalization and
+// analytics_storage denied, so no advert audiences and no Google Analytics). "No thanks" turns it off. Analytics and Meta still wait
+// for Accept. A stored "no" loads nothing at all.
+//
+// Refusing keeps the site fully working: forms, the WhatsApp widget, phone links and the language toggle do not depend on these tags.
 // (layout.tsx used to put gtag.js in <head> on every page, so the old notice was decoration. This supersedes static-websites#93.)
 //
-// Google Consent Mode v2: when the tags load, they first get a "default" of everything denied and then an "update" to granted, so
-// Google receives the visitor's consent state with every hit (basic mode: nothing at all is sent before Accept).
+// Google Consent Mode v2: when the tags load, they first get a "default" of everything denied and then an "update" to what applies, so
+// Google receives the visitor's consent state with every hit.
 //
 // The choice: 'yes' / 'no' in localStorage under lcs_analytics_choice (the key the Life Care Systems pages already use).
 // Nothing stored, or storage blocked = no choice yet: the bar shows and nothing loads. The old informational bar's "OK"
@@ -25,7 +31,13 @@ import { usePathname } from 'next/navigation';
 
 type Lang = 'en' | 'ms' | 'zh';
 
-const TEXT: Record<Lang, { label: string; ga: string; ads: string; more: string; accept: string; necessary: string; settings: string }> = {
+type Text = {
+  label: string; ga: string; ads: string; more: string; accept: string; necessary: string; settings: string;
+  // the ad-counting sites' bar
+  counting: string; acceptAll: string; refuse: string;
+};
+
+const TEXT: Record<Lang, Text> = {
   en: {
     label: 'Cookie notice',
     ga: 'May we use Google Analytics to understand how visitors use this site? It sets cookies and shares usage data with Google. It stays off unless you accept; the site works fully either way.',
@@ -34,6 +46,9 @@ const TEXT: Record<Lang, { label: string; ga: string; ads: string; more: string;
     accept: 'Accept',
     necessary: 'Necessary only',
     settings: 'Cookie settings',
+    counting: 'We use Google Ads cookies to count which of our adverts lead people to contact us. They are on unless you choose “No thanks”. If you accept all, we also use Google Analytics to see how the site is used, and may show you our adverts again.',
+    acceptAll: 'Accept all',
+    refuse: 'No thanks',
   },
   ms: {
     label: 'Notis kuki',
@@ -43,6 +58,9 @@ const TEXT: Record<Lang, { label: string; ga: string; ads: string; more: string;
     accept: 'Terima',
     necessary: 'Yang perlu sahaja',
     settings: 'Tetapan kuki',
+    counting: 'Kami menggunakan kuki Google Ads untuk mengira iklan kami yang mana membawa orang menghubungi kami. Kuki ini aktif melainkan anda memilih “Tidak, terima kasih”. Jika anda terima semua, kami juga menggunakan Google Analytics untuk melihat cara laman ini digunakan, dan mungkin menunjukkan iklan kami kepada anda semula.',
+    acceptAll: 'Terima semua',
+    refuse: 'Tidak, terima kasih',
   },
   zh: {
     label: 'Cookie 通知',
@@ -52,6 +70,9 @@ const TEXT: Record<Lang, { label: string; ga: string; ads: string; more: string;
     accept: '接受',
     necessary: '仅限必要',
     settings: 'Cookie 设置',
+    counting: '我们使用 Google Ads 的 Cookie，统计哪些广告让访客联系我们。除非您选择“不用了”，否则会启用。如果您选择全部接受，我们还会使用 Google Analytics 了解网站的使用情况，并可能再次向您展示我们的广告。',
+    acceptAll: '全部接受',
+    refuse: '不用了',
   },
 };
 
@@ -67,11 +88,15 @@ type Win = Window & {
   fbq?: ((...args: unknown[]) => void) & { loaded?: boolean; version?: string; push?: unknown };
   _fbq?: unknown;
   __lcsGaLoaded?: boolean;
+  __lcsGtag?: Gtag; // the real gtag, kept while "No thanks" has it switched off
+  __lcsGaPending?: boolean; // loaded for ad counting only: Google Analytics not configured yet
   __glcPixelLoaded?: boolean;
 };
 
 const DENIED = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
 const GRANTED = { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' };
+// No choice yet, ad-counting sites: results of our adverts only.
+const COUNT_ONLY = { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'denied' };
 
 // The page's language: <html lang> (set by the CMS pages' and the Maids/agency toggles), else a /zh address, else the shared
 // site toggle (localStorage 'glc-lang', see src/lib/useSiteLang.ts), which the code-built centre pages use without changing <html lang>.
@@ -110,29 +135,39 @@ function setGoogleDisabled(ids: string[], disabled: boolean) {
   for (const id of ids) (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = disabled;
 }
 
-function loadGoogle(gaId: string, adsIds: string[]) {
+// full = the visitor accepted. Not full = ad counting only (ad-counting sites, no choice yet).
+function loadGoogle(gaId: string, adsIds: string[], full: boolean) {
   const w = window as Win;
-  setGoogleDisabled([gaId, ...adsIds], false); // accepting again after "Necessary only" in the same visit
+  const consent = full ? GRANTED : COUNT_ONLY;
+  setGoogleDisabled(adsIds, false); // accepting again after refusing in the same visit
+  setGoogleDisabled([gaId], !full); // Analytics stays off until Accept, even where the Ads tag lists it as a destination
   if (w.__lcsGaLoaded) {
-    w.gtag?.('consent', 'update', GRANTED);
+    if (w.__lcsGtag) w.gtag = w.__lcsGtag;
+    w.gtag?.('consent', 'update', consent);
+    if (full && w.__lcsGaPending) {
+      w.__lcsGaPending = false;
+      w.gtag?.('config', gaId);
+    }
     return;
   }
   w.__lcsGaLoaded = true;
+  w.__lcsGaPending = !full;
   w.dataLayer = w.dataLayer || [];
   // gtag.js reads the arguments object itself, so this must not be written with rest parameters.
   w.gtag = function () {
     // eslint-disable-next-line prefer-rest-params
     w.dataLayer!.push(arguments);
   };
-  // Consent Mode v2: the default must come before any config; the update records that this visitor accepted.
+  w.__lcsGtag = w.gtag;
+  // Consent Mode v2: the default must come before any config; the update records what applies to this visitor.
   w.gtag('consent', 'default', { ...DENIED, wait_for_update: 500 });
-  w.gtag('consent', 'update', GRANTED);
+  w.gtag('consent', 'update', consent);
   w.gtag('js', new Date());
-  w.gtag('config', gaId);
+  if (full) w.gtag('config', gaId);
   for (const id of adsIds) w.gtag('config', id);
   const s = document.createElement('script');
   s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(full ? gaId : adsIds[0])}`;
   document.head.appendChild(s);
 }
 
@@ -168,6 +203,7 @@ function stopTracking(gaId: string, adsIds: string[]) {
   const w = window as Win;
   w.gtag?.('consent', 'update', DENIED);
   setGoogleDisabled([gaId, ...adsIds], true); // a reload clears the loaded scripts completely
+  if (w.__lcsGtag) w.gtag = () => {}; // later taps on this page send nothing
   w.fbq?.('consent', 'revoke');
   // Remove the cookies the Google and Meta tags set, on this host and each parent domain.
   const names = document.cookie
@@ -205,21 +241,24 @@ export default function AnalyticsNotice({
   adsIds = [],
   metaPixelId,
   privacyHref,
+  adsByDefault = false,
 }: {
   gaId: string;
   adsIds?: string[];
   metaPixelId?: string;
   privacyHref?: string;
+  adsByDefault?: boolean;
 }) {
   const pathname = usePathname();
   const [show, setShow] = useState(false);
   const [lang, setLang] = useState<Lang>('en');
   const [ownNotice, setOwnNotice] = useState(false);
   const adsKey = adsIds.join(',');
+  const counting = adsByDefault && adsIds.length > 0;
 
   const apply = (choice: Choice) => {
     if (choice === 'yes') {
-      loadGoogle(gaId, adsIds);
+      loadGoogle(gaId, adsIds, true);
       if (metaPixelId) loadMetaPixel(metaPixelId);
     } else {
       stopTracking(gaId, adsIds);
@@ -229,6 +268,7 @@ export default function AnalyticsNotice({
   useEffect(() => {
     const choice = readChoice();
     if (choice === 'yes') apply('yes');
+    else if (choice === null && counting) loadGoogle(gaId, adsIds, false);
     setShow(choice === null);
     setLang(langFromDocument());
     // The Maids, agency and centre language toggles change <html lang> after the page loads.
@@ -241,7 +281,7 @@ export default function AnalyticsNotice({
       window.removeEventListener('glc-lang-change', update);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gaId, adsKey, metaPixelId]);
+  }, [gaId, adsKey, metaPixelId, counting]);
 
   // Checked again on every page change: a page with its own notice, and a footer without a "Cookie settings" link.
   useEffect(() => {
@@ -305,7 +345,7 @@ export default function AnalyticsNotice({
       }}
     >
       <p style={{ margin: 0, flex: '1 1 260px' }}>
-        {adsIds.length ? t.ads : t.ga}{' '}
+        {counting ? t.counting : adsIds.length ? t.ads : t.ga}{' '}
         {privacyHref && (
           <a href={privacyHref} style={{ color: '#1d4ed8', textDecoration: 'underline', whiteSpace: 'nowrap' }}>
             {t.more}
@@ -326,7 +366,7 @@ export default function AnalyticsNotice({
             cursor: 'pointer',
           }}
         >
-          {t.necessary}
+          {counting ? t.refuse : t.necessary}
         </button>
         <button
           type="button"
@@ -341,7 +381,7 @@ export default function AnalyticsNotice({
             cursor: 'pointer',
           }}
         >
-          {t.accept}
+          {counting ? t.acceptAll : t.accept}
         </button>
       </div>
     </div>
