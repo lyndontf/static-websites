@@ -42,7 +42,8 @@ ok('the bar offers Accept and Necessary only', /necessary: 'Necessary only'/.tes
 ok('only the care and agency sites count adverts before a choice', /ADS_COUNTING_BY_DEFAULT_SITES = \['centre', 'glc-hire'\];/.test(layout));
 ok('counting only: no advert audiences and no Analytics', /const COUNT_ONLY = \{[^}]*ad_personalization: 'denied', analytics_storage: 'denied' \};/.test(notice));
 ok('counting only starts with no choice, never after a refusal', /else if \(choice === null && counting\) loadGoogle\(gaId, adsIds, false\);/.test(notice));
-ok('Analytics is switched off until Accept', /setGoogleDisabled\(\[gaId\], !full\)/.test(notice));
+ok('the tag script is fetched with the Analytics ID (none exists for the Ads ID)', /gtag\/js\?id=\$\{encodeURIComponent\(gaId\)\}/.test(notice));
+ok('Analytics is switched off until Accept', /setGoogleDisabled\(analyticsIds\(gaId\), !full\)/.test(notice) && /'G-B4CY0P1C9M': \['G-L2C1YNHWE0'\]/.test(notice));
 
 // ── Attribution (src/lib/attribution.ts): UTM tags in sessionStorage, sent only with a form; campaign "Ref:" in WhatsApp text ──
 const attrJs = ts.transpileModule(readFileSync('src/lib/attribution.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2019 } }).outputText;

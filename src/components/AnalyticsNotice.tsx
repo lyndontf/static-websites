@@ -95,6 +95,10 @@ type Win = Window & {
 
 const DENIED = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' };
 const GRANTED = { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' };
+// A Google tag can also report to Analytics properties added in Google's own tag settings. They must be listed here, or "Analytics
+// off" misses them: the care site's tag G-B4CY0P1C9M reports to G-L2C1YNHWE0.
+const ALSO_REPORTS_TO: Record<string, string[]> = { 'G-B4CY0P1C9M': ['G-L2C1YNHWE0'] };
+const analyticsIds = (gaId: string) => [gaId, ...(ALSO_REPORTS_TO[gaId] || [])];
 // No choice yet, ad-counting sites: results of our adverts only.
 const COUNT_ONLY = { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'denied' };
 
@@ -140,13 +144,17 @@ function loadGoogle(gaId: string, adsIds: string[], full: boolean) {
   const w = window as Win;
   const consent = full ? GRANTED : COUNT_ONLY;
   setGoogleDisabled(adsIds, false); // accepting again after refusing in the same visit
-  setGoogleDisabled([gaId], !full); // Analytics stays off until Accept, even where the Ads tag lists it as a destination
+  setGoogleDisabled(analyticsIds(gaId), !full); // Analytics stays off until Accept
   if (w.__lcsGaLoaded) {
     if (w.__lcsGtag) w.gtag = w.__lcsGtag;
     w.gtag?.('consent', 'update', consent);
     if (full && w.__lcsGaPending) {
       w.__lcsGaPending = false;
-      w.gtag?.('config', gaId);
+      // Analytics was off when the tag was set up, and "config" does not send the missed page view: name each property and send it.
+      for (const id of analyticsIds(gaId)) {
+        w.gtag?.('config', id);
+        w.gtag?.('event', 'page_view', { send_to: id });
+      }
     }
     return;
   }
@@ -163,11 +171,13 @@ function loadGoogle(gaId: string, adsIds: string[], full: boolean) {
   w.gtag('consent', 'default', { ...DENIED, wait_for_update: 500 });
   w.gtag('consent', 'update', consent);
   w.gtag('js', new Date());
-  if (full) w.gtag('config', gaId);
+  // Configured even when only counting: the Ads tag is part of the same Google tag and does not start without it. Analytics is off above.
+  w.gtag('config', gaId);
   for (const id of adsIds) w.gtag('config', id);
   const s = document.createElement('script');
   s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(full ? gaId : adsIds[0])}`;
+  // Always fetched with the Analytics ID: Google serves no script for the Ads ID (404).
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
   document.head.appendChild(s);
 }
 
@@ -201,8 +211,8 @@ function loadMetaPixel(pixelId: string) {
 
 function stopTracking(gaId: string, adsIds: string[]) {
   const w = window as Win;
+  setGoogleDisabled([...analyticsIds(gaId), ...adsIds], true); // a reload clears the loaded scripts completely
   w.gtag?.('consent', 'update', DENIED);
-  setGoogleDisabled([gaId, ...adsIds], true); // a reload clears the loaded scripts completely
   if (w.__lcsGtag) w.gtag = () => {}; // later taps on this page send nothing
   w.fbq?.('consent', 'revoke');
   // Remove the cookies the Google and Meta tags set, on this host and each parent domain.
