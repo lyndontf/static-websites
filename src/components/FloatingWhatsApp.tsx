@@ -18,8 +18,6 @@ const CSS = `
 @media (max-width:640px){
   .glc-wa-fab-wrap.fwa{right:12px}
   .fwa__btn{width:48px;height:48px}
-  /* The analytics notice is a full-width bar at the bottom on a phone: sit above it. */
-  body:has([data-analytics-notice]) .glc-wa-fab-wrap.fwa{bottom:calc(172px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){.fwa__btn{transition:none}.fwa__btn:hover{transform:none}}
 `;
