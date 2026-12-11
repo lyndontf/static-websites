@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 // Cookie consent for the group sites. Measurement and advertising tags are loaded from here: Google Analytics (gtag.js), the Google Ads
@@ -26,6 +26,9 @@ import { usePathname } from 'next/navigation';
 //
 // The Life Care Systems CMS pages may carry their own notice (#lcs2-cookie) with the same key, values, link and window.__lcsGaLoaded
 // flag; where it is on the page this bar stays hidden and does not handle the link, and whichever runs first loads the tags, once.
+//
+// Layout: a bar across the full width of the bottom of the screen. While it shows, the page gets that much extra space at the end and
+// the floating WhatsApp button / chat card sits above it, so neither is hidden underneath.
 //
 // Wording: English is the site's own; Malay and Chinese follow the earlier notice and still need a native check.
 
@@ -79,6 +82,9 @@ const TEXT: Record<Lang, Text> = {
 const STORAGE_KEY = 'lcs_analytics_choice';
 const OWN_NOTICE_ID = 'lcs2-cookie';
 const SETTINGS_SELECTOR = '[data-cookie-settings], a[href="#cookie-settings"]';
+// The bar's height, set on <html> while it shows. !important because the chat cards' own styles live in CMS page content.
+const HEIGHT_VAR = '--lcs-notice-height';
+const ROOM_CSS = `body{padding-bottom:var(${HEIGHT_VAR},0px)}.glc-wa-fab-wrap{bottom:calc(var(${HEIGHT_VAR},0px) + 12px) !important}`;
 
 type Choice = 'yes' | 'no';
 type Gtag = (...args: unknown[]) => void;
@@ -265,6 +271,7 @@ export default function AnalyticsNotice({
   const [ownNotice, setOwnNotice] = useState(false);
   const adsKey = adsIds.join(',');
   const counting = adsByDefault && adsIds.length > 0;
+  const bar = useRef<HTMLDivElement>(null);
 
   const apply = (choice: Choice) => {
     if (choice === 'yes') {
@@ -320,6 +327,21 @@ export default function AnalyticsNotice({
     return () => document.removeEventListener('click', onClick);
   }, []);
 
+  // The height changes with the screen width and the language.
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty(HEIGHT_VAR, `${el.offsetHeight}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty(HEIGHT_VAR);
+    };
+  }, [show, ownNotice]);
+
   if (!show || ownNotice) return null;
   const t = TEXT[lang];
 
@@ -331,68 +353,66 @@ export default function AnalyticsNotice({
 
   return (
     <div
+      ref={bar}
       role="region"
       data-analytics-notice
       aria-label={t.label}
       style={{
         position: 'fixed',
-        left: 16,
-        bottom: 16,
-        right: 16,
-        maxWidth: 560,
+        left: 0,
+        right: 0,
+        bottom: 0,
         zIndex: 10000,
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: '10px 16px',
-        padding: '14px 18px',
+        padding: '14px 18px calc(14px + env(safe-area-inset-bottom, 0px))',
         background: '#ffffff',
         color: '#1f2937',
-        border: '1px solid #d9e2ec',
-        borderRadius: 12,
-        boxShadow: '0 8px 30px rgba(15,23,42,.18)',
+        borderTop: '1px solid #d9e2ec',
+        boxShadow: '0 -4px 24px rgba(15,23,42,.14)',
         font: '14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif',
       }}
     >
-      <p style={{ margin: 0, flex: '1 1 260px' }}>
-        {counting ? t.counting : adsIds.length ? t.ads : t.ga}{' '}
-        {privacyHref && (
-          <a href={privacyHref} style={{ color: '#1d4ed8', textDecoration: 'underline', whiteSpace: 'nowrap' }}>
-            {t.more}
-          </a>
-        )}
-      </p>
-      <div style={{ display: 'flex', flex: 'none', gap: 10 }}>
-        <button
-          type="button"
-          onClick={() => choose('no')}
-          style={{
-            padding: '9px 16px',
-            border: '1px solid #cbd5e1',
-            borderRadius: 8,
-            background: '#ffffff',
-            color: '#1f2937',
-            font: '600 14px system-ui, sans-serif',
-            cursor: 'pointer',
-          }}
-        >
-          {counting ? t.refuse : t.necessary}
-        </button>
-        <button
-          type="button"
-          onClick={() => choose('yes')}
-          style={{
-            padding: '9px 22px',
-            border: 0,
-            borderRadius: 8,
-            background: '#1f2937',
-            color: '#ffffff',
-            font: '600 14px system-ui, sans-serif',
-            cursor: 'pointer',
-          }}
-        >
-          {counting ? t.acceptAll : t.accept}
-        </button>
+      <style dangerouslySetInnerHTML={{ __html: ROOM_CSS }} />
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 24px', maxWidth: 1200, margin: '0 auto' }}>
+        <p style={{ margin: 0, flex: '1 1 260px' }}>
+          {counting ? t.counting : adsIds.length ? t.ads : t.ga}{' '}
+          {privacyHref && (
+            <a href={privacyHref} style={{ color: '#1d4ed8', textDecoration: 'underline', whiteSpace: 'nowrap' }}>
+              {t.more}
+            </a>
+          )}
+        </p>
+        <div style={{ display: 'flex', flex: 'none', gap: 10 }}>
+          <button
+            type="button"
+            onClick={() => choose('no')}
+            style={{
+              padding: '9px 16px',
+              border: '1px solid #cbd5e1',
+              borderRadius: 8,
+              background: '#ffffff',
+              color: '#1f2937',
+              font: '600 14px system-ui, sans-serif',
+              cursor: 'pointer',
+            }}
+          >
+            {counting ? t.refuse : t.necessary}
+          </button>
+          <button
+            type="button"
+            onClick={() => choose('yes')}
+            style={{
+              padding: '9px 22px',
+              border: 0,
+              borderRadius: 8,
+              background: '#1f2937',
+              color: '#ffffff',
+              font: '600 14px system-ui, sans-serif',
+              cursor: 'pointer',
+            }}
+          >
+            {counting ? t.acceptAll : t.accept}
+          </button>
+        </div>
       </div>
     </div>
   );
