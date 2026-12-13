@@ -37,6 +37,9 @@ export const dynamicParams = true;
 // reports its own action instead (src/lib/ads-conversions.ts). Never list a site in both places.
 const ADS_WHATSAPP_CONVERSION_SITES = ['centre'];
 
+// Sites whose Google Ads tag counts advert results before the visitor chooses, until they say "No thanks" (AnalyticsNotice.tsx).
+const ADS_COUNTING_BY_DEFAULT_SITES = ['centre', 'glc-hire'];
+
 // Sites advertised from another company's Google Ads account: they load only their own Ads tag, never the Genesis Life Care one.
 const OWN_ADS_ACCOUNT_SITES = ['lcs'];
 
@@ -157,7 +160,7 @@ export default async function RootLayout({
           </>
         )}
         {/* custom_head_html is injected from <body> below — placing this inline script in <head> via the App Router renders it as visible text */}
-        {/* Google Analytics / Google Ads are not added here: AnalyticsNotice loads them only after the visitor accepts the cookie notice. */}
+        {/* Google Analytics / Google Ads are not added here: AnalyticsNotice loads them according to the visitor's cookie choice. */}
       </head>
       <body className={bodyClass}>
         {siteSlug === 'gta' && <GtaOrgSchema />}
@@ -186,6 +189,7 @@ export default async function RootLayout({
             adsIds={adsTagIds(settings.google_ads_id, siteSlug)}
             metaPixelId={settings.seo_defaults?.meta_pixel_id || undefined}
             privacyHref={PRIVACY_PATH[siteSlug]}
+            adsByDefault={ADS_COUNTING_BY_DEFAULT_SITES.includes(siteSlug)}
           />
         )}
         {settings?.google_analytics_id && <ConversionEvents ads={settings.google_ads_id ? ADS_CONVERSIONS[siteSlug] : undefined} />}
