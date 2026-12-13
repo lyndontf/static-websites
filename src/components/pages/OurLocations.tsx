@@ -166,6 +166,8 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
                 <div className="md:w-2/5 aspect-[4/3] md:aspect-auto overflow-hidden bg-[#eaf3f6] flex-shrink-0">
                   <img
                     src={c.img}
+                    loading="lazy"
+                    decoding="async"
                     alt={`Genesis Life Care Centre ${c.name}`}
                     className="w-full h-full object-cover"
                   />
