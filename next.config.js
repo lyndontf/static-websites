@@ -134,8 +134,11 @@ const nextConfig = {
       ]),
 
       // ── lcs blog: the buyer's guide lost "best" from its address (21 Nov 2026) ──
-      { source: '/blog/best-nursing-home-management-software-malaysia', destination: '/blog/how-to-choose-nursing-home-software-malaysia', permanent: true },
-      { source: '/blog/best-nursing-home-management-software-malaysia/', destination: '/blog/how-to-choose-nursing-home-software-malaysia', permanent: true },
+      { source: '/blog/best-nursing-home-management-software-malaysia', destination: '/blog/nursing-home-software-malaysia-list-and-how-to-choose', permanent: true },
+      { source: '/blog/best-nursing-home-management-software-malaysia/', destination: '/blog/nursing-home-software-malaysia-list-and-how-to-choose', permanent: true },
+      // ── lcs blog: the buyer's guide was rebuilt as a list-and-how-to-choose guide at a new address (13 Dec 2026). The old post is set to draft right after this deploys. ──
+      { source: '/blog/how-to-choose-nursing-home-software-malaysia', destination: '/blog/nursing-home-software-malaysia-list-and-how-to-choose', permanent: true },
+      { source: '/blog/how-to-choose-nursing-home-software-malaysia/', destination: '/blog/nursing-home-software-malaysia-list-and-how-to-choose', permanent: true },
       // ── lcs blog: the trial guide became a 7-day trial guide, so its address changes (21 Nov 2026). The CMS rename is applied right after this deploys. ──
       { source: '/blog/how-to-run-30-day-trial-care-home-software', destination: '/blog/how-to-run-a-7-day-trial-of-care-home-software', permanent: true },
       { source: '/blog/how-to-run-30-day-trial-care-home-software/', destination: '/blog/how-to-run-a-7-day-trial-of-care-home-software', permanent: true },
