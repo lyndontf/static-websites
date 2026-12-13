@@ -6,6 +6,7 @@ import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/si
 import ContentRenderer from '@/components/ContentRenderer';
 import JsonLd from '@/components/JsonLd';
 import { buildBlogPostingJsonLd } from '@/lib/site-schema';
+import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
 import { getBlogChrome } from '@/lib/blog-chrome';
 import { articleTimes, titleWithBrandOnce } from '@/lib/seo';
 
@@ -130,7 +131,11 @@ export default async function BlogPostPage({ params }: PostPageProps) {
 
   const article = (
     <article className="pb-16">
-      <JsonLd data={buildBlogPostingJsonLd(post, settings, baseUrl)} />
+      {/* The same Home / Blog / title trail the nav below shows. */}
+      <JsonLd data={[
+        buildBlogPostingJsonLd(post, settings, baseUrl),
+        buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }], baseUrl),
+      ]} />
       <div className="max-w-[1100px] mx-auto px-5 sm:px-8 grid lg:grid-cols-[1fr_300px] gap-12 items-start">
         <div className="max-w-[720px] min-w-0">
           {/* Breadcrumb. min-w-0 on the column and the title lets a long title truncate instead of widening the page on phones. */}
