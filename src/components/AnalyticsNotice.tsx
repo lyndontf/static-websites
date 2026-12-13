@@ -68,11 +68,11 @@ const HEIGHT_VAR = '--lcs-notice-height';
 // has answered). This <style> is only rendered while the bar shows, so these rules end with it.
 const PHONE_CSS =
   '@media(max-width:640px){' +
-  '[data-analytics-notice]{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)) !important;font-size:12.5px !important;line-height:1.35 !important}' +
-  '[data-analytics-notice]>div{gap:8px !important}' +
+  '[data-analytics-notice]{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)) !important;font-size:12px !important;line-height:1.3 !important}' +
+  '[data-analytics-notice]>div{gap:6px !important}' +
   '[data-analytics-notice] p{flex:1 1 100% !important}' +
   '[data-analytics-notice]>div>div{flex:1 1 100% !important}' +
-  '[data-analytics-notice] button{flex:1 1 0 !important;padding:8px 10px !important;font-size:13px !important}' +
+  '[data-analytics-notice] button{flex:1 1 0 !important;padding:6px 8px !important;font-size:13px !important}' +
   '.glc-wa-preview{display:none !important}' +
   '}';
 const ROOM_CSS = `body{padding-bottom:var(${HEIGHT_VAR},0px)}.glc-wa-fab-wrap{bottom:calc(var(${HEIGHT_VAR},0px) + 12px) !important}${PHONE_CSS}`;
