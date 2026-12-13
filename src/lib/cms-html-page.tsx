@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getPageBySlug } from '@/lib/supabase';
+import { getPageBySlug, getSiteSettings } from '@/lib/supabase';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug } from '@/lib/site-context';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import { getLanguageAlternates } from '@/lib/seo-alternates';
@@ -15,16 +15,31 @@ export function isZhTwinSlug(slug: string): boolean {
 
 export async function generateCmsMetadata(site: string, slug: string): Promise<Metadata> {
   const [siteId, baseUrl] = await Promise.all([getSiteIdBySlug(site), getSiteBaseUrlBySlug(site)]);
-  const page = await getPageBySlug(slug, siteId || undefined);
+  const [page, settings] = await Promise.all([getPageBySlug(slug, siteId || undefined), getSiteSettings(siteId || undefined)]);
   if (!page) return {};
+  const title = page.meta_title || page.title;
+  const description = page.meta_description || undefined;
+  const url = `${baseUrl}/${slug}`;
+  // Link previews: this page's own title, description and address, not the layout's site-wide ones. Same image order as the
+  // catch-all page route (the page's image, the site's share image, then the logo); genesiscare.com.my keeps its centre photo.
+  const shareImageUrl = page.featured_image_url || settings?.og_image_url || (site === 'centre' ? '/images/kajang-centre.jpeg' : settings?.logo_url) || undefined;
   // A page with a Chinese version (its content_zh, or a hand-built twin such as /zh/blog) names it, so the hreflang is
   // two-way: the Chinese page always names this one.
   const languages = await getLanguageAlternates(siteId || undefined, baseUrl, slug, zhExtraLocales(site, slug, page.content_zh, isZhTwinSlug(slug)));
   return {
-    title: { absolute: page.meta_title || page.title },
-    description: page.meta_description || undefined,
-    alternates: { canonical: `${baseUrl}/${slug}`, languages },
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url, languages },
     ...(isNoindexSlug(site, slug) ? { robots: { index: false, follow: true } } : {}),
+    openGraph: {
+      siteName: settings?.site_name || undefined,
+      title,
+      description,
+      url,
+      type: 'website',
+      images: shareImageUrl ? [{ url: shareImageUrl, width: 1200, height: 630, alt: title }] : undefined,
+    },
+    twitter: { card: 'summary_large_image', title, description, images: shareImageUrl ? [shareImageUrl] : undefined },
   };
 }
 
