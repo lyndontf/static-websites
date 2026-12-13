@@ -58,7 +58,7 @@ export function buildPageJsonLd(p: PageInfo): Json[] {
   const out: Json[] = [compact({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    '@id': `${url}#webpage`,
+    '@id': p.slug === 'home' && p.locale === 'en' ? `${p.baseUrl}/#webpage` : `${url}#webpage`,
     url,
     name: clean(p.title),
     description: clean(p.description),

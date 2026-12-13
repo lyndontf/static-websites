@@ -1,10 +1,10 @@
 import { supabase, getSiteSettings } from '@/lib/supabase';
+import { buildLlmsTxt } from '@/lib/llms-txt';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 
 // /llms.txt for each site: a short, plain-text map of the site for AI assistants and search tools
-// (https://llmstxt.org). Everything in it comes from the CMS (site name, the site's own description, each
-// published page's title and meta description); nothing is written here, so it cannot say anything the site
-// does not already say. Cached like every other page.
+// (https://llmstxt.org). Page titles and descriptions come from the CMS; the layout (definition first, grouped pages,
+// no legal or test-account pages) is in lib/llms-txt.ts. Cached like every other page.
 export const revalidate = 300;
 
 // Nothing is built ahead of time; each page is rendered on its first request, then served from the cache.
@@ -13,7 +13,7 @@ export function generateStaticParams() {
   return [];
 }
 
-const MAX_PAGES = 60;
+const MAX_PAGES = 100;
 const MAX_POSTS = 15;
 const oneLine = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 
@@ -43,21 +43,9 @@ export async function GET(_req: Request, { params }: { params: Promise<SiteParam
 
   const name = oneLine(settings?.site_name) || site;
   const summary = oneLine(settings?.seo_defaults?.default_description) || oneLine(settings?.tagline);
-  const line = (title: string, url: string, desc: string) => `- [${oneLine(title)}](${url})${desc ? `: ${oneLine(desc)}` : ''}`;
+  const text = buildLlmsTxt({ site, name, summary, baseUrl, pages: pages || [], posts: posts || [], maxPosts: MAX_POSTS });
 
-  const out: string[] = [`# ${name}`, ''];
-  if (summary) out.push(`> ${summary}`, '');
-  out.push(`Website: ${baseUrl}`, '');
-
-  const pageLines = (pages || []).map((p) =>
-    line(p.meta_title || p.title || p.slug, p.slug === 'home' ? baseUrl : `${baseUrl}/${p.slug}`, p.meta_description),
-  );
-  if (pageLines.length) out.push('## Pages', '', ...pageLines, '');
-
-  const postLines = (posts || []).map((p) => line(p.title || p.slug, `${baseUrl}/blog/${p.slug}`, p.meta_description || p.excerpt || ''));
-  if (postLines.length) out.push('## Articles', '', ...postLines, '');
-
-  return new Response(out.join('\n'), {
+  return new Response(text, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 }

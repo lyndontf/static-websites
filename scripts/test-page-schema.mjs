@@ -12,7 +12,7 @@ ok('product has features and points at the one Organization', sw.featureList.len
 const keys = JSON.stringify(sw);
 ok('no prices, offers, ratings or reviews', !/offers|price|aggregateRating|review|ratingValue/i.test(keys));
 const home = buildPageJsonLd({ site: 'lcs', locale: 'en', slug: 'home', title: 'Home', description: 'D', baseUrl: B });
-ok('English home: WebPage first, then the product', home.length === 2 && home[0]['@type'] === 'WebPage' && home[1]['@type'] === 'SoftwareApplication' && home[0].url === B && home[0]['@id'] === `${B}#webpage`);
+ok('English home: WebPage first, then the product', home.length === 2 && home[0]['@type'] === 'WebPage' && home[1]['@type'] === 'SoftwareApplication' && home[0].url === B && home[0]['@id'] === `${B}/#webpage`);
 const ms = buildPageJsonLd({ site: 'lcs', locale: 'ms', slug: 'home', title: 'Utama', description: 'D', baseUrl: B });
 ok('Malay home: WebPage in Malay, no second product, same product id', ms.length === 1 && ms[0].inLanguage === 'ms' && ms[0].url === `${B}/ms` && ms[0].about['@id'] === `${B}/#software`);
 const mod = buildPageJsonLd({ site: 'lcs', locale: 'en', slug: 'modules-care', title: 'Care', description: 'D', baseUrl: B, hasTrail: true });

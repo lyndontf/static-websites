@@ -33,6 +33,8 @@ jobs:
       - run: node scripts/test-site-schema.mjs
       - run: node scripts/test-breadcrumbs.mjs
       - run: node scripts/test-page-schema.mjs
+      - run: node scripts/test-jsonld-consistency.mjs
+      - run: node scripts/test-llms-txt.mjs
       - run: node scripts/test-seo.mjs
       - run: node scripts/test-centre-redirects.mjs
       - run: node scripts/test-centre-only-paths.mjs
