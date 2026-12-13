@@ -12,6 +12,8 @@ import { getLanguageAlternates } from '@/lib/seo-alternates';
 import { hasContentZhUrls } from '@/lib/zh-urls';
 import { AgencyCandidates, AgencyEligibility } from '@/components/AgencyHomeSections';
 import { GOOGLE_RATINGS, GOOGLE_GROUP } from '@/data/centres';
+import JsonLd from '@/components/JsonLd';
+import { buildPageJsonLd } from '@/lib/page-schema';
 
 export async function generateMetadata({ params }: { params: Promise<SiteParams> }): Promise<Metadata> {
   const { site: siteSlug } = await params;
@@ -145,7 +147,12 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
           <>
             {/* Check if content is a single raw HTML block (full-page HTML) */}
             {page.content.length === 1 && page.content[0].type === 'html' ? (
-              siteSlug === 'glc-hire' ? await agencyHome(page.content[0].content || '') : <CmsHtmlRenderer html={page.content[0].content || ''} />
+              siteSlug === 'glc-hire' ? await agencyHome(page.content[0].content || '') : (
+                <>
+                  <JsonLd data={buildPageJsonLd({ site: siteSlug, locale: 'en', slug: 'home', title: page.meta_title || page.title, description: page.meta_description, baseUrl: await getSiteBaseUrlBySlug(siteSlug) })} />
+                  <CmsHtmlRenderer html={page.content[0].content || ''} />
+                </>
+              )
             ) : (
               <article>
                 {/* Hero section */}

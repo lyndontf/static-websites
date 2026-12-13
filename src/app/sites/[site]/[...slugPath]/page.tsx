@@ -9,6 +9,7 @@ import { CmsRawBlocks } from '@/components/CmsHtmlPage';
 import { isRawBlockSequence } from '@/lib/cms-blocks';
 import JsonLd from '@/components/JsonLd';
 import { withBreadcrumb } from '@/lib/breadcrumbs';
+import { buildPageJsonLd } from '@/lib/page-schema';
 import CmsContentPage from '@/components/CmsContentPage';
 import MaidsPage from '@/components/MaidsPage';
 import { transformMaidsBlocks } from '@/lib/maids-blocks';
@@ -204,10 +205,11 @@ async function renderPage({ params }: PageProps) {
   // careers page), render each block in sequence without the generic hero wrapper.
   if (isRawBlockSequence(page.content)) {
     // A page with a trail (lib/breadcrumbs.ts) shows it under its header and carries the same trail as BreadcrumbList markup.
-    const { blocks, jsonLd } = withBreadcrumb(siteSlug, route.locale, route.slug, page.content, await getSiteBaseUrlBySlug(siteSlug));
+    const baseUrl = await getSiteBaseUrlBySlug(siteSlug);
+    const { blocks, jsonLd } = withBreadcrumb(siteSlug, route.locale, route.slug, page.content, baseUrl);
     return (
       <>
-        {jsonLd && <JsonLd data={jsonLd} />}
+        <JsonLd data={[...(jsonLd ? [jsonLd] : []), ...buildPageJsonLd({ site: siteSlug, locale: route.locale, slug: route.slug, title: page.meta_title || page.title, description: page.meta_description, baseUrl, hasTrail: !!jsonLd })]} />
         <CmsRawBlocks blocks={blocks} />
       </>
     );

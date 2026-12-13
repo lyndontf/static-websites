@@ -5,6 +5,7 @@ import { getSiteIdBySlug, getSiteBaseUrlBySlug } from '@/lib/site-context';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import JsonLd from '@/components/JsonLd';
 import { withBreadcrumb } from '@/lib/breadcrumbs';
+import { buildPageJsonLd } from '@/lib/page-schema';
 import { getLanguageAlternates } from '@/lib/seo-alternates';
 import { isNoindexSlug } from '@/lib/seo';
 import { zhExtraLocales } from '@/lib/zh-urls';
@@ -55,7 +56,7 @@ export async function CmsHtmlPage({ site, slug }: { site: string; slug: string }
   const { blocks, jsonLd } = withBreadcrumb(site, 'en', slug, page.content, baseUrl);
   return (
     <>
-      {jsonLd && <JsonLd data={jsonLd} />}
+      <JsonLd data={[...(jsonLd ? [jsonLd] : []), ...buildPageJsonLd({ site, locale: 'en', slug, title: page.meta_title || page.title, description: page.meta_description, baseUrl, hasTrail: !!jsonLd })]} />
       <CmsHtmlRenderer html={blocks[0].content || ''} />
     </>
   );

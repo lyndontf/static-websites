@@ -60,6 +60,8 @@ export function buildBreadcrumbJsonLd(trail: Crumb[], baseUrl: string, locale = 
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    // Last item is the page itself: the id the page's WebPage points at.
+    '@id': `${withBase(baseUrl, locale, trail[trail.length - 1]?.path || '/')}#breadcrumb`,
     itemListElement: trail.map((c, i) => {
       const last = i === trail.length - 1;
       const item: Json = { '@type': 'ListItem', position: i + 1, name: c.name };
