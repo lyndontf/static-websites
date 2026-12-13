@@ -38,8 +38,11 @@ export function postalAddress(raw: string | null | undefined): Json | undefined 
   return compact({ '@type': 'PostalAddress', streetAddress: m[1].replace(/[,\s]+$/, ''), addressLocality: m[3], addressRegion: m[4], postalCode: m[2], addressCountry: 'MY' });
 }
 
-/** Organization + WebSite for a site, from cms_site_settings. */
-export function buildSiteJsonLd(settings: SiteSettings | null, baseUrl: string): Json[] {
+/**
+ * Organization + WebSite for a site, from cms_site_settings. `fallbackLogo` is used when the settings hold no logo_url, so the
+ * Organization still carries an image (Google's local-business check asks for one); the stored logo wins when there is one.
+ */
+export function buildSiteJsonLd(settings: SiteSettings | null, baseUrl: string, fallbackLogo?: string): Json[] {
   if (!settings) return [];
   const name = clean(settings.site_name);
   if (!name) return [];
@@ -48,13 +51,15 @@ export function buildSiteJsonLd(settings: SiteSettings | null, baseUrl: string):
   const telephone = e164(settings.contact_phone);
   const email = clean(settings.contact_email);
   const legalName = clean(settings.seo_defaults?.legal_name);
+  const logo = isUrl(settings.logo_url) ? settings.logo_url!.trim() : isUrl(fallbackLogo) ? fallbackLogo.trim() : undefined;
   const org = compact({
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     name,
     url: baseUrl,
-    logo: isUrl(settings.logo_url) ? settings.logo_url!.trim() : undefined,
+    logo,
+    image: logo,
     description,
     legalName: legalName && legalName !== name ? legalName : undefined,
     telephone,
@@ -96,7 +101,7 @@ export function buildBlogPostingJsonLd(post: CmsPost, settings: SiteSettings | n
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     '@id': `${url}#post`,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
     // The visible <h1>, as Google asks (the longer SEO title is the page's <title>).
     headline: clean(post.title).slice(0, 110),
     description: clean(post.meta_description) || clean(post.excerpt),
@@ -108,6 +113,26 @@ export function buildBlogPostingJsonLd(post: CmsPost, settings: SiteSettings | n
     articleSection: clean(post.category),
     keywords: (post.tags || []).map((t) => clean(t)).filter(Boolean).join(', '),
     inLanguage: 'en',
+  });
+}
+
+/**
+ * The WebPage of a blog post, the same shape as every other page's (page-schema.ts): name, url, language, part of the site,
+ * the breadcrumb trail by @id. It is what the BlogPosting's mainEntityOfPage points at, and it names the post as its main entity.
+ */
+export function buildBlogWebPageJsonLd(post: CmsPost, baseUrl: string): Json {
+  const url = `${baseUrl}/blog/${post.slug}`;
+  return compact({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: clean(post.meta_title) || clean(post.title),
+    description: clean(post.meta_description) || clean(post.excerpt),
+    inLanguage: 'en',
+    isPartOf: { '@id': `${baseUrl}/#website` },
+    breadcrumb: { '@id': `${url}#breadcrumb` },
+    mainEntity: { '@id': `${url}#post` },
   });
 }
 

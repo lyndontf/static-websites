@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 const js = ts.transpileModule(readFileSync('src/lib/site-schema.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2019 } }).outputText;
 const mod = { exports: {} }; new Function('module', 'exports', 'require', js)(mod, mod.exports, () => ({})); 
-const { buildSiteJsonLd, buildBlogPostingJsonLd, jsonLdString, e164, isoTime, postalAddress } = mod.exports;
+const { buildSiteJsonLd, buildBlogPostingJsonLd, buildBlogWebPageJsonLd, jsonLdString, e164, isoTime, postalAddress } = mod.exports;
 let bad = 0; const ok = (n, c) => { console.log(c ? 'ok  ' : 'FAIL', n); if (!c) bad++; };
 const settings = { site_name: 'Example Co', tagline: null, logo_url: 'https://x.test/logo.png', contact_phone: '+60 12-345 6789', contact_email: 'a@b.my', contact_address: '1 Jalan A, KL', social_links: { facebook: 'https://fb.test/x', bad: 'javascript:alert(1)', empty: '' }, seo_defaults: { default_description: 'Does things.' } };
 const [org, site] = buildSiteJsonLd(settings, 'https://x.test');
@@ -22,7 +22,7 @@ ok('absent fields are omitted, not empty', !('telephone' in bare) && !('address'
 ok('no settings or no name: nothing emitted', buildSiteJsonLd(null, 'https://b.test').length === 0 && buildSiteJsonLd({ site_name: '  ', social_links: {}, seo_defaults: {} }, 'https://b.test').length === 0);
 const post = { slug: 'hello', title: 'Hello', meta_title: null, meta_description: null, excerpt: 'Short.', featured_image_url: 'https://x.test/i.jpg', category: 'News', tags: ['a', ' b '], author_name: 'Dr A', published_at: '2026-01-02T00:00:00Z', updated_at: '2026-02-03T00:00:00Z' };
 const p = buildBlogPostingJsonLd(post, settings, 'https://x.test');
-ok('post headline, url and dates', p.headline === 'Hello' && p.mainEntityOfPage['@id'] === 'https://x.test/blog/hello' && p.datePublished === '2026-01-02T00:00:00Z' && p.dateModified === '2026-02-03T00:00:00Z');
+ok('post headline, url and dates', p.headline === 'Hello' && p.mainEntityOfPage['@id'] === 'https://x.test/blog/hello#webpage' && p.datePublished === '2026-01-02T00:00:00Z' && p.dateModified === '2026-02-03T00:00:00Z');
 ok('post author is the named person, publisher is the one Organization by @id', p.author.name === 'Dr A' && p.author['@type'] === 'Person' && p.publisher['@id'] === 'https://x.test/#organization' && Object.keys(p.publisher).length === 1);
 ok('headline is the visible title, not the SEO title', buildBlogPostingJsonLd({ ...post, meta_title: 'Hello | SEO title' }, settings, 'https://x.test').headline === 'Hello');
 for (const a of ['Example Co', 'Example Co Team', 'example co team']) ok('company author "' + a + '" is the Organization by @id', JSON.stringify(buildBlogPostingJsonLd({ ...post, author_name: a }, settings, 'https://x.test').author) === '{"@id":"https://x.test/#organization"}');
@@ -31,4 +31,8 @@ ok('post description falls back to the excerpt; tags joined', p.description === 
 const p2 = buildBlogPostingJsonLd({ ...post, author_name: null, featured_image_url: 'not a url', published_at: null }, settings, 'https://x.test');
 ok('no named author: the Organization is the author; bad image dropped; modified date kept', p2.author['@id'] === 'https://x.test/#organization' && !('image' in p2) && !('datePublished' in p2) && p2.dateModified === '2026-02-03T00:00:00Z');
 ok('"<" cannot close the script tag', !jsonLdString({ a: '</script><b>' }).includes('<'));
+ok('organization image is the logo; a fallback fills in only when none is stored', org.image === 'https://x.test/logo.png' && org.logo === org.image && buildSiteJsonLd({ ...settings, logo_url: null }, 'https://x.test', 'https://x.test/fb.png')[0].image === 'https://x.test/fb.png' && !('image' in buildSiteJsonLd({ ...settings, logo_url: null }, 'https://x.test')[0]));
+const wp = buildBlogWebPageJsonLd({ ...post, meta_title: 'Hello | SEO title' }, 'https://x.test');
+ok('blog WebPage: name, url, site, breadcrumb and post by @id', wp['@type'] === 'WebPage' && wp['@id'] === 'https://x.test/blog/hello#webpage' && wp.url === 'https://x.test/blog/hello' && wp.name === 'Hello | SEO title' && wp.isPartOf['@id'] === 'https://x.test/#website' && wp.breadcrumb['@id'] === 'https://x.test/blog/hello#breadcrumb' && wp.mainEntity['@id'] === 'https://x.test/blog/hello#post' && wp.inLanguage === 'en');
+ok('post points at that WebPage', p.mainEntityOfPage['@id'] === wp['@id']);
 process.exit(bad ? 1 : 0);
