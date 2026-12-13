@@ -23,7 +23,7 @@ const cases = {
   'pricing': ['en', page('en', 'pricing', 'Pricing')],
   'Malay pricing': ['ms', page('ms', 'pricing', 'Harga')],
   'contact (no trail)': ['en', page('en', 'contact', 'Contact')],
-  'blog post': ['en', [...schema.buildSiteJsonLd(settings, B), schema.buildBlogPostingJsonLd(post, settings, B), crumbs.buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: 'PDPA guide', path: '/blog/pdpa' }], B)]],
+  'blog post': ['en', [...schema.buildSiteJsonLd(settings, B), schema.buildBlogWebPageJsonLd(post, B), schema.buildBlogPostingJsonLd(post, settings, B), crumbs.buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: 'PDPA guide', path: '/blog/pdpa' }], B)]],
 };
 for (const [name, [locale, blocks]] of Object.entries(cases)) {
   const parsed = blocks.map((b) => JSON.parse(schema.jsonLdString(b)));
@@ -34,4 +34,6 @@ for (const [name, [locale, blocks]] of Object.entries(cases)) {
 const broken = [{ '@type': 'Organization', '@id': `${B}/#organization` }, { '@type': 'Organization', '@id': `${B}/#organization` }, { '@type': 'WebPage', '@id': 'a', about: { '@id': 'nowhere' } }, { '@type': 'FAQPage' }];
 const found = checkPageJsonLd(broken, { base: B });
 ok('checker catches two Organizations, a duplicate id, a dangling reference and FAQ markup', found.length >= 4, found.join('; '));
+const blogBlocks = cases['blog post'][1].map((b) => JSON.parse(schema.jsonLdString(b)));
+ok('blog post has a WebPage, a BlogPosting and a BreadcrumbList, once each', ['WebPage', 'BlogPosting', 'BreadcrumbList'].every((t) => blogBlocks.filter((b) => b['@type'] === t).length === 1));
 process.exit(bad ? 1 : 0);

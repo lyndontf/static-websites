@@ -5,7 +5,7 @@ import { getPostBySlug, getPublishedPosts, getSiteSettings, CmsPost } from '@/li
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import ContentRenderer from '@/components/ContentRenderer';
 import JsonLd from '@/components/JsonLd';
-import { buildBlogPostingJsonLd } from '@/lib/site-schema';
+import { buildBlogPostingJsonLd, buildBlogWebPageJsonLd } from '@/lib/site-schema';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
 import { getBlogChrome } from '@/lib/blog-chrome';
 import { articleTimes, titleWithBrandOnce } from '@/lib/seo';
@@ -133,6 +133,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
     <article className="pb-16">
       {/* The same Home / Blog / title trail the nav below shows. */}
       <JsonLd data={[
+        buildBlogWebPageJsonLd(post, baseUrl),
         buildBlogPostingJsonLd(post, settings, baseUrl),
         buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }], baseUrl),
       ]} />
