@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { getPageBySlug, getSiteSettings } from '@/lib/supabase';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug } from '@/lib/site-context';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
+import JsonLd from '@/components/JsonLd';
+import { withBreadcrumb } from '@/lib/breadcrumbs';
 import { getLanguageAlternates } from '@/lib/seo-alternates';
 import { isNoindexSlug } from '@/lib/seo';
 import { zhExtraLocales } from '@/lib/zh-urls';
@@ -44,10 +46,17 @@ export async function generateCmsMetadata(site: string, slug: string): Promise<M
 }
 
 export async function CmsHtmlPage({ site, slug }: { site: string; slug: string }) {
-  const siteId = await getSiteIdBySlug(site);
+  const [siteId, baseUrl] = await Promise.all([getSiteIdBySlug(site), getSiteBaseUrlBySlug(site)]);
   const page = await getPageBySlug(slug, siteId || undefined);
   if (!page || page.content?.length !== 1 || page.content[0].type !== 'html') {
     notFound();
   }
-  return <CmsHtmlRenderer html={page.content[0].content || ''} />;
+  // Pages with a trail (breadcrumbs.ts) show it under their header and carry the same trail as BreadcrumbList markup.
+  const { blocks, jsonLd } = withBreadcrumb(site, 'en', slug, page.content, baseUrl);
+  return (
+    <>
+      {jsonLd && <JsonLd data={jsonLd} />}
+      <CmsHtmlRenderer html={blocks[0].content || ''} />
+    </>
+  );
 }
