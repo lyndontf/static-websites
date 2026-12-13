@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
       images: post.featured_image_url ? [{ url: post.featured_image_url }] : undefined,
       type: 'article',
       ...articleTimes(post),
+      ...(post.category ? { section: post.category } : {}),
     },
     twitter: {
       card: 'summary_large_image',
