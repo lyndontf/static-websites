@@ -304,3 +304,11 @@ footer span.footer-address {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* #3077: the centre-card photos on CMS pages are CSS background images, which the browser downloads at once
+   even far down the page (about 340 KB of the Klang page on a phone). Skip rendering the cards until they
+   are near the screen, and the photos load only then. */
+.glc-svc-loc-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 330px;
+}
