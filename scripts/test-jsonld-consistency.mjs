@@ -22,6 +22,7 @@ const cases = {
   'feature page': ['en', page('en', 'bank-matching', 'Bank matching')],
   'pricing': ['en', page('en', 'pricing', 'Pricing')],
   'Malay pricing': ['ms', page('ms', 'pricing', 'Harga')],
+  'blog index': ['en', page('en', 'blog', 'Care Home Software Guides and Advice')],
   'contact (no trail)': ['en', page('en', 'contact', 'Contact')],
   'blog post': ['en', [...schema.buildSiteJsonLd(settings, B), schema.buildBlogPostingJsonLd(post, settings, B), crumbs.buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: 'PDPA guide', path: '/blog/pdpa' }], B)]],
 };
