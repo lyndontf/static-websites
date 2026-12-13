@@ -32,6 +32,7 @@ const LCS_EN: Record<string, Crumb[]> = {
   'ai-assistants': [{ name: 'AI assistants', path: '/ai-assistants' }],
   pricing: [{ name: 'Pricing', path: '/pricing' }],
   'manuals-and-help': [{ name: 'Manuals and help', path: '/manuals-and-help' }],
+  blog: [{ name: 'Blog', path: '/blog' }],
 };
 
 /** Malay trails (pages that exist in Malay), paths without the /ms prefix. */

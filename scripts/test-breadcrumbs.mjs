@@ -11,6 +11,7 @@ ok('module trail: Home > Modules > Client care', t.map((c) => c.name).join('|') 
 ok('solution feature page trail', breadcrumbTrail('lcs', 'en', 'bank-matching').map((c) => c.name).join('|') === 'Home|Solutions|Bank matching');
 ok('no trail for home, legal pages, test-account pages, other sites', ['home', 'privacy', 'test-account-terms', 'start-free-test-account', 'contact'].every((s) => !breadcrumbTrail('lcs', 'en', s)) && !breadcrumbTrail('centre', 'en', 'pricing'));
 ok('Malay trail in Malay; page without a Malay version has none', breadcrumbTrail('lcs', 'ms', 'pricing').map((c) => c.name).join('|') === 'Laman Utama|Harga' && !breadcrumbTrail('lcs', 'ms', 'modules'));
+ok('blog index trail: Home > Blog', breadcrumbTrail('lcs', 'en', 'blog').map((c) => c.name).join('|') === 'Home|Blog' && !breadcrumbTrail('centre', 'en', 'blog'));
 const ld = buildBreadcrumbJsonLd(t, B);
 ok('BreadcrumbList: positions 1..n, absolute items, last has none', ld['@type'] === 'BreadcrumbList' && ld.itemListElement.map((i) => i.position).join() === '1,2,3' && ld.itemListElement[0].item === B && ld.itemListElement[1].item === `${B}/modules` && !('item' in ld.itemListElement[2]));
 const ldMs = buildBreadcrumbJsonLd(breadcrumbTrail('lcs', 'ms', 'pricing'), B, 'ms');
