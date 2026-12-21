@@ -80,7 +80,7 @@ const servicesZh = [
 const faqs = [
   {
     q: 'Is there a nursing home near Damansara?',
-    a: 'Yes. Genesis Life Care Petaling Jaya is located at PJS 1, Petaling Jaya, and welcomes families from Damansara Heights, Damansara Utama, and Damansara Jaya. We offer 24/7 nursing care, dementia programmes, and stroke rehabilitation services.',
+    a: 'Yes — our flagship centre, Genesis Life Care Centre Petaling Jaya, welcomes families from Damansara Heights, Damansara Utama, and Damansara Jaya, with 24/7 nursing care, dementia programmes, and stroke rehabilitation.',
   },
   {
     q: 'How much does elderly care cost near Damansara?',
@@ -92,15 +92,15 @@ const faqs = [
   },
   {
     q: 'Can I visit the nursing home near Damansara before deciding?',
-    a: 'Absolutely. We encourage families to book a visit to our Petaling Jaya facility at PJS 1. You can see the living spaces, meet the care team, and ask any questions — with no obligations.',
+    a: 'Absolutely. We encourage families to book a visit to our Petaling Jaya facility — our flagship centre, and the one we show new families first. You can see the living spaces, meet the care team, and ask any questions — with no obligations.',
   },
   {
     q: 'Where is Genesis Life Care for families from Damansara Heights?',
-    a: 'Our centre is at PJS 1, Petaling Jaya. We welcome families from Damansara Heights, Damansara Utama and Damansara Jaya; call us to arrange a visit.',
+    a: 'At Lot 1, Petaling Utama Avenue, Jalan PJS 1/50, Taman Petaling Utama, Petaling Jaya. We welcome families from Damansara Heights, Damansara Utama and Damansara Jaya; call us to arrange a visit.',
   },
   {
     q: 'What makes Genesis Life Care different from other nursing homes near Damansara?',
-    a: 'Genesis Life Care stands out with weekly doctor visits, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. We have a Google rating of ' + GOOGLE_RATINGS.pj.rating + ' from ' + GOOGLE_RATINGS.pj.reviews + ' reviews.',
+    a: 'Our flagship centre, with weekly doctor visits, psychologist-led dementia programmes, and a dedicated physiotherapy team, holds a Google rating of ' + GOOGLE_RATINGS.pj.rating + ' from ' + GOOGLE_RATINGS.pj.reviews + ' reviews.',
   },
 ];
 
@@ -224,9 +224,10 @@ export function ElderlyCareDamansaraContent({ locale = 'en' }: { locale?: 'en' |
               </h1>
               <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
                 <Bilingual
-                  en={<>Families in Damansara trust Genesis Life Care for quality nursing home
-                  services. Our centre at PJS 1, Petaling Jaya offers 24/7 nursing, weekly doctor visits, dementia care,
-                  and comprehensive rehabilitation.</>}
+                  en={<>Damansara Heights, Damansara Utama, and Damansara Jaya are home to some of the
+                  Klang Valley&apos;s longest-settled professional families. Genesis Life Care Centre
+                  Petaling Jaya, our flagship centre, offers 24/7 nursing, weekly doctor visits, dementia
+                  care, and comprehensive rehabilitation.</>}
                   zh={<>白沙罗的家庭信赖Genesis Life Care提供优质的养老院服务。我们位于PJS 1（八打灵再也）的中心提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
                 />
               </p>
@@ -291,27 +292,28 @@ export function ElderlyCareDamansaraContent({ locale = 'en' }: { locale?: 'en' |
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
                 <Bilingual
-                  en={<>Damansara encompasses several affluent residential areas including Damansara Heights,
-                  Damansara Utama, and Damansara Jaya — home to many multigenerational families across
-                  the Klang Valley. As parents age, finding reliable and professional elderly care
-                  close to home becomes a top priority for families in the Damansara area.</>}
+                  en={<>"Damansara" covers several distinct, affluent neighbourhoods — Heights, Utama,
+                  Jaya — each with its own long-established community of multigenerational families.
+                  Many of those families built their careers in the Klang Valley and are now the ones
+                  weighing up elderly care options for their own ageing parents.</>}
                   zh="白沙罗涵盖多个富裕住宅区，包括Damansara Heights、Damansara Utama及Damansara Jaya——聚居着巴生谷各地许多多代同堂的家庭。随着父母年岁渐长，为白沙罗地区家庭寻找可靠、专业且贴近家门的老年人护理服务，已成为首要考量。"
                 />
               </p>
               <p>
                 <Bilingual
-                  en={<>Genesis Life Care Petaling Jaya is the nearest Genesis centre to Damansara — located at
-                  PJS 1, Petaling Jaya. Our facility provides 24-hour nursing care,
-                  weekly doctor visits, psychologist-led dementia programmes, and a full
-                  rehabilitation department with physiotherapy and occupational therapy.</>}
+                  en={<>Genesis Life Care Centre Petaling Jaya is our flagship — the centre we show
+                  visiting partners and new families first — and the nearest to Damansara. Our team
+                  provides 24-hour nursing care, weekly doctor visits, psychologist-led dementia
+                  programmes, and a full rehabilitation department with physiotherapy and occupational
+                  therapy.</>}
                   zh="Genesis Life Care Petaling Jaya是距离白沙罗最近的Genesis中心——位于PJS 1，八打灵再也。我们的设施提供24小时护理服务、每周医生到访、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
                 />
               </p>
               <p>
                 <Bilingual
-                  en={<>Whether your loved one needs long-term residential care, post-surgery recovery, or
-                  specialised dementia support, our Petaling Jaya centre offers a safe and nurturing
-                  environment with affordable rates. We have a Google rating of {nearestCentre.rating} from {nearestCentre.reviews} reviews from families across the Klang Valley.</>}
+                  en={<>Our Petaling Jaya centre offers a safe and nurturing environment with
+                  affordable rates for long-term residential care, post-surgery recovery, or
+                  specialised dementia support. It carries a Google rating of {nearestCentre.rating} from {nearestCentre.reviews} reviews.</>}
                   zh={<>无论您的家人需要长期住宿护理、术后康复，或是专业的失智症支持，我们的Petaling Jaya中心都能提供安全、温馨的环境与实惠的收费。我们Google评分为{nearestCentre.rating}，来自巴生谷各地家庭的评价超过{nearestCentre.reviews}则。</>}
                 />
               </p>
