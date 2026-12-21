@@ -292,7 +292,7 @@ export function ElderlyCareDamansaraContent({ locale = 'en' }: { locale?: 'en' |
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
                 <Bilingual
-                  en={<>"Damansara" covers several distinct, affluent neighbourhoods — Heights, Utama,
+                  en={<>&quot;Damansara&quot; covers several distinct, affluent neighbourhoods — Heights, Utama,
                   Jaya — each with its own long-established community of multigenerational families.
                   Many of those families built their careers in the Klang Valley and are now the ones
                   weighing up elderly care options for their own ageing parents.</>}

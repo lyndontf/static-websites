@@ -331,14 +331,14 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
                 <Bilingual
                   en={<>From the SS15 commercial strip to the university crowd around Sunway, Subang
                   Jaya is one of the most diverse townships in the Klang Valley. That same diversity
-                  means families here are rarely looking for a single "closest" answer when it comes to
+                  means families here are rarely looking for a single &quot;closest&quot; answer when it comes to
                   elderly care — they want options to compare.</>}
                   zh="梳邦再也是雪兰莪州最大、最具活力的市镇之一，聚居着多元的家庭社区。随着父母与祖父母年岁渐长，为梳邦再也居民寻找可靠、专业且贴近家门的老年人护理服务，已成为当地家庭的首要考量。"
                 />
               </p>
               <p>
                 <Bilingual
-                  en={<>That's exactly what Subang Jaya families get: a genuine choice of two Genesis
+                  en={<>That&apos;s exactly what Subang Jaya families get: a genuine choice of two Genesis
                   Life Care centres — Puchong (Taman Perindustrian Puchong) and our Petaling Jaya
                   flagship (PJS 1) — rather than a single default option. Both provide 24-hour nursing
                   care, weekly doctor visits, psychologist-led dementia programmes, and full
