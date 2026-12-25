@@ -97,7 +97,7 @@ const servicesZh = [
 const faqs = [
   {
     q: 'Is there a nursing home near Subang Jaya?',
-    a: 'Yes. Genesis Life Care has two centres near Subang Jaya — our Puchong centre at Taman Perindustrian Puchong and our Petaling Jaya centre at PJS 1. Both offer 24/7 nursing care, dementia programmes, and stroke rehabilitation services.',
+    a: 'Yes — uniquely for this area, two: our Puchong centre at Taman Perindustrian Puchong and our Petaling Jaya flagship at PJS 1. Both offer 24/7 nursing care, dementia programmes, and stroke rehabilitation services.',
   },
   {
     q: 'How much does elderly care cost near Subang Jaya?',
@@ -105,7 +105,7 @@ const faqs = [
   },
   {
     q: 'Which Genesis centre is closest to Subang Jaya?',
-    a: 'Our Puchong centre is at Taman Perindustrian Puchong and our Petaling Jaya centre is at PJS 1. Both centres offer the same high standard of care.',
+    a: 'Both are genuine options rather than one clear default — Puchong (Taman Perindustrian Puchong) and Petaling Jaya (PJS 1) offer the same high standard of care, so we suggest visiting both and choosing on fit, not just distance.',
   },
   {
     q: 'What services are available for elderly residents from Subang Jaya?',
@@ -113,11 +113,11 @@ const faqs = [
   },
   {
     q: 'Can I visit the nursing homes near Subang Jaya before committing?',
-    a: 'Absolutely. We encourage families to book a visit to either our Puchong or Petaling Jaya facility. You can see the living spaces, meet the care team, and ask any questions — with no obligations.',
+    a: 'Absolutely — and with two centres nearby, we actively encourage seeing both our Puchong and Petaling Jaya facilities before deciding. You can see the living spaces, meet the care team, and ask any questions — with no obligations.',
   },
   {
     q: 'What makes Genesis Life Care different from other nursing homes near Subang Jaya?',
-    a: 'Genesis Life Care stands out with weekly doctor visits, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. Our PJ centre has a Google rating of ' + GOOGLE_RATINGS.pj.rating + ' from ' + GOOGLE_RATINGS.pj.reviews + ' reviews and our Puchong centre ' + GOOGLE_RATINGS.puchong.rating + ' from ' + GOOGLE_RATINGS.puchong.reviews + ' reviews.',
+    a: 'A genuine choice of two centres, each with weekly doctor visits, psychologist-led dementia programmes, and a dedicated physiotherapy team — our Petaling Jaya flagship holds ' + GOOGLE_RATINGS.pj.rating + ' from ' + GOOGLE_RATINGS.pj.reviews + ' reviews, and Puchong ' + GOOGLE_RATINGS.puchong.rating + ' from ' + GOOGLE_RATINGS.puchong.reviews + ' reviews.',
   },
 ];
 
@@ -261,10 +261,10 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
               </h1>
               <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
                 <Bilingual
-                  en={<>Families in Subang Jaya trust Genesis Life Care for quality nursing home
-                  services. We have two centres nearby — Puchong and
-                  Petaling Jaya (PJS 1) — offering 24/7 nursing, weekly doctor
-                  visits, dementia care, and comprehensive rehabilitation.</>}
+                  en={<>Subang Jaya is one of Selangor&apos;s largest townships, and it happens to sit
+                  almost exactly between two Genesis Life Care centres — Puchong and Petaling Jaya
+                  (PJS 1) — both offering 24/7 nursing, weekly doctor visits, dementia care, and
+                  comprehensive rehabilitation.</>}
                   zh={<>梳邦再也的家庭信赖Genesis Life Care提供优质的养老院服务。我们附近有两间中心——Puchong和Petaling Jaya（PJS 1）——提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
                 />
               </p>
@@ -329,29 +329,27 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
                 <Bilingual
-                  en={<>Subang Jaya is one of Selangor&apos;s largest and most vibrant townships, home to
-                  a diverse community of families. As parents and grandparents age, finding reliable
-                  and professional elderly care close to home becomes a priority for Subang Jaya residents.</>}
+                  en={<>From the SS15 commercial strip to the university crowd around Sunway, Subang
+                  Jaya is one of the most diverse townships in the Klang Valley. That same diversity
+                  means families here are rarely looking for a single &quot;closest&quot; answer when it comes to
+                  elderly care — they want options to compare.</>}
                   zh="梳邦再也是雪兰莪州最大、最具活力的市镇之一，聚居着多元的家庭社区。随着父母与祖父母年岁渐长，为梳邦再也居民寻找可靠、专业且贴近家门的老年人护理服务，已成为当地家庭的首要考量。"
                 />
               </p>
               <p>
                 <Bilingual
-                  en={<>Genesis Life Care has two centres conveniently located near Subang Jaya. Our Puchong
-                  centre at Taman Perindustrian Puchong (TPP) is one, while
-                  our Petaling Jaya centre at PJS 1 is the other. Both facilities
-                  provide 24-hour nursing care, weekly doctor visits, psychologist-led
-                  dementia programmes, and full rehabilitation departments with physiotherapy and
-                  occupational therapy.</>}
+                  en={<>That&apos;s exactly what Subang Jaya families get: a genuine choice of two Genesis
+                  Life Care centres — Puchong (Taman Perindustrian Puchong) and our Petaling Jaya
+                  flagship (PJS 1) — rather than a single default option. Both provide 24-hour nursing
+                  care, weekly doctor visits, psychologist-led dementia programmes, and full
+                  rehabilitation departments with physiotherapy and occupational therapy.</>}
                   zh="Genesis Life Care在梳邦再也附近设有两间交通便利的中心。我们位于Taman Perindustrian Puchong（TPP）的Puchong中心是其一，位于PJS 1的Petaling Jaya中心是其二。两间设施均提供24小时护理服务、每周医生到访、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
                 />
               </p>
               <p>
                 <Bilingual
-                  en={<>Whether your loved one needs long-term residential care, post-surgery recovery, or
-                  specialised dementia support, our nearby centres offer safe and nurturing environments
-                  with affordable rates. Our PJ centre has a Google rating of {pjCentre.rating} from {pjCentre.reviews} reviews,
-                  and our Puchong centre {puchongCentre.rating} from {puchongCentre.reviews} reviews.</>}
+                  en={<>We encourage Subang Jaya families to visit both before deciding, rather than
+                  pick on proximity alone — our Petaling Jaya centre carries a Google rating of {pjCentre.rating} from {pjCentre.reviews} reviews, and our Puchong centre {puchongCentre.rating} from {puchongCentre.reviews} reviews, for whatever long-term, post-surgery, or dementia care your family needs.</>}
                   zh={<>无论您的家人需要长期住宿护理、术后康复，或是专业的失智症支持，我们附近的中心都能提供安全、温馨的环境与实惠的收费。我们的PJ中心Google评分为{pjCentre.rating}，评价超过{pjCentre.reviews}则；Puchong中心则获得Google评分 {puchongCentre.rating}，评价达{puchongCentre.reviews}则。</>}
                 />
               </p>

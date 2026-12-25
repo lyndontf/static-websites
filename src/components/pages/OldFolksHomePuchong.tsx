@@ -520,7 +520,7 @@ export function OldFolksHomePuchongContent({ locale = 'en' }: { locale?: 'en' | 
             {otherHomes.map((home) => (
               <Link key={home.slug} href={`/${home.slug}`} className="group bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition-all">
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img src={home.img} alt={`Old folks home in ${home.name}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img src={home.img} loading="lazy" decoding="async" alt={`Old folks home in ${home.name}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="p-4">
                   <span className="inline-block bg-primary-50 text-primary text-xs font-semibold px-2 py-0.5 rounded-full mb-2"><Bilingual en={home.tag} zh={home.tagZh} /></span>

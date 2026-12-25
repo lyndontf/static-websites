@@ -81,7 +81,7 @@ const servicesZh = [
 const faqs = [
   {
     q: 'Is there a nursing home near Bukit Jalil?',
-    a: 'Yes. Genesis Life Care Puchong is located in Taman Perindustrian Puchong; we welcome families from Bukit Jalil. We offer 24/7 nursing care, dementia programmes, and stroke rehabilitation services.',
+    a: 'Yes — Genesis Life Care Puchong, in Taman Perindustrian Puchong, is our centre serving Bukit Jalil families, with 24/7 nursing care, dementia programmes, and stroke rehabilitation.',
   },
   {
     q: 'How much does elderly care cost near Bukit Jalil?',
@@ -97,11 +97,11 @@ const faqs = [
   },
   {
     q: 'Where is Genesis Life Care Puchong?',
-    a: 'Our Puchong centre is at 16, Jln TPP 1/1, Taman Perindustrian Puchong. Call us and we will help you plan your visit.',
+    a: 'At 16, Jln TPP 1/1, Taman Perindustrian Puchong, Selangor. Call us and we will help you plan your visit.',
   },
   {
     q: 'What makes Genesis Life Care different from other nursing homes near Bukit Jalil?',
-    a: 'Genesis Life Care stands out with weekly doctor visits, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. Our Puchong centre has 120+ beds and has a Google rating of ' + GOOGLE_RATINGS.puchong.rating + ' from ' + GOOGLE_RATINGS.puchong.reviews + ' reviews.',
+    a: 'A 120+ bed centre with weekly doctor visits, psychologist-led dementia programmes, and a dedicated physiotherapy team — our Puchong centre holds a Google rating of ' + GOOGLE_RATINGS.puchong.rating + ' from ' + GOOGLE_RATINGS.puchong.reviews + ' reviews.',
   },
 ];
 
@@ -225,9 +225,10 @@ export function ElderlyCareBukitJalilContent({ locale = 'en' }: { locale?: 'en' 
               </h1>
               <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
                 <Bilingual
-                  en={<>Families in Bukit Jalil trust Genesis Life Care for quality nursing home
-                  services. Our centre in Taman Perindustrian Puchong offers 24/7 nursing, weekly doctor visits, dementia care,
-                  and comprehensive rehabilitation.</>}
+                  en={<>Bukit Jalil has grown into one of southern Kuala Lumpur&apos;s most recognisable
+                  neighbourhoods, built up fast around the National Stadium and Pavilion Bukit Jalil.
+                  Genesis Life Care Puchong, our nearest centre, offers 24/7 nursing, weekly doctor visits,
+                  dementia care, and comprehensive rehabilitation for families here.</>}
                   zh={<>武吉加里尔的家庭信赖Genesis Life Care提供优质的养老院服务。我们位于Taman Perindustrian Puchong的中心提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
                 />
               </p>
@@ -292,28 +293,28 @@ export function ElderlyCareBukitJalilContent({ locale = 'en' }: { locale?: 'en' 
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
                 <Bilingual
-                  en={<>Bukit Jalil is a rapidly growing residential area in southern Kuala Lumpur, known
-                  for its modern developments and family-friendly environment. As parents and
-                  grandparents age, finding reliable and professional elderly care close to home
-                  becomes a priority for Bukit Jalil residents.</>}
+                  en={<>Bukit Jalil is known today for its stadium, its mall, and the wave of new
+                  condominium towers that have reshaped the area over the past decade — drawing a
+                  younger population in alongside long-settled families. As that generation&apos;s own
+                  parents and grandparents age, Bukit Jalil families are increasingly looking for
+                  professional elderly care they can trust.</>}
                   zh="武吉加里尔是吉隆坡南部一个快速发展的住宅区，以现代化发展项目和适合家庭居住的环境而闻名。随着父母与祖父母年岁渐长，为武吉加里尔居民寻找可靠、专业且贴近家门的老年人护理服务，已成为当地家庭的首要考量。"
                 />
               </p>
               <p>
                 <Bilingual
-                  en={<>Genesis Life Care Puchong is the nearest Genesis centre to Bukit Jalil — located in
-                  Taman Perindustrian Puchong.
-                  Our facility provides 24-hour nursing care, weekly doctor visits,
-                  psychologist-led dementia programmes, and a full rehabilitation department with
-                  physiotherapy and occupational therapy.</>}
+                  en={<>The centre closest to Bukit Jalil is Genesis Life Care Puchong, in Taman
+                  Perindustrian Puchong, where our care team provides 24-hour nursing, weekly doctor
+                  visits, psychologist-led dementia programmes, and a full rehabilitation department
+                  covering physiotherapy and occupational therapy.</>}
                   zh="Genesis Life Care Puchong是距离武吉加里尔最近的Genesis中心——位于Taman Perindustrian Puchong。我们的设施提供24小时护理服务、每周医生到访、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
                 />
               </p>
               <p>
                 <Bilingual
-                  en={<>Whether your loved one needs long-term residential care, post-surgery recovery, or
-                  specialised dementia support, our Puchong centre offers a safe and nurturing
-                  environment with affordable rates. We have a Google rating of {nearestCentre.rating} from {nearestCentre.reviews} reviews from families across the Klang Valley.</>}
+                  en={<>Our Puchong centre offers a safe, nurturing environment with affordable rates —
+                  whether your loved one needs long-term residential care, post-surgery recovery, or
+                  specialised dementia support. We hold a Google rating of {nearestCentre.rating} from {nearestCentre.reviews} reviews from families across the Klang Valley.</>}
                   zh={<>无论您的家人需要长期住宿护理、术后康复，或是专业的失智症支持，我们的Puchong中心都能提供安全、温馨的环境与实惠的收费。我们Google评分为{nearestCentre.rating}，来自巴生谷各地家庭的评价达{nearestCentre.reviews}则。</>}
                 />
               </p>

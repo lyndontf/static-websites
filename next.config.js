@@ -101,7 +101,18 @@ const nextConfig = {
         ['/old-folks-home', '/our-locations'],
         ['/blog/nursing-home-cost-in-malaysia', '/nursing-home-cost-malaysia'],
         // Chinese pages moved from /zh-<page> to /zh/<page>; the old addresses still get visits and answered 404 (Ubersuggest, Dec 2026).
+        // Specific Chinese addresses first (the generic rule below would send them to a /zh/ page that does not exist): the Klang and
+        // Johor Bahru nursing-home pages have no Chinese twin; the Chinese pages for those towns are the old-folks-home ones (7 Dec 2026).
+        // If a Chinese twin of /nursing-home-in-<town> is ever built, delete the matching pair here.
+        ['/zh-nursing-home-in-klang', '/zh/old-folks-home-in-klang'],
+        ['/zh-nursing-home-in-johor-bahru', '/zh/old-folks-home-in-johor-bahru'],
+        ['/zh/nursing-home-in-klang', '/zh/old-folks-home-in-klang'],
+        ['/zh/nursing-home-in-johor-bahru', '/zh/old-folks-home-in-johor-bahru'],
         ['/zh-:slug', '/zh/:slug'],
+        // Old addresses with visits that still answered 404 (Analytics, Jan 2025 to Nov 2026; 7 Dec 2026).
+        ['/services', '/our-services'],
+        ['/home-care-request-form', '/home-care'],
+        ['/elder-care-helper', '/home-care'],
         // WordPress sitemap names
         ['/sitemap_index.xml', '/sitemap.xml'],
         ['/sitemap-index.xml', '/sitemap.xml'],
@@ -123,8 +134,11 @@ const nextConfig = {
       ]),
 
       // ── lcs blog: the buyer's guide lost "best" from its address (21 Nov 2026) ──
-      { source: '/blog/best-nursing-home-management-software-malaysia', destination: '/blog/how-to-choose-nursing-home-software-malaysia', permanent: true },
-      { source: '/blog/best-nursing-home-management-software-malaysia/', destination: '/blog/how-to-choose-nursing-home-software-malaysia', permanent: true },
+      { source: '/blog/best-nursing-home-management-software-malaysia', destination: '/blog/nursing-home-software-malaysia-list-and-how-to-choose', permanent: true },
+      { source: '/blog/best-nursing-home-management-software-malaysia/', destination: '/blog/nursing-home-software-malaysia-list-and-how-to-choose', permanent: true },
+      // ── lcs blog: the buyer's guide was rebuilt as a list-and-how-to-choose guide at a new address (13 Dec 2026). The old post is set to draft right after this deploys. ──
+      { source: '/blog/how-to-choose-nursing-home-software-malaysia', destination: '/blog/nursing-home-software-malaysia-list-and-how-to-choose', permanent: true },
+      { source: '/blog/how-to-choose-nursing-home-software-malaysia/', destination: '/blog/nursing-home-software-malaysia-list-and-how-to-choose', permanent: true },
       // ── lcs blog: the trial guide became a 7-day trial guide, so its address changes (21 Nov 2026). The CMS rename is applied right after this deploys. ──
       { source: '/blog/how-to-run-30-day-trial-care-home-software', destination: '/blog/how-to-run-a-7-day-trial-of-care-home-software', permanent: true },
       { source: '/blog/how-to-run-30-day-trial-care-home-software/', destination: '/blog/how-to-run-a-7-day-trial-of-care-home-software', permanent: true },

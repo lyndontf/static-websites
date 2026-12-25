@@ -7,6 +7,9 @@ import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/si
 import ContentRenderer from '@/components/ContentRenderer';
 import { CmsRawBlocks } from '@/components/CmsHtmlPage';
 import { isRawBlockSequence } from '@/lib/cms-blocks';
+import JsonLd from '@/components/JsonLd';
+import { withBreadcrumb } from '@/lib/breadcrumbs';
+import { buildPageJsonLd } from '@/lib/page-schema';
 import CmsContentPage from '@/components/CmsContentPage';
 import MaidsPage from '@/components/MaidsPage';
 import { transformMaidsBlocks } from '@/lib/maids-blocks';
@@ -201,7 +204,15 @@ async function renderPage({ params }: PageProps) {
   // HTML build like LCS/GLC Hire, or an html+job_listings+html mix like GTA's
   // careers page), render each block in sequence without the generic hero wrapper.
   if (isRawBlockSequence(page.content)) {
-    return <CmsRawBlocks blocks={page.content} />;
+    // A page with a trail (lib/breadcrumbs.ts) shows it under its header and carries the same trail as BreadcrumbList markup.
+    const baseUrl = await getSiteBaseUrlBySlug(siteSlug);
+    const { blocks, jsonLd } = withBreadcrumb(siteSlug, route.locale, route.slug, page.content, baseUrl);
+    return (
+      <>
+        <JsonLd data={[...(jsonLd ? [jsonLd] : []), ...buildPageJsonLd({ site: siteSlug, locale: route.locale, slug: route.slug, title: page.meta_title || page.title, description: page.meta_description, baseUrl, hasTrail: !!jsonLd })]} />
+        <CmsRawBlocks blocks={blocks} />
+      </>
+    );
   }
 
   // Locale-prefixed home page (e.g. /ms) — mirrors the non-centre branch of /app/page.tsx,

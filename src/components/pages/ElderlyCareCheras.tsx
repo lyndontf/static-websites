@@ -81,7 +81,7 @@ const servicesZh = [
 const faqs = [
   {
     q: 'Is there a nursing home near Cheras?',
-    a: 'Yes. Genesis Life Care Kajang is located in Kawasan Perindustrian Ria, Kajang; we welcome families from Cheras. We offer 24/7 nursing care, dementia programmes, and stroke rehabilitation services.',
+    a: 'Yes — Genesis Life Care Kajang, in Kawasan Perindustrian Ria, is our centre serving Cheras families, with 24/7 nursing care, dementia programmes, and stroke rehabilitation.',
   },
   {
     q: 'How much does elderly care cost near Cheras?',
@@ -97,11 +97,11 @@ const faqs = [
   },
   {
     q: 'Where is Genesis Life Care Kajang?',
-    a: 'Our Kajang centre is at 41, Jalan Ria 1, Kawasan Perindustrian Ria, Kajang. Call us and we will help you plan your visit.',
+    a: 'At 41, Jalan Ria 1, Kawasan Perindustrian Ria, Kajang. Call us and we will help you plan your visit.',
   },
   {
     q: 'What makes Genesis Life Care different from other nursing homes near Cheras?',
-    a: 'Genesis Life Care stands out with weekly doctor visits, psychologist-led dementia programmes, professional physiotherapy team, and affordable rates. Our Kajang centre has 120+ beds and has a Google rating of ' + GOOGLE_RATINGS.kajang.rating + ' from ' + GOOGLE_RATINGS.kajang.reviews + ' reviews.',
+    a: 'A 120+ bed centre with weekly doctor visits, psychologist-led dementia programmes, and a dedicated physiotherapy team — our Kajang centre holds a Google rating of ' + GOOGLE_RATINGS.kajang.rating + ' from ' + GOOGLE_RATINGS.kajang.reviews + ' reviews.',
   },
 ];
 
@@ -225,9 +225,10 @@ export function ElderlyCareCherasContent({ locale = 'en' }: { locale?: 'en' | 'z
               </h1>
               <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
                 <Bilingual
-                  en={<>Families in Cheras trust Genesis Life Care for quality nursing home
-                  services. Our centre at Kawasan Perindustrian Ria, Kajang offers 24/7 nursing, weekly doctor visits, dementia care,
-                  and comprehensive rehabilitation.</>}
+                  en={<>Cheras spans dozens of established neighbourhoods, from Taman Connaught to Alam
+                  Damai, home to one of the Klang Valley&apos;s largest multigenerational communities.
+                  Genesis Life Care Kajang, our nearest centre, offers 24/7 nursing, weekly doctor visits,
+                  dementia care, and comprehensive rehabilitation for Cheras families.</>}
                   zh={<>蕉赖的家庭信赖Genesis Life Care提供优质的养老院服务。我们位于Kajang的Kawasan Perindustrian Ria的中心提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
                 />
               </p>
@@ -292,27 +293,27 @@ export function ElderlyCareCherasContent({ locale = 'en' }: { locale?: 'en' | 'z
             <div className="space-y-4 text-gray-600 leading-relaxed">
               <p>
                 <Bilingual
-                  en={<>Cheras is one of Kuala Lumpur&apos;s largest and most populated suburbs, home to
-                  a thriving community of families spanning multiple generations. As parents and
-                  grandparents age, finding reliable and professional elderly care close to home
-                  becomes a priority for Cheras residents.</>}
+                  en={<>Few Klang Valley suburbs are as large or as settled as Cheras, where it&apos;s
+                  common to find three generations of the same family still living within a few streets
+                  of one another. That closeness is exactly why Cheras families tend to want elderly
+                  care that stays local rather than relocating a parent somewhere unfamiliar.</>}
                   zh="蕉赖是吉隆坡最大、人口最稠密的市郊之一，聚居着跨越多个世代的活跃社区。随着父母与祖父母年岁渐长，为蕉赖居民寻找可靠、专业且贴近家门的老年人护理服务，已成为当地家庭的首要考量。"
                 />
               </p>
               <p>
                 <Bilingual
-                  en={<>Genesis Life Care Kajang is the nearest Genesis centre to Cheras — located in
-                  Kawasan Perindustrian Ria, Kajang. Our facility provides 24-hour nursing care, weekly doctor
-                  visits, psychologist-led dementia programmes, and a full rehabilitation
-                  department with physiotherapy and occupational therapy.</>}
+                  en={<>For Cheras families, that nearby centre is Genesis Life Care Kajang, in Kawasan
+                  Perindustrian Ria. Our care team provides 24-hour nursing, weekly doctor visits,
+                  psychologist-led dementia programmes, and a full rehabilitation department covering
+                  physiotherapy and occupational therapy.</>}
                   zh="Genesis Life Care Kajang是距离蕉赖最近的Genesis中心——位于Kajang的Kawasan Perindustrian Ria。我们的设施提供24小时护理服务、每周医生到访、心理学家主导的失智症护理计划，以及配备物理治疗与职能治疗的完整康复部门。"
                 />
               </p>
               <p>
                 <Bilingual
-                  en={<>Whether your loved one needs long-term residential care, post-surgery recovery, or
-                  specialised dementia support, our Kajang centre offers a safe and nurturing
-                  environment with affordable rates. We have a Google rating of {nearestCentre.rating} from {nearestCentre.reviews} reviews from families across the Klang Valley.</>}
+                  en={<>Long-term residential care, post-surgery recovery, or specialised dementia
+                  support — our Kajang centre offers a safe and nurturing environment with affordable
+                  rates, backed by a Google rating of {nearestCentre.rating} from {nearestCentre.reviews} reviews from families across the Klang Valley.</>}
                   zh={<>无论您的家人需要长期住宿护理、术后康复，或是专业的失智症支持，我们的Kajang中心都能提供安全、温馨的环境与实惠的收费。我们Google评分为{nearestCentre.rating}，来自巴生谷各地家庭的评价达{nearestCentre.reviews}则。</>}
                 />
               </p>

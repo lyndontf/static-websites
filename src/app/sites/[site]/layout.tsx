@@ -58,6 +58,10 @@ const SORA_SITES = ['lcs'];
 // Sites that had no structured data at all get Organization + WebSite generated from their CMS settings. The centre, Genesis
 // Training Academy, Maids in Malaysia and dementia.my already carry their own markup and are left alone.
 const GENERATED_ORG_SCHEMA_SITES = ['lcs', 'glc-hire', 'project-deo', 'stroke'];
+// The logo the site's own header already shows, for a site whose cms_site_settings.logo_url is empty: it becomes the Organization's image.
+const SITE_LOGO_FALLBACK: Record<string, string> = {
+  lcs: 'https://hztfeqfnvwzkaeiwldmd.supabase.co/storage/v1/object/public/sites/lcs/v2/logo-transparent.png',
+};
 export function generateStaticParams() {
   return [];
 }
@@ -137,7 +141,7 @@ export default async function RootLayout({
     getFullHtmlSlugs(sid, siteSlug),
     hasContentZhUrls(siteSlug) ? getContentZhSlugs(sid) : Promise.resolve([] as string[]),
   ]);
-  const orgSchema = GENERATED_ORG_SCHEMA_SITES.includes(siteSlug) ? buildSiteJsonLd(settings, await getSiteBaseUrlBySlug(siteSlug)) : [];
+  const orgSchema = GENERATED_ORG_SCHEMA_SITES.includes(siteSlug) ? buildSiteJsonLd(settings, await getSiteBaseUrlBySlug(siteSlug), SITE_LOGO_FALLBACK[siteSlug]) : [];
 
   // Only the centre site's font depends on the page (see SiteShell); every other site sets it here, once.
   const bodyClass =
