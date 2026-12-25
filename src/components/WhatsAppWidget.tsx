@@ -81,7 +81,7 @@ export default function WhatsAppWidget({ phone: centralPhone, centre }: WhatsApp
   return (
     <div className="glc-wa-fab-wrap fixed bottom-5 right-5 z-50">
       <div
-        className={`block absolute bottom-[calc(100%+14px)] right-0 w-[250px] bg-white rounded-xl overflow-hidden shadow-[0_20px_44px_-16px_rgba(0,0,0,0.4)] transition-all duration-200 ${
+        className={`glc-wa-card block absolute bottom-[calc(100%+14px)] right-0 w-[250px] bg-white rounded-xl overflow-hidden shadow-[0_20px_44px_-16px_rgba(0,0,0,0.4)] transition-all duration-200 ${
           dismissed ? 'opacity-0 invisible translate-y-2 pointer-events-none' : 'opacity-100 visible translate-y-0'
         }`}
         onClick={(e) => {
