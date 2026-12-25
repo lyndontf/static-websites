@@ -9,7 +9,7 @@ import { usePathname } from 'next/navigation';
 //
 // The ad-counting sites (adsByDefault: genesiscare.com.my and the agency, Lyndon 11 Dec 2026) differ in one thing: the Google Ads tag
 // also loads for a visitor who has not chosen, to count which adverts lead to contact (ad_storage granted; ad_personalization and
-// analytics_storage denied, so no advert audiences and no Google Analytics). "No thanks" turns it off. Analytics and Meta still wait
+// analytics_storage denied, so no advert audiences and no Google Analytics; once a form field is touched, nothing typed goes either). "No thanks" turns it off. Analytics and Meta still wait
 // for Accept. A stored "no" loads nothing at all.
 //
 // Refusing keeps the site fully working: forms, the WhatsApp widget, phone links and the language toggle do not depend on these tags.
@@ -85,7 +85,7 @@ const SETTINGS_SELECTOR = '[data-cookie-settings], a[href="#cookie-settings"]';
 // The bar's height, set on <html> while it shows. !important because the chat cards' own styles live in CMS page content.
 const HEIGHT_VAR = '--lcs-notice-height';
 // On phones (lcs#3229) the bar is compacted so it covers about a fifth of the screen instead of a quarter or more, with the two buttons
-// side by side, and the chat card on the CMS pages stays folded to its button while the bar is up (it comes back once the visitor
+// side by side, and the chat cards (CMS pages' and WhatsAppWidget's) stay hidden while the bar is up (they come back once the visitor
 // has answered). This <style> is only rendered while the bar shows, so these rules end with it.
 const PHONE_CSS =
   '@media(max-width:640px){' +
@@ -94,7 +94,7 @@ const PHONE_CSS =
   '[data-analytics-notice] p{flex:1 1 100% !important}' +
   '[data-analytics-notice]>div>div{flex:1 1 100% !important}' +
   '[data-analytics-notice] button{flex:1 1 0 !important;padding:6px 8px !important;font-size:13px !important}' +
-  '.glc-wa-preview{display:none !important}' +
+  '.glc-wa-preview,.glc-wa-card{display:none !important}' +
   '}';
 const ROOM_CSS = `body{padding-bottom:var(${HEIGHT_VAR},0px)}.glc-wa-fab-wrap{bottom:calc(var(${HEIGHT_VAR},0px) + 12px) !important}${PHONE_CSS}`;
 
@@ -157,11 +157,25 @@ function setGoogleDisabled(ids: string[], disabled: boolean) {
   for (const id of ids) (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = disabled;
 }
 
+// Ad counting only: with ad_user_data granted the tag sends Google a scrambled copy of any email or phone typed into a form, so it is
+// switched to denied as soon as a field is touched. Denied from the start, the tag would not keep the advert click in a cookie either.
+let typedDetailsHeld = false;
+function holdTypedDetails(e: Event) {
+  if (typedDetailsHeld || !(e.target as Element | null)?.matches?.('input,textarea')) return;
+  typedDetailsHeld = true;
+  (window as Win).gtag?.('consent', 'update', { ad_user_data: 'denied' });
+}
+
 // full = the visitor accepted. Not full = ad counting only (ad-counting sites, no choice yet).
 function loadGoogle(gaId: string, adsIds: string[], full: boolean) {
   const w = window as Win;
   const consent = full ? GRANTED : COUNT_ONLY;
   setGoogleDisabled(adsIds, false); // accepting again after refusing in the same visit
+  typedDetailsHeld = false;
+  for (const type of ['focusin', 'input']) {
+    if (full) window.removeEventListener(type, holdTypedDetails, true);
+    else window.addEventListener(type, holdTypedDetails, true);
+  }
   setGoogleDisabled(analyticsIds(gaId), !full); // Analytics stays off until Accept
   if (w.__lcsGaLoaded) {
     if (w.__lcsGtag) w.gtag = w.__lcsGtag;
