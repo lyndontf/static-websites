@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import CostCalculatorClient from '@/components/CostCalculatorClient';
+import CostCalculatorGuide from '@/components/CostCalculatorGuide';
 import { withZhTwinMeta } from '@/lib/zh-twins';
 
 export const metadata: Metadata = withZhTwinMeta('cost-calculator', {
@@ -20,6 +21,7 @@ export default function CostCalculatorZhPage() {
   return (
     <div className="min-h-screen bg-[#edf1f3]">
       <CostCalculatorClient />
+      <CostCalculatorGuide />
     </div>
   );
 }

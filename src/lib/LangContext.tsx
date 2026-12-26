@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, ReactNode } from 'react';
+import { createContext, useContext, useEffect, ReactNode } from 'react';
 
 type Lang = 'en' | 'zh';
 
@@ -11,7 +11,16 @@ type Lang = 'en' | 'zh';
 // English pages and rely purely on the client-side glc-lang toggle."
 const LangContext = createContext<Lang | null>(null);
 
-export function LangProvider({ initialLang, children }: { initialLang: Lang; children: ReactNode }) {
+export function LangProvider({ initialLang, children }: { initialLang: Lang | null; children: ReactNode }) {
+  // Arriving on a Chinese address is a choice of Chinese: remember it, so the menu's pages stay Chinese.
+  useEffect(() => {
+    if (initialLang !== 'zh') return;
+    try {
+      localStorage.setItem('glc-lang', 'zh');
+    } catch {
+      /* localStorage unavailable: only this page stays Chinese */
+    }
+  }, [initialLang]);
   return <LangContext.Provider value={initialLang}>{children}</LangContext.Provider>;
 }
 

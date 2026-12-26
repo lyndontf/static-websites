@@ -4,6 +4,8 @@ import { getPageBySlug } from '@/lib/supabase';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import CmsContentPage from '@/components/CmsContentPage';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
+import ContactFormClient from '../../contact/ContactFormClient';
+import CentreContactDirectory from '@/components/CentreContactDirectory';
 import { hasContentZhUrls, isCentreZhCmsSlug, parseSiteParam } from '@/lib/zh-urls';
 import { ContentZhPage, contentZhMetadata, zhSlugFromSegments } from '@/lib/content-zh-page';
 
@@ -40,6 +42,22 @@ function zhHtmlTitle(html: string): string | null {
   return m ? m[1].replace(/<[^>]+>/g, '').trim() || null : null;
 }
 
+// The centre site's /contact is a code page (form, centres, next steps), so its Chinese address is the same page in Chinese,
+// not the CMS row's old content_zh.
+const CENTRE_CONTACT_META: Metadata = {
+  title: '联系我们：5间老人院电话与地址',
+  description: 'Genesis Life Care 联系方式：八打灵再也、巴生、加影、蒲种及新山5间老人院的电话、地址与路线。欢迎填写表格或致电联系我们，预约参观。',
+  alternates: {
+    canonical: 'https://genesiscare.com.my/zh/contact',
+    languages: {
+      en: 'https://genesiscare.com.my/contact',
+      zh: 'https://genesiscare.com.my/zh/contact',
+      'x-default': 'https://genesiscare.com.my/contact',
+    },
+  },
+};
+const isCentreContact = (site: string, slugPath: string[] | undefined) => site === 'centre' && (slugPath || []).join('/') === 'contact';
+
 interface PageProps {
   params: Promise<SiteParams & { slugPath: string[] }>;
 }
@@ -65,6 +83,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const slug = zhSlugFromSegments(slugPath);
     return slug ? contentZhMetadata(site, slug) : { title: 'Page Not Found' };
   }
+  if (isCentreContact(site, slugPath)) return CENTRE_CONTACT_META;
   const page = await resolvePage(site, slugPath);
   if (!page) return { title: 'Page Not Found' };
 
@@ -130,6 +149,14 @@ export default async function ZhDynamicPage({ params }: PageProps) {
     const slug = zhSlugFromSegments(slugPath);
     if (!slug || slug === 'home') notFound();
     return <ContentZhPage site={site} slug={slug} />;
+  }
+  if (isCentreContact(site, slugPath)) {
+    return (
+      <>
+        <ContactFormClient />
+        <CentreContactDirectory />
+      </>
+    );
   }
   const page = await resolvePage(site, slugPath);
   if (!page) notFound();
