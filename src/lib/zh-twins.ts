@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 // `prebuild`) fails the build if this list and the folders disagree.
 export const ZH_TWIN_SLUGS = [
   'blog',
+  'booking',
   'cost-calculator',
   'dementia-care-in-johor-bahru',
   'dementia-care-in-kajang',
@@ -45,6 +46,10 @@ export const ZH_TWIN_META: Partial<Record<ZhTwinSlug, { title: string; descripti
   'blog': {
     title: '长者护理部落格：失智症、康复与家庭照护',
     description: 'Genesis Life Care 部落格：关于马来西亚长者护理、失智症、康复与家庭照护的文章和实用指南，以及我们各护理中心的新闻与最新消息。',
+  },
+  'booking': {
+    title: '预约参观老人院与护理中心',
+    description: '预约参观 Genesis Life Care 在巴生、八打灵再也、加影、蒲种及新山的老人院与护理中心，自选日期和时间，不设任何义务。',
   },
   'cost-calculator': {
     title: '安老院费用计算器：估算老人院每月收费',
