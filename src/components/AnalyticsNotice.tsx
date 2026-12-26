@@ -85,8 +85,10 @@ const SETTINGS_SELECTOR = '[data-cookie-settings], a[href="#cookie-settings"]';
 // The bar's height, set on <html> while it shows. !important because the chat cards' own styles live in CMS page content.
 const HEIGHT_VAR = '--lcs-notice-height';
 // On phones (lcs#3229) the bar is compacted so it covers about a fifth of the screen instead of a quarter or more, with the two buttons
-// side by side, and the chat cards (CMS pages' and WhatsAppWidget's) stay hidden while the bar is up (they come back once the visitor
+// side by side, and the chat card on the CMS pages stays folded to its button while the bar is up (it comes back once the visitor
 // has answered). This <style> is only rendered while the bar shows, so these rules end with it.
+// Never hide WhatsAppWidget's card (.glc-wa-card) here: it has no folded button while it is open, and on the care landing pages it is
+// the only WhatsApp control, so hiding it leaves a phone visitor with none.
 const PHONE_CSS =
   '@media(max-width:640px){' +
   '[data-analytics-notice]{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)) !important;font-size:12px !important;line-height:1.3 !important}' +
@@ -94,7 +96,7 @@ const PHONE_CSS =
   '[data-analytics-notice] p{flex:1 1 100% !important}' +
   '[data-analytics-notice]>div>div{flex:1 1 100% !important}' +
   '[data-analytics-notice] button{flex:1 1 0 !important;padding:6px 8px !important;font-size:13px !important}' +
-  '.glc-wa-preview,.glc-wa-card{display:none !important}' +
+  '.glc-wa-preview{display:none !important}' +
   '}';
 const ROOM_CSS = `body{padding-bottom:var(${HEIGHT_VAR},0px)}.glc-wa-fab-wrap{bottom:calc(var(${HEIGHT_VAR},0px) + 12px) !important}${PHONE_CSS}`;
 

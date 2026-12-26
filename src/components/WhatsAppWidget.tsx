@@ -70,12 +70,23 @@ export default function WhatsAppWidget({ phone: centralPhone, centre }: WhatsApp
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  function sendMessage() {
+  function messageHref() {
     const typed = input.trim() || 'Hello, I have a question about Genesis Life Care.';
     const code = pageWhatsAppCode();   // lcs#977: routes the chat to the page's centre in LCS
     // static-websites#8 rebuilt: a visit that came with a utm_campaign also names it, after the routing code
     const text = withCampaignRef(code ? `${typed} (Ref: ${code})` : typed);
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  }
+
+  // A real link click, not window.open: the site's WhatsApp counters (Google Ads, GA4) watch for clicks on links.
+  function sendMessage() {
+    const link = document.createElement('a');
+    link.href = messageHref();
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   }
 
   return (
@@ -90,7 +101,10 @@ export default function WhatsAppWidget({ phone: centralPhone, centre }: WhatsApp
           if (!window.matchMedia('(max-width:640px)').matches) return;
           const target = e.target as HTMLElement;
           if (target.closest('button[aria-label="Close"], input, button[aria-label="Send message"]')) return;
-          sendMessage();
+          // The header is already a link: give it the message and let it open, rather than opening WhatsApp a second time.
+          const link = target.closest('a');
+          if (link) link.href = messageHref();
+          else sendMessage();
         }}
       >
         <button
