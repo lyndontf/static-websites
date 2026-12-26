@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { pageWhatsAppCode, withCampaignRef } from '@/lib/attribution';
 import { useSiteLang } from '@/lib/useSiteLang';
-import { CENTRE_WHATSAPP, type CentreKey } from '@/lib/centre-whatsapp';
+import { CENTRE_WHATSAPP, defaultWhatsAppMessage, type CentreKey } from '@/lib/centre-whatsapp';
 
 const WA_MESSAGES = {
   en: [
@@ -71,7 +71,7 @@ export default function WhatsAppWidget({ phone: centralPhone, centre }: WhatsApp
   }, []);
 
   function messageHref() {
-    const typed = input.trim() || 'Hello, I have a question about Genesis Life Care.';
+    const typed = input.trim() || defaultWhatsAppMessage(lang, centre);
     const code = pageWhatsAppCode();   // lcs#977: routes the chat to the page's centre in LCS
     // static-websites#8 rebuilt: a visit that came with a utm_campaign also names it, after the routing code
     const text = withCampaignRef(code ? `${typed} (Ref: ${code})` : typed);
@@ -144,7 +144,7 @@ export default function WhatsAppWidget({ phone: centralPhone, centre }: WhatsApp
                 sendMessage();
               }
             }}
-            placeholder="Type a message"
+            placeholder={lang === 'zh' ? '请输入您的问题…' : 'Type a message'}
             className="flex-1 min-w-0 border-0 rounded-full px-3 py-2 text-[12.5px] bg-white text-[#111b21] outline-none placeholder:text-[#8696a0]"
           />
           <button

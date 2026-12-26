@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import HeroEnquiryForm from '@/components/HeroEnquiryForm';
+import TownWhatsAppButton from '@/components/TownWhatsAppButton';
 import Bilingual from '@/components/Bilingual';
 import { zhCommon } from '@/data/zhCommon';
 import { GOOGLE_RATINGS } from '@/data/centres';
@@ -33,7 +34,7 @@ const highlights = [
 const highlightsZh = [
   { label: '服务年资', sub: '始于2023年' },
   { label: '居民容量', sub: '舒适床位' },
-  { label: zhCommon.googleRating, sub: '24则评价' },
+  { label: zhCommon.googleRating, sub: `${GOOGLE_RATINGS.jb.reviews}则评价` },
   { label: '实惠价格', sub: '所有中心' },
   { label: '护理人员', sub: '全天候' },
 ];
@@ -158,23 +159,23 @@ const faqs = [
 // Page-specific — ported from the pre-Bloom CMS translation of this page (Q2, Q3, Q5 shared verbatim across every old-folks-home-in-X page).
 const faqsZh = [
   {
-    q: '新山老年人之家要多少钱？',
+    q: '新山老人院要多少钱？',
     a: 'Genesis Life Care Johor Bahru的费用取决于所需护理的水平和房间类型。新山相比巴生谷提供了生活成本优势，使高质量的老年护理更加经济实惠。根据您亲人的需求，请与我们联系获取个性化报价。',
   },
   {
-    q: '老年人之家和疗养院有什么区别？',
-    a: '在马来西亚，"老年人之家"和"疗养院"经常互换使用。在Genesis Life Care，我们提供专业护理和温暖、家庭般的环境——结合两者的优点。我们的居民获得24/7护理及每周医生问诊，同时享受日常活动和社交互动。',
+    q: '老人院和疗养院有什么区别？',
+    a: '在马来西亚，"老人院"和"疗养院"经常互换使用。在Genesis Life Care，我们提供专业护理和温暖、家庭般的环境——结合两者的优点。我们的居民获得24/7护理及每周医生问诊，同时享受日常活动和社交互动。',
   },
   {
     q: 'Genesis Life Care Johor Bahru价格合理吗？',
     a: '是的。我们提供所有中心之间的竞争性和透明价格。我们的团队与每个家庭合作，推荐适合其需求和预算的护理计划。请与我们联系获取个性化报价。',
   },
   {
-    q: '新加坡的家庭可以将父母安置在这间老年人之家吗？',
+    q: '新加坡的家庭可以将父母安置在这间老人院吗？',
     a: '可以。我们服务许多马来西亚和新加坡家庭，他们更喜欢在新山照顾他们的年迈父母。我们靠近新加坡边境，使跨境访问非常便利，我们的护理标准符合来自两个国家家庭的期望。',
   },
   {
-    q: 'JB老年人之家的访问时间是什么？',
+    q: 'JB老人院的访问时间是什么？',
     a: '我们保持灵活的访问时间以鼓励家庭参与。一般访问时间为每日上午9点至下午6点。对于需要在这些时间之外访问的家庭，可以进行特殊安排——只需与我们的护理团队交谈。',
   },
 ];
@@ -270,16 +271,19 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
               </div>
 
               <p className="text-sm font-bold uppercase tracking-widest text-white/70 mb-3" style={{ color: 'rgba(255,255,255,0.7)' }}>
-                <Bilingual en={<>Old Folks Home in {centre.name}</>} zh="新山老年人之家" />
+                <Bilingual en={<>Old Folks Home in {centre.name}</>} zh="新山安老院 · 养老院" />
               </p>
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6" style={{ color: 'white' }}>
                 <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>新山老人院</>} />
               </h1>
-              <p className="text-lg text-white/90 max-w-xl mb-8 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
+              <p className="text-lg text-white/90 max-w-xl mb-3 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 <Bilingual
                   en="A warm, home-like environment where your loved ones receive professional care with dignity and compassion. Our Johor Bahru centre at Holiday Plaza features dementia care programmes, rehabilitation facilities, and a caring team available around the clock."
-                  zh="一个温暖、家庭般的环境，您的亲人在这里获得尊严和同情心的专业护理。我们位于Holiday Plaza的新山中心拥有痴呆症护理计划、康复设施和全天候可用的护理团队。"
+                  zh="一个温暖、家庭般的环境，您的亲人在这里获得尊严和同情心的专业护理。我们位于Holiday Plaza的新山中心拥有痴呆症护理计划、康复设施和全天候可用的护理团队。无论您要找的是安老院、养老院还是护理中心，都欢迎前来参观。"
                 />
+              </p>
+              <p className="text-lg font-bold text-white mb-8" style={{ color: 'white' }}>
+                <Bilingual en="Fees from RM2,500 a month." zh="收费每月RM2,500起。" />
               </p>
 
               <div className="flex flex-col sm:flex-row items-start gap-4">
@@ -290,6 +294,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
                   <Bilingual en="Visit Our Home" zh="参观我们的中心" />
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
                 </Link>
+                <TownWhatsAppButton centre="johor-bahru" />
                 <a
                   href={`tel:${centre.phone.replace(/\s/g, '')}`}
                   className="whitespace-nowrap inline-flex items-center gap-2 border-2 border-white/30 hover:border-white/60 text-white font-semibold px-6 py-3.5 rounded-full transition"
@@ -329,7 +334,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
             <div>
               <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="Why Johor Bahru" zh="为何选择新山" /></p>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">
-                <Bilingual en="Why Choose Our Old Folks Home in Johor Bahru?" zh="为何选择我们在新山的老年人之家？" />
+                <Bilingual en="Why Choose Our Old Folks Home in Johor Bahru?" zh="为何选择我们在新山的老人院？" />
               </h2>
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
@@ -347,7 +352,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
                 <p>
                   <Bilingual
                     en="Our JB old folks home also serves Malaysian families from Singapore who want their elderly parents cared for nearby. With a full range of specialist care including dementia programmes, rehabilitation services, and nutritious meals, residents receive comprehensive, personalised care under one roof."
-                    zh="我们的新山老年人之家也为希望将年迈父母安置在附近的马来西亚及新加坡家庭提供服务。凭借痴呆症护理计划、康复服务及营养膳食等全方位专科护理，居民可在同一屋檐下获得全面、个性化的照顾。"
+                    zh="我们的新山老人院也为希望将年迈父母安置在附近的马来西亚及新加坡家庭提供服务。凭借痴呆症护理计划、康复服务及营养膳食等全方位专科护理，居民可在同一屋檐下获得全面、个性化的照顾。"
                   />
                 </p>
               </div>
@@ -384,7 +389,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
             <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
               <Bilingual
                 en="Every day at our old folks home is designed to be comfortable, meaningful, and safe. Here is what your loved one can expect."
-                zh="我们老年人之家的每一天，都以舒适、有意义与安全为设计核心。以下是您的亲人可以期待的日常生活。"
+                zh="我们老人院的每一天，都以舒适、有意义与安全为设计核心。以下是您的亲人可以期待的日常生活。"
               />
             </p>
           </div>
@@ -409,7 +414,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
             <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="Our Care Services" zh="我们的护理服务" /></p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900"><Bilingual en="Specialist Care Under One Roof" zh="专科护理，一应俱全" /></h2>
             <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
-              <Bilingual en="Beyond everyday care, our old folks home in Johor Bahru offers a full range of specialist services." zh="除日常护理外，我们新山的老年人之家还提供全方位的专科服务。" />
+              <Bilingual en="Beyond everyday care, our old folks home in Johor Bahru offers a full range of specialist services." zh="除日常护理外，我们新山的老人院还提供全方位的专科服务。" />
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -435,12 +440,12 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
             <div>
               <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="Helpful Guide" zh="实用指南" /></p>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">
-                <Bilingual en="How to Choose the Right Old Folks Home" zh="如何选择合适的老年人之家" />
+                <Bilingual en="How to Choose the Right Old Folks Home" zh="如何选择合适的老人院" />
               </h2>
               <p className="text-gray-600 leading-relaxed mb-8">
                 <Bilingual
                   en="Choosing an old folks home is a big decision. Here is a simple checklist of what to look for — and how Genesis Life Care measures up."
-                  zh="选择老年人之家是一项重大决定。以下是一份简单的核对清单，助您了解该注意什么——以及Genesis Life Care如何符合这些标准。"
+                  zh="选择老人院是一项重大决定。以下是一份简单的核对清单，助您了解该注意什么——以及Genesis Life Care如何符合这些标准。"
                 />
               </p>
             </div>
@@ -470,7 +475,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
             <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="Getting Started" zh="入门须知" /></p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900"><Bilingual en="Simple Admission Process" zh="简单的入住流程" /></h2>
             <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
-              <Bilingual en="Moving into our old folks home is straightforward. We guide you every step of the way." zh="迁入我们的老年人之家非常简单，我们会全程为您提供指导。" />
+              <Bilingual en="Moving into our old folks home is straightforward. We guide you every step of the way." zh="迁入我们的老人院非常简单，我们会全程为您提供指导。" />
             </p>
           </div>
           <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
@@ -516,7 +521,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="More Locations" zh="其他分院" /></p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900"><Bilingual en="Visit Our Other Old Folks Homes" zh="参观我们其他的老年人之家" /></h2>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900"><Bilingual en="Visit Our Other Old Folks Homes" zh="参观我们其他的老人院" /></h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {otherHomes.map((home) => (
@@ -526,7 +531,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
                 </div>
                 <div className="p-4">
                   <span className="inline-block bg-primary-50 text-primary text-xs font-semibold px-2 py-0.5 rounded-full mb-2"><Bilingual en={home.tag} zh={home.tagZh} /></span>
-                  <h3 className="text-base font-bold text-gray-900 group-hover:text-primary transition-colors"><Bilingual en={<>Old Folks Home in {home.name}</>} zh={<>{home.nameZh}老年人之家</>} /></h3>
+                  <h3 className="text-base font-bold text-gray-900 group-hover:text-primary transition-colors"><Bilingual en={<>Old Folks Home in {home.name}</>} zh={<>{home.nameZh}老人院</>} /></h3>
                   <span className="text-sm text-gray-500"><Bilingual en={<>Google rating {home.rating}</>} zh={<>Google 评分 {home.rating}</>} /></span>
                 </div>
               </Link>
@@ -548,7 +553,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
         />
         <div className="relative max-w-3xl mx-auto px-4 py-16 sm:py-20 text-center">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4" style={{ color: 'white' }}>
-            <Bilingual en={<>Visit Our Old Folks Home in {centre.name}</>} zh="参观我们在新山的老年人之家" />
+            <Bilingual en={<>Visit Our Old Folks Home in {centre.name}</>} zh="参观我们在新山的老人院" />
           </h2>
           <p className="text-lg text-white/90 mb-8 max-w-xl mx-auto" style={{ color: 'rgba(255,255,255,0.9)' }}>
             <Bilingual
@@ -564,6 +569,7 @@ export function OldFolksHomeJohorBahruContent({ locale = 'en' }: { locale?: 'en'
               <Bilingual en="Schedule a Visit" zh="预约参观" />
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
             </Link>
+            <TownWhatsAppButton centre="johor-bahru" />
             <a
               href={`tel:${centre.phone.replace(/\s/g, '')}`}
               className="whitespace-nowrap inline-flex items-center gap-2 border-2 border-white/30 hover:border-white/60 text-white font-bold px-6 py-3.5 rounded-full transition"
