@@ -15,6 +15,7 @@ import {
   type CareType,
 } from '@/lib/supabase';
 import { GuardFields, useFormGuard } from '@/lib/formGuard';
+import { useSiteLang } from '@/lib/useSiteLang';
 
 /* ─── helpers ─────────────────────────────────────────────────── */
 
@@ -29,11 +30,12 @@ function parseAddress(raw: string | null): string {
   }
 }
 
-function formatTime(t: string): string {
+function formatTime(t: string, lang: 'en' | 'zh'): string {
   const [h, m] = t.split(':').map(Number);
-  const ampm = h >= 12 ? 'PM' : 'AM';
   const hr = h % 12 || 12;
-  return `${hr}:${String(m).padStart(2, '0')} ${ampm}`;
+  const time = `${hr}:${String(m).padStart(2, '0')}`;
+  if (lang === 'zh') return `${h >= 12 ? '下午' : '上午'}${time}`;
+  return `${time} ${h >= 12 ? 'PM' : 'AM'}`;
 }
 
 function pad(n: number) {
@@ -42,8 +44,8 @@ function pad(n: number) {
 function fmtISO(d: Date) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
-function fmtDisplay(d: Date) {
-  return d.toLocaleDateString('en-GB', {
+function fmtDisplay(d: Date, lang: 'en' | 'zh') {
+  return d.toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-GB', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -51,7 +53,37 @@ function fmtDisplay(d: Date) {
   });
 }
 
-const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const DAYS = {
+  en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+  zh: ['日', '一', '二', '三', '四', '五', '六'],
+};
+
+/* The centre and care type names come from the database in English. */
+const CENTRE_ZH: Record<string, string> = {
+  'genesis-klang': '巴生',
+  'genesis-pjs': '八打灵再也',
+  'genesis-kajang': '加影',
+  'genesis-tpp': '蒲种',
+  'genesis-jb': '新山',
+};
+
+const CARE_TYPE_ZH: Record<string, string> = {
+  'Dementia care': '失智症护理',
+  'Geriatric bed-ridden care': '卧床长者护理',
+  'Geriatric Dependent': '高度依赖长者护理',
+  'Geriatric low care': '低度依赖长者护理',
+  'Not specified': '未指定',
+  'Palliative care': '舒缓护理',
+  'Post-op care': '术后护理',
+  'Post-stroke rehab': '中风后康复',
+  'Respite care': '喘息照护',
+};
+
+/** "Klang" from "Genesis Life Care Centre Klang", or the Chinese town name. */
+function centreLabel(c: BookingCentre, lang: 'en' | 'zh'): string {
+  if (lang === 'zh' && CENTRE_ZH[c.slug]) return CENTRE_ZH[c.slug];
+  return c.name.replace(/Genesis Life Care Centre\s*/i, '').trim() || c.name;
+}
 
 /* ─── translations ─────────────────────────────────────────────── */
 const t = {
@@ -92,6 +124,7 @@ const t = {
     duplicateError: 'This slot was just booked. Please select another time.',
     validation: 'Please fill in your name and phone number.',
     today: 'Today',
+    loading: 'Loading...',
     prev: '‹',
     next: '›',
     trust1: 'Visits by appointment',
@@ -111,7 +144,7 @@ const t = {
     phonePh: '+60 12-345 6789',
     email: '电邮（可选）',
     emailPh: 'your@email.com',
-    residentName: '住客/亲人姓名',
+    residentName: '院友／亲人姓名',
     residentNamePh: '需要护理的人的姓名',
     relationship: '关系',
     relationshipPh: '例如 儿子 / 女儿 / 配偶',
@@ -135,9 +168,10 @@ const t = {
     duplicateError: '该时段刚刚被预订。请选择其他时间。',
     validation: '请填写您的姓名和电话号码。',
     today: '今天',
+    loading: '加载中…',
     prev: '‹',
     next: '›',
-    trust1: '预约参观',
+    trust1: '参观需预约',
     trust2: '无任何义务',
     trust3: '100%保密',
   },
@@ -151,7 +185,9 @@ interface Props {
   defaultCentreSlug?: string;
 }
 
-export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Props) {
+export default function BookingFormClient({ lang: fixedLang, defaultCentreSlug }: Props) {
+  const siteLang = useSiteLang();
+  const lang = fixedLang ?? siteLang;
   const l = t[lang];
 
   /* ── state ── */
@@ -183,8 +219,7 @@ export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Pr
   const [submitting, setSubmitting] = useState(false);
   const guard = useFormGuard();
   const [submitted, setSubmitted] = useState(false);
-  const [confirmedDate, setConfirmedDate] = useState('');
-  const [confirmedTime, setConfirmedTime] = useState('');
+  const [confirmed, setConfirmed] = useState<{ date: Date; slot: SlotConfig } | null>(null);
   const [error, setError] = useState('');
 
   /* ── initial load ── */
@@ -347,11 +382,8 @@ export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Pr
     setSubmitting(false);
 
     if (result.success) {
-      const displayDate = fmtDisplay(selectedDate);
-      const displayTime = `${formatTime(selectedSlot.start_time)} – ${formatTime(selectedSlot.end_time)}`;
       setSubmitted(true);
-      setConfirmedDate(displayDate);
-      setConfirmedTime(displayTime);
+      setConfirmed({ date: selectedDate, slot: selectedSlot });
       // The two emails (the enquiries inbox and the visitor's confirmation) are sent by the booking function itself.
     } else if (result.full || result.duplicate) {
       setError(l.duplicateError);
@@ -402,15 +434,19 @@ export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Pr
         <div className="bg-[#eaf3f6] rounded-xl p-4 mb-6 text-left space-y-2">
           <div className="flex justify-between text-sm">
             <span className="text-[#7a8a92] font-medium">{l.step1}</span>
-            <span className="text-[#173039] font-semibold">{selectedCentre?.name}</span>
+            <span className="text-[#173039] font-semibold">
+              {selectedCentre && (lang === 'zh' ? centreLabel(selectedCentre, lang) : selectedCentre.name)}
+            </span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-[#7a8a92] font-medium">{l.successDate}</span>
-            <span className="text-[#173039] font-semibold">{confirmedDate}</span>
+            <span className="text-[#173039] font-semibold">{confirmed && fmtDisplay(confirmed.date, lang)}</span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-[#7a8a92] font-medium">{l.successTime}</span>
-            <span className="text-[#173039] font-semibold">{confirmedTime}</span>
+            <span className="text-[#173039] font-semibold">
+              {confirmed && `${formatTime(confirmed.slot.start_time, lang)} – ${formatTime(confirmed.slot.end_time, lang)}`}
+            </span>
           </div>
         </div>
 
@@ -475,8 +511,7 @@ export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Pr
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {centres.map((c) => {
               const isSelected = selectedCentre?.id === c.id;
-              // Extract short name (e.g. "Klang" from "Genesis Life Care Centre Klang")
-              const short = c.name.replace(/Genesis Life Care Centre\s*/i, '').trim() || c.name;
+              const short = centreLabel(c, lang);
               return (
                 <button
                   key={c.id}
@@ -546,7 +581,7 @@ export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Pr
 
                 {/* day headers */}
                 <div className="grid grid-cols-7 text-center">
-                  {DAYS.map((d) => (
+                  {DAYS[lang].map((d) => (
                     <div key={d} className="py-1.5 text-[10px] font-bold text-[#9aa8ae] uppercase">
                       {d}
                     </div>
@@ -600,7 +635,7 @@ export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Pr
         {selectedDate && (
           <div className="mb-6">
             <label className="block text-[11px] font-bold text-[#9aa8ae] uppercase tracking-wider mb-2">
-              {l.step3} — {fmtDisplay(selectedDate)}
+              {l.step3} — {fmtDisplay(selectedDate, lang)}
             </label>
 
             {loadingSlots ? (
@@ -613,7 +648,7 @@ export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Pr
                     d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
                   />
                 </svg>
-                Loading...
+                {l.loading}
               </div>
             ) : availableSlots.length === 0 ? (
               <p className="text-sm text-[#7a8a92] bg-[#f8fafc] rounded-xl p-4">{l.noSlots}</p>
@@ -644,7 +679,7 @@ export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Pr
                           isSelected ? 'text-[#2c88a2]' : disabled ? 'text-[#b9c4c8]' : 'text-[#33424a]'
                         }`}
                       >
-                        {formatTime(slot.start_time)}
+                        {formatTime(slot.start_time, lang)}
                       </div>
                       <div className={`text-[10px] mt-0.5 ${tooSoon ? 'text-[#c17a2e]' : full ? 'text-[#c1493f]' : 'text-[#1a7f4b]'} font-semibold`}>
                         {tooSoon ? l.tooSoon : full ? l.full : l.available}
@@ -667,13 +702,13 @@ export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Pr
             {/* Selected summary pill */}
             <div className="flex flex-wrap gap-2 mb-4">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#eaf3f6] text-[#2c88a2] text-xs font-semibold">
-                {selectedCentre?.name.replace(/Genesis Life Care Centre\s*/i, '')}
+                {selectedCentre && centreLabel(selectedCentre, lang)}
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#eaf3f6] text-[#2c88a2] text-xs font-semibold">
-                {selectedDate && fmtDisplay(selectedDate)}
+                {selectedDate && fmtDisplay(selectedDate, lang)}
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#eaf3f6] text-[#2c88a2] text-xs font-semibold">
-                {formatTime(selectedSlot.start_time)} – {formatTime(selectedSlot.end_time)}
+                {formatTime(selectedSlot.start_time, lang)} – {formatTime(selectedSlot.end_time, lang)}
               </span>
             </div>
 
@@ -763,7 +798,7 @@ export default function BookingFormClient({ lang = 'en', defaultCentreSlug }: Pr
                   <option value="">{l.careTypePh}</option>
                   {careTypes.map((ct) => (
                     <option key={ct.id} value={ct.id}>
-                      {ct.display_text}
+                      {lang === 'zh' ? CARE_TYPE_ZH[ct.display_text] ?? ct.display_text : ct.display_text}
                     </option>
                   ))}
                 </select>

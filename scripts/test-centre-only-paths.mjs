@@ -19,9 +19,9 @@ const ok = (n, c) => { console.log(c ? 'ok  ' : 'FAIL', n); if (!c) bad++; };
 // 1. The matcher.
 ok('english centre pages', ['/our-locations', '/our-services', '/dementia-care-in-kajang', '/old-folks-home-in-klang', '/stroke-rehabilitation-in-puchong', '/elderly-care-in-cheras', '/booking', '/cost-calculator', '/register-interest', '/nursing-home-vs-home-care-cost'].every(isCentreOnlyPath));
 ok('nursing-home-guide areas', isCentreOnlyPath('/nursing-home-guide/kajang') && !isCentreOnlyPath('/nursing-home-guide') && !isCentreOnlyPath('/nursing-home-guide/kajang/x'));
-ok('chinese twins', ['/zh/our-services', '/zh/our-locations', '/zh/old-folks-home-in-kajang', '/zh/cost-calculator', '/zh/blog'].every(isCentreOnlyPath));
+ok('chinese twins', ['/zh/our-services', '/zh/our-locations', '/zh/old-folks-home-in-kajang', '/zh/cost-calculator', '/zh/blog', '/zh/booking'].every(isCentreOnlyPath));
 ok('trailing slash still matches', isCentreOnlyPath('/our-locations/'));
-ok('shared and site pages are not matched', ['/', '/blog', '/blog/x', '/contact', '/careers', '/careers/1', '/pricing', '/about-us', '/home-care', '/legal/privacy-policy', '/sitemap.xml', '/robots.txt', '/api/revalidate', '/biodata', '/for-workers', '/lp/x', '/zh', '/zh/faq/process', '/zh/hire-a-maid', '/zh/booking'].every((p) => !isCentreOnlyPath(p)));
+ok('shared and site pages are not matched', ['/', '/blog', '/blog/x', '/contact', '/careers', '/careers/1', '/pricing', '/about-us', '/home-care', '/legal/privacy-policy', '/sitemap.xml', '/robots.txt', '/api/revalidate', '/biodata', '/for-workers', '/lp/x', '/zh', '/zh/faq/process', '/zh/hire-a-maid'].every((p) => !isCentreOnlyPath(p)));
 ok('deeper paths go to the site CMS, not matched', !isCentreOnlyPath('/our-locations/x') && !isCentreOnlyPath('/zh/our-services/x'));
 ok('case and near-misses not matched', !isCentreOnlyPath('/Our-Locations') && !isCentreOnlyPath('/our-locations-x') && !isCentreOnlyPath('/zhour-services'));
 
