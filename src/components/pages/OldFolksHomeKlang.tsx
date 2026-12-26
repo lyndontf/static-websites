@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import HeroEnquiryForm from '@/components/HeroEnquiryForm';
+import TownWhatsAppButton from '@/components/TownWhatsAppButton';
 import Bilingual from '@/components/Bilingual';
 import { zhCommon } from '@/data/zhCommon';
 import { GOOGLE_RATINGS } from '@/data/centres';
@@ -33,7 +34,7 @@ const highlights = [
 const highlightsZh = [
   { label: '服务年资', sub: '始于2018年' },
   { label: '居民容量', sub: '舒适床位' },
-  { label: zhCommon.googleRating, sub: '45则评价' },
+  { label: zhCommon.googleRating, sub: `${GOOGLE_RATINGS.klang.reviews}则评价` },
   { label: '实惠价格', sub: '所有中心' },
   { label: '护理人员', sub: '全天候' },
 ];
@@ -163,23 +164,23 @@ const faqs = [
 // terminology (痴呆症 not 认知症) for consistency with every other page.
 const faqsZh = [
   {
-    q: '巴生老年人之家要多少钱？',
+    q: '巴生老人院要多少钱？',
     a: 'Genesis Life Care Klang的费用取决于所需护理的水平和房间类型。我们在巴生地区提供具有竞争力的价格，基本护理每月从约RM 2,500开始。根据您亲人的需求，请与我们联系获取个性化报价。',
   },
   {
-    q: '老年人之家和疗养院有什么区别？',
-    a: '在马来西亚，"老年人之家"和"疗养院"经常互换使用。在Genesis Life Care，我们提供专业护理和温暖、家庭般的环境——结合两者的优点。我们的居民获得24/7护理及每周医生问诊，同时享受日常活动和社交互动。',
+    q: '老人院和疗养院有什么区别？',
+    a: '在马来西亚，"老人院"和"疗养院"经常互换使用。在Genesis Life Care，我们提供专业护理和温暖、家庭般的环境——结合两者的优点。我们的居民获得24/7护理及每周医生问诊，同时享受日常活动和社交互动。',
   },
   {
     q: 'Genesis Life Care Klang价格合理吗？',
     a: '是的。我们提供所有中心之间的竞争性和透明价格。我们的团队与每个家庭合作，推荐适合其需求和预算的护理计划。请与我们联系获取个性化报价。',
   },
   {
-    q: '我的父母可以带个人物品到老年人之家吗？',
+    q: '我的父母可以带个人物品到老人院吗？',
     a: '绝对可以。我们鼓励居民带个人物品，如照片、喜爱的毯子和小型熟悉的物品。拥有熟悉的物品可以帮助居民感到更像在家，对那些有记忆问题的人特别有益。',
   },
   {
-    q: '巴生老年人之家的访问时间是什么？',
+    q: '巴生老人院的访问时间是什么？',
     a: '我们保持灵活的访问时间以鼓励家庭参与。一般访问时间为每日上午9点至下午6点。对于需要在这些时间之外访问的家庭，可以进行特殊安排——只需与我们的护理团队交谈。',
   },
 ];
@@ -275,16 +276,19 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
               </div>
 
               <p className="text-sm font-bold uppercase tracking-widest text-white/70 mb-3" style={{ color: 'rgba(255,255,255,0.7)' }}>
-                <Bilingual en={<>Old Folks Home in {centre.name}</>} zh="巴生老年人之家" />
+                <Bilingual en={<>Old Folks Home in {centre.name}</>} zh="巴生安老院 · 养老院" />
               </p>
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6" style={{ color: 'white' }}>
                 <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>巴生老人院</>} />
               </h1>
-              <p className="text-lg text-white/90 max-w-xl mb-8 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
+              <p className="text-lg text-white/90 max-w-xl mb-3 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
                 <Bilingual
                   en="The original Genesis Life Care centre, established in 2018. Our Klang home offers over seven years of trusted elderly care with 24/7 nursing, dementia support, rehabilitation facilities, and a dedicated in-house kitchen — all in a warm, family-like setting. Searching for an old folks home near you in Klang, Shah Alam or Port Klang? Our home on Jalan Istana is close to Hospital Tengku Ampuan Rahimah."
-                  zh="原始的Genesis Life Care中心，成立于2018年。我们的巴生中心提供超过七年值得信赖的乐龄护理，包括24/7护理、痴呆症支援、康复设施，以及专属的内部厨房——所有这一切都在温暖、家庭般的氛围中进行。正在巴生、莎阿南或巴生港寻找附近的老人院？我们位于Jalan Istana的中心邻近Hospital Tengku Ampuan Rahimah。"
+                  zh="原始的Genesis Life Care中心，成立于2018年。我们的巴生中心提供超过七年值得信赖的乐龄护理，包括24/7护理、痴呆症支援、康复设施，以及专属的内部厨房——所有这一切都在温暖、家庭般的氛围中进行。正在巴生、莎阿南或巴生港寻找附近的老人院？我们位于Jalan Istana的中心邻近Hospital Tengku Ampuan Rahimah。无论您要找的是安老院、养老院还是护理中心，都欢迎前来参观。"
                 />
+              </p>
+              <p className="text-lg font-bold text-white mb-8" style={{ color: 'white' }}>
+                <Bilingual en="Fees from RM2,500 a month." zh="收费每月RM2,500起。" />
               </p>
 
               <div className="flex flex-col sm:flex-row items-start gap-4">
@@ -295,6 +299,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
                   <Bilingual en="Visit Our Home" zh="参观我们的中心" />
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
                 </Link>
+                <TownWhatsAppButton centre="klang" />
                 <a
                   href={`tel:${centre.phone.replace(/\s/g, '')}`}
                   className="whitespace-nowrap inline-flex items-center gap-2 border-2 border-white/30 hover:border-white/60 text-white font-semibold px-6 py-3.5 rounded-full transition"
@@ -334,13 +339,13 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
             <div>
               <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="Why Klang" zh="为何选择巴生" /></p>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">
-                <Bilingual en="Why Choose Our Old Folks Home in Klang?" zh="为何选择我们在巴生的老年人之家？" />
+                <Bilingual en="Why Choose Our Old Folks Home in Klang?" zh="为何选择我们在巴生的老人院？" />
               </h2>
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
                   <Bilingual
                     en="Finding the right old folks home for your loved one is one of the most important decisions a family can make. Our Klang centre is the original Genesis Life Care home, established in 2018 — making it the most experienced of all five centres. Located on Jalan Istana, a well-known area in the heart of Klang town, it has been a trusted choice for families across the district."
-                    zh="为亲人找到合适的老年人之家，是家庭需要做出的最重要决定之一。我们的巴生中心是Genesis Life Care的首间中心，成立于2018年——是五间中心中经验最丰富的一间。中心位于Jalan Istana，地处巴生市中心的知名地段，一直是巴生县内家庭信赖的选择。"
+                    zh="为亲人找到合适的老人院，是家庭需要做出的最重要决定之一。我们的巴生中心是Genesis Life Care的首间中心，成立于2018年——是五间中心中经验最丰富的一间。中心位于Jalan Istana，地处巴生市中心的知名地段，一直是巴生县内家庭信赖的选择。"
                   />
                 </p>
                 <p>
@@ -352,7 +357,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
                 <p>
                   <Bilingual
                     en="What sets our Klang old folks home apart is the familiar community feel — many long-term residents and their families have built close relationships with our care team over the years. With over seven years of experience, our staff delivers round-the-clock nursing care, rehabilitation services, and quality in-house dining with the confidence that only comes from being the original centre."
-                    zh="我们巴生老年人之家的特色，在于熟悉亲切的社区氛围——许多长期入住的居民及其家属，多年来都与我们的护理团队建立了深厚的关系。凭借超过七年的经验，我们的团队提供全天候护理、康复服务以及优质的内部餐饮，展现出作为首间中心独有的信心与底蕴。"
+                    zh="我们巴生老人院的特色，在于熟悉亲切的社区氛围——许多长期入住的居民及其家属，多年来都与我们的护理团队建立了深厚的关系。凭借超过七年的经验，我们的团队提供全天候护理、康复服务以及优质的内部餐饮，展现出作为首间中心独有的信心与底蕴。"
                   />
                 </p>
               </div>
@@ -389,7 +394,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
             <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
               <Bilingual
                 en="Every day at our old folks home is designed to be comfortable, meaningful, and safe. Here is what your loved one can expect."
-                zh="我们老年人之家的每一天，都以舒适、有意义与安全为设计核心。以下是您的亲人可以期待的日常生活。"
+                zh="我们老人院的每一天，都以舒适、有意义与安全为设计核心。以下是您的亲人可以期待的日常生活。"
               />
             </p>
           </div>
@@ -414,7 +419,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
             <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="Our Care Services" zh="我们的护理服务" /></p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900"><Bilingual en="Specialist Care Under One Roof" zh="专科护理，一应俱全" /></h2>
             <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
-              <Bilingual en="Beyond everyday care, our old folks home in Klang offers a full range of specialist services." zh="除日常护理外，我们巴生的老年人之家还提供全方位的专科服务。" />
+              <Bilingual en="Beyond everyday care, our old folks home in Klang offers a full range of specialist services." zh="除日常护理外，我们巴生的老人院还提供全方位的专科服务。" />
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -440,12 +445,12 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
             <div>
               <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="Helpful Guide" zh="实用指南" /></p>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">
-                <Bilingual en="How to Choose the Right Old Folks Home" zh="如何选择合适的老年人之家" />
+                <Bilingual en="How to Choose the Right Old Folks Home" zh="如何选择合适的老人院" />
               </h2>
               <p className="text-gray-600 leading-relaxed mb-8">
                 <Bilingual
                   en="Choosing an old folks home is a big decision. Here is a simple checklist of what to look for — and how Genesis Life Care measures up."
-                  zh="选择老年人之家是一项重大决定。以下是一份简单的核对清单，助您了解该注意什么——以及Genesis Life Care如何符合这些标准。"
+                  zh="选择老人院是一项重大决定。以下是一份简单的核对清单，助您了解该注意什么——以及Genesis Life Care如何符合这些标准。"
                 />
               </p>
             </div>
@@ -475,7 +480,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
             <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="Getting Started" zh="入门须知" /></p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900"><Bilingual en="Simple Admission Process" zh="简单的入住流程" /></h2>
             <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
-              <Bilingual en="Moving into our old folks home is straightforward. We guide you every step of the way." zh="迁入我们的老年人之家非常简单，我们会全程为您提供指导。" />
+              <Bilingual en="Moving into our old folks home is straightforward. We guide you every step of the way." zh="迁入我们的老人院非常简单，我们会全程为您提供指导。" />
             </p>
           </div>
           <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
@@ -521,7 +526,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="More Locations" zh="其他分院" /></p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900"><Bilingual en="Visit Our Other Old Folks Homes" zh="参观我们其他的老年人之家" /></h2>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900"><Bilingual en="Visit Our Other Old Folks Homes" zh="参观我们其他的老人院" /></h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {otherHomes.map((home) => (
@@ -531,7 +536,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
                 </div>
                 <div className="p-4">
                   <span className="inline-block bg-primary-50 text-primary text-xs font-semibold px-2 py-0.5 rounded-full mb-2"><Bilingual en={home.tag} zh={home.tagZh} /></span>
-                  <h3 className="text-base font-bold text-gray-900 group-hover:text-primary transition-colors"><Bilingual en={<>Old Folks Home in {home.name}</>} zh={<>{home.nameZh}老年人之家</>} /></h3>
+                  <h3 className="text-base font-bold text-gray-900 group-hover:text-primary transition-colors"><Bilingual en={<>Old Folks Home in {home.name}</>} zh={<>{home.nameZh}老人院</>} /></h3>
                   <span className="text-sm text-gray-500"><Bilingual en={<>Google rating {home.rating}</>} zh={<>Google 评分 {home.rating}</>} /></span>
                 </div>
               </Link>
@@ -553,7 +558,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
         />
         <div className="relative max-w-3xl mx-auto px-4 py-16 sm:py-20 text-center">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4" style={{ color: 'white' }}>
-            <Bilingual en={<>Visit Our Old Folks Home in {centre.name}</>} zh="参观我们在巴生的老年人之家" />
+            <Bilingual en={<>Visit Our Old Folks Home in {centre.name}</>} zh="参观我们在巴生的老人院" />
           </h2>
           <p className="text-lg text-white/90 mb-8 max-w-xl mx-auto" style={{ color: 'rgba(255,255,255,0.9)' }}>
             <Bilingual
@@ -569,6 +574,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
               <Bilingual en="Schedule a Visit" zh="预约参观" />
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
             </Link>
+            <TownWhatsAppButton centre="klang" />
             <a
               href={`tel:${centre.phone.replace(/\s/g, '')}`}
               className="whitespace-nowrap inline-flex items-center gap-2 border-2 border-white/30 hover:border-white/60 text-white font-bold px-6 py-3.5 rounded-full transition"

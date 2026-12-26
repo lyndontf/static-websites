@@ -21,6 +21,14 @@ export const CENTRE_WHATSAPP: Record<CentreKey, { digits: string; en: string; zh
   'johor-bahru': { digits: '60192820457', en: 'Johor Bahru', zh: '新山' },
 };
 
+/** The message a visitor's WhatsApp opens with, in the language of the page they are reading. */
+export function defaultWhatsAppMessage(lang: 'en' | 'zh', centre?: CentreKey | null): string {
+  if (lang !== 'zh') return 'Hello, I have a question about Genesis Life Care.';
+  return centre
+    ? `您好，我想了解Genesis Life Care${CENTRE_WHATSAPP[centre].zh}中心的收费和入住安排。`
+    : '您好，我想了解Genesis Life Care的护理服务和收费。';
+}
+
 // A town page of a centre: nursing-home-in-<town> (Kajang's is nursing-home-kajang), dementia-care-in-, old-folks-home-in-,
 // stroke-rehabilitation-in-, with or without /zh/ in front.
 const CENTRE_PAGE =
