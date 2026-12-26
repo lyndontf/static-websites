@@ -255,8 +255,8 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
         </div>
       </section>
 
-      {/* ─── CENTRE GUIDE + FAQ (English page only; the /zh/ twin keeps its current text) ─── */}
-      {locale === 'en' && <OurLocationsGuide />}
+      {/* ─── CENTRE GUIDE + FAQ, in the page's language ─── */}
+      <OurLocationsGuide />
 
       {/* ─── TRUST SIGNALS ─── */}
       <section className="bg-white py-12 sm:py-16">

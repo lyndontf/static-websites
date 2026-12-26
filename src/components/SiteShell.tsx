@@ -63,7 +63,8 @@ export default function SiteShell({
 
   const shell = (
     <>
-      <LangProvider initialLang={isZhRoute ? 'zh' : 'en'}>
+      {/* Centre site: an English address forces nothing, so the visitor's saved choice applies. */}
+      <LangProvider initialLang={isZhRoute ? 'zh' : siteSlug === 'centre' ? null : 'en'}>
         {!isCmsSite && !isAgencyPage && !isFullHtmlPage && <Header settings={settings} menuItems={centreNavEN} />}
         {maidsHeader}
         <LayoutWrapper
