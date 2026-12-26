@@ -146,7 +146,7 @@ export default function CostCalculatorClient() {
             <label className={LABEL}>{t.centre} *</label>
             <select className={INPUT} value={centreId} onChange={(e) => setCentreId(e.target.value)}>
               <option value="">{t.choose}</option>
-              {centres.map((c) => <option key={c.id} value={c.id}>{shortCentreName(c.name)}</option>)}
+              {centres.map((c) => <option key={c.id} value={c.id}>{shortCentreName(c.name, lang)}</option>)}
             </select>
           </div>
           {opts && (

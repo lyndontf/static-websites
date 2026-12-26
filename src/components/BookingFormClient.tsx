@@ -16,6 +16,7 @@ import {
 } from '@/lib/supabase';
 import { GuardFields, useFormGuard } from '@/lib/formGuard';
 import { useSiteLang } from '@/lib/useSiteLang';
+import { shortCentreName } from '@/lib/costCalculator';
 
 /* ─── helpers ─────────────────────────────────────────────────── */
 
@@ -58,15 +59,7 @@ const DAYS = {
   zh: ['日', '一', '二', '三', '四', '五', '六'],
 };
 
-/* The centre and care type names come from the database in English. */
-const CENTRE_ZH: Record<string, string> = {
-  'genesis-klang': '巴生',
-  'genesis-pjs': '八打灵再也',
-  'genesis-kajang': '加影',
-  'genesis-tpp': '蒲种',
-  'genesis-jb': '新山',
-};
-
+/* Care type names come from the database in English. */
 const CARE_TYPE_ZH: Record<string, string> = {
   'Dementia care': '失智症护理',
   'Geriatric bed-ridden care': '卧床长者护理',
@@ -78,12 +71,6 @@ const CARE_TYPE_ZH: Record<string, string> = {
   'Post-stroke rehab': '中风后康复',
   'Respite care': '喘息照护',
 };
-
-/** "Klang" from "Genesis Life Care Centre Klang", or the Chinese town name. */
-function centreLabel(c: BookingCentre, lang: 'en' | 'zh'): string {
-  if (lang === 'zh' && CENTRE_ZH[c.slug]) return CENTRE_ZH[c.slug];
-  return c.name.replace(/Genesis Life Care Centre\s*/i, '').trim() || c.name;
-}
 
 /* ─── translations ─────────────────────────────────────────────── */
 const t = {
@@ -435,7 +422,7 @@ export default function BookingFormClient({ lang: fixedLang, defaultCentreSlug }
           <div className="flex justify-between text-sm">
             <span className="text-[#7a8a92] font-medium">{l.step1}</span>
             <span className="text-[#173039] font-semibold">
-              {selectedCentre && (lang === 'zh' ? centreLabel(selectedCentre, lang) : selectedCentre.name)}
+              {selectedCentre && shortCentreName(selectedCentre.name, lang)}
             </span>
           </div>
           <div className="flex justify-between text-sm">
@@ -511,7 +498,7 @@ export default function BookingFormClient({ lang: fixedLang, defaultCentreSlug }
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {centres.map((c) => {
               const isSelected = selectedCentre?.id === c.id;
-              const short = centreLabel(c, lang);
+              const short = shortCentreName(c.name, lang);
               return (
                 <button
                   key={c.id}
@@ -702,7 +689,7 @@ export default function BookingFormClient({ lang: fixedLang, defaultCentreSlug }
             {/* Selected summary pill */}
             <div className="flex flex-wrap gap-2 mb-4">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#eaf3f6] text-[#2c88a2] text-xs font-semibold">
-                {selectedCentre && centreLabel(selectedCentre, lang)}
+                {selectedCentre && shortCentreName(selectedCentre.name, lang)}
               </span>
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#eaf3f6] text-[#2c88a2] text-xs font-semibold">
                 {selectedDate && fmtDisplay(selectedDate, lang)}

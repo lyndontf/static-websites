@@ -1,6 +1,7 @@
 // Public cost calculator (lyndontf/lcs#1880). Prices come from two database functions that return only labels and PUBLIC prices;
 // the quote is worked out in the database (never here), so it agrees with the enquiry form.
 import { supabase } from '@/lib/supabase';
+import { CENTRE_WHATSAPP, type CentreKey } from './centre-whatsapp';
 
 export interface CostCentre { id: string; name: string }
 export interface CostOption { id: string; label: string; daily?: number | null; sst?: boolean; sst_rate?: number | null }
@@ -30,7 +31,10 @@ export function centreSlugFor(name: string): string | undefined {
   return undefined;
 }
 
-export function shortCentreName(name: string): string {
+/** The town a centre is known by ("Petaling Jaya", not the books' "PJS"), in the page's language. */
+export function shortCentreName(name: string, lang: 'en' | 'zh' = 'en'): string {
+  const key = centreSlugFor(name) as CentreKey | undefined;
+  if (key) return CENTRE_WHATSAPP[key][lang];
   return name.replace(/^Genesis Life Care Centre\s*/i, '').trim() || name;
 }
 
