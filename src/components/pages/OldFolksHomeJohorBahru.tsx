@@ -201,7 +201,7 @@ function buildJsonLd(locale: 'en' | 'zh') {
       '@type': 'LocalBusiness',
       '@id': pageUrl,
       name: centre.fullName,
-      description: 'Premier old folks home in Johor Bahru with 24/7 nursing care, dementia care, rehabilitation and nutritious meals.',
+      description: 'Old folks home in Johor Bahru with 24/7 nursing care, dementia care, rehabilitation and nutritious meals.',
       url: pageUrl,
       telephone: centre.phone,
       address: {

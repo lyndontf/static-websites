@@ -45,7 +45,7 @@ export default function BookingPage() {
           </h1>
           <p className="text-base sm:text-lg text-white/85 max-w-xl mx-auto leading-relaxed">
             <Bilingual
-              en="Experience our world-class elderly care first-hand. Tour our facilities, meet our care team, and see why families trust Genesis Life Care."
+              en="Experience our elderly care first-hand. Tour our facilities, meet our care team, and see why families trust Genesis Life Care."
               zh="亲身体验我们的长者护理服务。参观院内设施，认识护理团队，了解家属为何信赖Genesis Life Care。"
             />
           </p>
