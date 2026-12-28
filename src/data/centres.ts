@@ -2,15 +2,16 @@
 
 /**
  * Google Business Profile figures per centre: the ONE source for every rating and review count on the site.
- * Read from the Google Business Profile locations (Markifact, business_profile_get_location_info) on 2026-11-21.
+ * Read from the Google Business Profile locations (Markifact, business_profile_get_location_info) on 2026-12-28.
  * Update the numbers here only; pages import them.
+ * Testimonials below are copied word for word from each centre's Google reviews. Never add one that is not there.
  */
-export const GOOGLE_RATINGS_AS_OF = '2026-11-21';
+export const GOOGLE_RATINGS_AS_OF = '2026-12-28';
 export const GOOGLE_RATINGS = {
   klang: { rating: '4.3', reviews: 75 },
-  pj: { rating: '4.7', reviews: 23 },
-  puchong: { rating: '4.9', reviews: 29 },
-  kajang: { rating: '4.9', reviews: 40 },
+  pj: { rating: '4.7', reviews: 24 },
+  puchong: { rating: '4.9', reviews: 32 },
+  kajang: { rating: '4.9', reviews: 41 },
   jb: { rating: '4.1', reviews: 15 },
 } as const;
 const _all = Object.values(GOOGLE_RATINGS);
@@ -167,21 +168,18 @@ export const centres: Record<string, CentreData> = {
     ],
     testimonials: [
       {
-        name: 'Mei Ling T.',
-        text: 'The PJ centre is outstanding. The staff truly care about every resident and the facilities are modern and well-maintained.',
-        textZh: '八打灵再也中心非常出色。工作人员真心关怀每一位居民，设施现代化且保养得宜。',
+        name: 'Gan SK',
+        text: 'My mum stayed for 23 months , well taken care of by trained workers. … The WhatsApp chat group is great to connect directly & take action. This nursing home is well kept',
         rating: 5,
       },
       {
-        name: 'Ahmad R.',
-        text: 'We chose Genesis PJ for my father and it was the best decision. The team is professional and the care is excellent.',
-        textZh: '我们为父亲选择了Genesis八打灵再也中心，这是最正确的决定。团队专业，护理品质卓越。',
+        name: 'Alli Vadivel',
+        text: 'I noticed the care givers were very kind and friendly. … Their activities kept my mum occupied throughout her stay there and I am very happy for all the services rendered by the caretakers.',
         rating: 5,
       },
       {
-        name: 'Sarah L.',
-        text: 'The dementia care programme at PJ has made a real difference for my mother. The psychologist-led approach is very effective.',
-        textZh: '八打灵再也中心的痴呆症护理计划为我的母亲带来了实质的改善。由心理学家主导的方针非常有效。',
+        name: 'Jean Khoo',
+        text: 'Am very impressed with this place. Staff are all very professional and very friendly. I am very happy that we found a lovely nursing care like this one.',
         rating: 5,
       },
     ],
@@ -237,22 +235,19 @@ export const centres: Record<string, CentreData> = {
     ],
     testimonials: [
       {
-        name: 'Sarah Tan',
-        text: 'The Puchong centre is well-maintained and the staff are incredibly caring. My father has been very comfortable here.',
-        textZh: '蒲种中心保养得宜，工作人员非常体贴用心。我的父亲在这里住得很舒适。',
+        name: 'sf Lee',
+        text: 'The team at Genesis took wonderful care of my dad. Kind, patient, and compassionate — they treated him like family. We are so grateful for everything they did for him and for us. Highly recommend.',
         rating: 5,
       },
       {
-        name: 'Ahmad Razak',
-        text: 'Professional nursing care with a personal touch. The team goes above and beyond for every resident.',
-        textZh: '专业的护理服务中带着人情味。团队总是为每一位居民付出额外的关怀。',
+        name: 'Adrian Pui',
+        text: 'Thank you for Genesis Life Care Centre Puchong Ms Mong, DK, Supervisor & Staff. I\'m very Happy to see the good service how being handle my mum. the update report very detail and response fast in group chat. will recommend to friend and relative.',
         rating: 5,
       },
       {
-        name: 'Michelle Lim',
-        text: 'We appreciate the regular updates about our mother. The care team is responsive and always available.',
-        textZh: '我们很感激他们定期通报母亲的状况。护理团队反应迅速，随时都能联系上。',
-        rating: 4,
+        name: 'Sim Judy',
+        text: 'Thank you for taking good care of my husband during his stay at your centre. We are satisfied with the clean and comfortable environment and the kind and patient staff.',
+        rating: 5,
       },
     ],
   },
@@ -307,22 +302,19 @@ export const centres: Record<string, CentreData> = {
     ],
     testimonials: [
       {
-        name: 'Nurul Aisyah',
-        text: 'The Kajang centre provides excellent care for my grandmother. The staff are attentive and the facilities are comfortable.',
-        textZh: '加影中心为我的祖母提供了卓越的护理。工作人员细心周到，设施也很舒适。',
+        name: 'Nasrul Mohd Noor',
+        text: 'Professional, enthusiastic, transparent. I would trust the carers/nurses/employees wholeheartedly to care for my mother',
         rating: 5,
       },
       {
-        name: 'David Wong',
-        text: 'Very impressed with the professional nursing care here. The team communicates regularly with our family about progress.',
-        textZh: '对这里专业的护理服务印象非常深刻。团队会定期向我们家人通报进展。',
+        name: 'Sin Yin See',
+        text: 'Thanks Dr Teh for taking care of my mum during her stay and always promptly reply to my question. I appreciate the help he offered during our difficult period. I will recommend this place to elderly.',
         rating: 5,
       },
       {
-        name: 'Priya Raman',
-        text: 'Good rehabilitation programme and caring staff. My father has shown improvement since staying here.',
-        textZh: '康复计划完善，工作人员也很有爱心。我父亲入住以来情况已有所改善。',
-        rating: 4,
+        name: 'Apple Lim',
+        text: 'Doctor and all the staff there is very helpful. They do the good job of taking care of my mom. Their help is greatly appreciated. Thank you very much.',
+        rating: 5,
       },
     ],
   },
@@ -377,22 +369,19 @@ export const centres: Record<string, CentreData> = {
     ],
     testimonials: [
       {
-        name: 'Lim Wei Shan',
-        text: 'The JB centre is wonderful. The staff are very professional and my mother receives excellent care every day.',
-        textZh: '新山中心非常棒。工作人员十分专业，我的母亲每天都获得优质的照护。',
+        name: 'Katherine Loh',
+        text: 'My father stayed at Genesis Life Care Centre, Holiday Plaza for almost a year, and I would like to express my sincere gratitude to Dr. Phoon and the entire team for their professional care, dedication, and support throughout his stay.',
         rating: 5,
       },
       {
-        name: 'Hakim Ibrahim',
-        text: 'Glad to have a Genesis centre in JB now. The quality of care matches their other centres perfectly.',
-        textZh: '很高兴新山现在也有Genesis的中心。护理品质与其他中心完全一致。',
+        name: 'The Tmthee',
+        text: 'My mom had a good experience with Genesis life care the staff are friendly, caring, and professional. The environment is comfortable, and they have good daily activities that keep the residents engaged and active.',
         rating: 5,
       },
       {
-        name: 'Siti Nurhaliza',
-        text: 'Good facilities and caring staff. The rehabilitation programme has been very helpful for my father.',
-        textZh: '设施完善，工作人员也很用心。康复计划对我父亲的帮助很大。',
-        rating: 4,
+        name: 'sok kun heng',
+        text: 'The environment of Genesis Life Care Center is relatively new, clean, and spacious. … The center also organizes regular activities like art, karaoke, and culinary sessions to keep residents engaged.',
+        rating: 5,
       },
     ],
   },
