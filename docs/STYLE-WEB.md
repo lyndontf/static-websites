@@ -60,3 +60,9 @@ One standard for all care home pages, English and Chinese: 720px high on desktop
   they are not repeated in the menu or the footer.
 - Footer: the row with Book a visit, Call and WhatsApp hides where the page ends with its own "Book a visit" section, and on phones. Lists open and close on phones.
 - Tap targets are at least 44px on phones.
+
+## Side by side
+
+- Two cards or columns next to each other start and end together: let the grid stretch them, never a fixed height on one side. A photo beside text fills the
+  height of the text (`object-fit: cover`). Short text beside a taller card or photo is centred on it.
+- A heading with a long list of cards goes above the list, not beside it.

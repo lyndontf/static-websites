@@ -56,7 +56,7 @@ export default function LocationContact({ centre, lang }: { centre: ContactInfo;
 
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Map */}
-          <div className="rounded-xl overflow-hidden shadow-sm border border-gray-200 h-[350px] bg-gray-200">
+          <div className="rounded-xl overflow-hidden shadow-sm border border-gray-200 h-[350px] lg:h-auto lg:min-h-[350px] bg-gray-200">
             <iframe
               src={centre.mapEmbed}
               width="100%"

@@ -322,6 +322,17 @@ body:has(.glc-svc-cta,.glc-final-cta,.loc-cta,.lt-cta,section.hero-dark~section.
  .lt-foot__base span{display:block;margin-bottom:8px}
  .lt-foot__base span a{display:inline-block;margin:0 18px 0 0!important;padding:8px 0}
 }
+/* 12. side by side: the left and right columns start and end together */
+.glc-step{flex:1 1 auto;align-items:center}
+@media (min-width:901px){
+ .glc-ai-layout{align-items:stretch!important}
+ .glc-ai-left{display:flex;flex-direction:column}
+ .glc-ai-shot{flex:1 0 auto;object-fit:cover}
+ .glc-tour-layout{align-items:stretch!important}
+ .glc-tour-stage{height:100%}
+ .glc-svc-2col>div>:last-child{margin-bottom:0}
+ .glc-svc-2col>img{align-self:stretch;height:0;min-height:max(440px,100%)}
+}
 `;
 
 // Home page only: a shorter page on phones.
