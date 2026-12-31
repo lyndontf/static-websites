@@ -8,3 +8,4 @@ Colours, shadows, gradients and texture for the care home site. The tokens are C
 - Gradients: `--glc-grad-soft` tinted sections, `--glc-grad-deep` footer and call-to-action, `--glc-grad-gold` main button only.
 - Texture: `--glc-texture`, a faint bloom mark, on tinted and deep sections only, never behind quotes or body text.
 - Older pages built with Tailwind use `primary`, `secondary` and `gold`; `centreStyles.ts` points these at the palette above, so never give a page its own blue.
+- The enquiry card is at most 460px wide: right-aligned beside hero text, centred when stacked.
