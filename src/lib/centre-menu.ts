@@ -89,7 +89,7 @@ export const MENU_CSS = `
 .lt-lang summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:999px;font-size:15px;font-weight:600;color:#33424a;cursor:pointer;list-style:none;white-space:nowrap}
 .lt-lang summary::-webkit-details-marker{display:none}
 .lt-lang summary:hover,.lt-lang[open] summary{background:#eaf3f6;color:#0e5a72}
-.lt-lang__list{right:0;min-width:176px;margin-top:4px}
+.lt-lang__list{right:0;min-width:210px;margin-top:4px}
 .lt-lang__list button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:9px;background:none;font:500 16px/1.3 inherit;font-family:inherit;color:#33424a;text-align:left;cursor:pointer}
 .lt-lang__list button:hover{background:#eaf3f6}
 .lt-lang [data-is]{display:none}
