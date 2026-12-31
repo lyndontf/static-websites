@@ -152,7 +152,7 @@ export default function HomeCareVsNursingHomeCostPage() {
             </table>
           </div>
           <p className="text-sm text-bloom-muted mt-4 text-center max-w-2xl mx-auto">
-            Figures are indicative Malaysia market ranges for hourly home-care services, current as of 2026.
+            Figures are indicative Malaysia market ranges for hourly home-care services, gathered in 2026 as a guide for 2027.
             Genesis Life Care&apos;s RM2,500/month entry price is published and includes 24-hour supervision,
             meals and board — see our <Link href="/pricing" className="text-bloom-700 font-semibold hover:underline">full pricing page</Link>.
           </p>
