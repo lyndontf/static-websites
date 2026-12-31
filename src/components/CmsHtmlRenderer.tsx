@@ -6,7 +6,7 @@ import CallBack from '@/components/CallBack';
 import { CENTRES } from '@/components/QuickEnquiryCard';
 import { lazyLoadImages } from '@/lib/lazy-images';
 import { dropGoogleSora } from '@/lib/self-hosted-fonts';
-import { addHeroReview } from '@/lib/hero-review';
+import { addHeroReview, addHomeRating } from '@/lib/hero-review';
 import { useSitePathname } from '@/lib/useSitePathname';
 
 // Browsers never execute <script> tags that arrive via innerHTML (which is what
@@ -99,7 +99,7 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
   }, []);
 
   // One object per page: a new one on each render would rewrite the HTML and wipe the call-back row.
-  const markup = useMemo(() => ({ __html: dropGoogleSora(lazyLoadImages(addHeroReview(html, pathname))) }), [html, pathname]);
+  const markup = useMemo(() => ({ __html: dropGoogleSora(lazyLoadImages(addHomeRating(addHeroReview(html, pathname), pathname))) }), [html, pathname]);
 
   return (
     <>
