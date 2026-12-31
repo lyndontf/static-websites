@@ -145,7 +145,9 @@ export default async function RootLayout({
   params: Promise<SiteParams>;
 }) {
   // A Chinese address (/zh/... on a site in CONTENT_ZH_SITES) arrives as "<slug>.zh": see src/lib/zh-urls.ts.
-  const { site: siteSlug, lang } = parseSiteParam((await params).site);
+  const { site: siteSlug, lang: pageLang } = parseSiteParam((await params).site);
+  // Maids never has a Bahasa Malaysia address; the centre site's BM pages read the language from the address themselves.
+  const lang = pageLang === 'ms' ? 'en' : pageLang;
   const siteId = await getSiteIdBySlug(siteSlug);
   const sid = siteId || undefined;
   const [settings, fullHtmlSlugs, zhSlugs] = await Promise.all([
@@ -164,7 +166,7 @@ export default async function RootLayout({
         : `${inter.className} flex flex-col min-h-screen`;
 
   return (
-    <html lang={lang === 'zh' ? 'zh-Hans' : 'en'} suppressHydrationWarning {...(siteSlug === 'maids' ? { 'data-theme': 'bloom' } : {})}>
+    <html lang={pageLang === 'zh' ? 'zh-Hans' : pageLang === 'ms' ? 'ms' : 'en'} suppressHydrationWarning {...(siteSlug === 'maids' ? { 'data-theme': 'bloom' } : {})}>
       <head suppressHydrationWarning>
         {SORA_SITES.includes(siteSlug) && (
           <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/fonts/sora-latin-var.woff2" />

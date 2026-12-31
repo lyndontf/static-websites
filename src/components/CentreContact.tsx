@@ -7,6 +7,7 @@ import { CENTRE_CSS, HOME_CSS, LOOK_CSS } from '@/components/centreStyles';
 import { BOOK, LABELS } from '@/lib/nav';
 import { switchLang, type SiteLang } from '@/lib/lang-switch';
 import { useSiteLang } from '@/lib/useSiteLang';
+import { fromMsPath, isMsPath } from '@/lib/ms-urls';
 import { heroPhotoCss, heroPhotoPreloads } from '@/lib/hero-photo';
 
 // Care home site only: the Call / WhatsApp bar on phones, and a "care or a job?" question before WhatsApp.
@@ -21,6 +22,7 @@ const WA_URL = /(wa\.me|api\.whatsapp\.com)\//;
 const TEXT = {
   en: { title: 'How can we help?', care: 'Care for a family member', job: 'I am looking for a job', close: 'Close', call: 'Call' },
   zh: { title: '请问您需要什么帮助？', care: '为家人寻找照护', job: '我想找工作', close: '关闭', call: '致电' },
+  ms: { title: 'Bagaimana kami boleh membantu?', care: 'Penjagaan untuk ahli keluarga', job: 'Saya mencari pekerjaan', close: 'Tutup', call: 'Hubungi' },
 };
 
 /** Visitors from the countries middleware.ts flags see no phone numbers or WhatsApp links (see the layout). */
@@ -88,8 +90,12 @@ function header() {
   return () => { window.removeEventListener('scroll', onScroll); document.removeEventListener('click', onClick); };
 }
 
-export default function CentreContact({ pathname }: { pathname: string }) {
-  const lang = useSiteLang();
+export default function CentreContact({ pathname: shownPath }: { pathname: string }) {
+  // A Bahasa Malaysia page (/ms/<slug>) is the English page of the same slug: its centre, photos and styles follow that path.
+  const isMs = isMsPath(shownPath);
+  const pathname = fromMsPath(shownPath);
+  const siteLang = useSiteLang();
+  const lang: 'en' | 'zh' | 'ms' = isMs ? 'ms' : siteLang;
   const [waHref, setWaHref] = useState<string | null>(null);
   // The bar comes after the first paint: a CMS page's own language script changes page text before React has read it.
   const [ready, setReady] = useState(false);
@@ -147,7 +153,7 @@ export default function CentreContact({ pathname }: { pathname: string }) {
       {ready && <div id="lt-contact-bar">
         {waHref && <a className="call" href={`tel:+${digits}`}>{t.call}</a>}
         {waHref && <a className="wa" href={waHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
-        {pathname !== BOOK.url && <a className="book" href={BOOK.url}>{lang === 'zh' ? LABELS[BOOK.label].zh : BOOK.label}</a>}
+        {pathname !== BOOK.url && <a className="book" href={BOOK.url}>{lang === 'zh' ? LABELS[BOOK.label].zh : lang === 'ms' ? (LABELS[BOOK.label].ms ?? BOOK.label) : BOOK.label}</a>}
       </div>}
       {ask && (
         <div

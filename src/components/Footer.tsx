@@ -7,6 +7,7 @@ import { BOOK, LABELS, centreFooter } from '@/lib/nav';
 import { googleLogoHtml } from '@/lib/google-logo';
 import { REPLY } from '@/lib/reply-promise';
 import { CENTRAL_WHATSAPP } from '@/lib/centre-whatsapp';
+import { fromMsPath, isMsPath } from '@/lib/ms-urls';
 import { useSiteLang } from '@/lib/useSiteLang';
 import { useSitePathname } from '@/lib/useSitePathname';
 
@@ -32,8 +33,8 @@ const PETALS = ['#5faec1', '#7fc1d0', '#a9d8e1', '#cde9ef'].map((c, i) =>
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** The one footer of every genesiscare.com.my page. Text, so the CMS pages' own language script cannot upset React. */
-function footerHtml({ settings, privacyHref, rating, lang, home }: FooterProps & { lang: 'en' | 'zh'; home: boolean }): string {
-  const t = (en: string) => esc(lang === 'zh' ? LABELS[en]?.zh || en : en);
+function footerHtml({ settings, privacyHref, rating, lang, home }: FooterProps & { lang: 'en' | 'zh' | 'ms'; home: boolean }): string {
+  const t = (en: string) => esc(lang === 'zh' ? LABELS[en]?.zh || en : lang === 'ms' ? LABELS[en]?.ms || en : en);
   const link = (i: { label: string; url: string }) => `<a href="${i.url}">${t(i.label)}</a>`;
   const phone = settings?.contact_phone || '+6019-325 0457';
   const tel = phone.replace(/[^+\d]/g, '');
@@ -50,7 +51,7 @@ function footerHtml({ settings, privacyHref, rating, lang, home }: FooterProps &
   return `<div class="lt-foot__cta"><div><p><b>${t('Come and see a centre')}</b><span>${REPLY[lang].short}</span></p><a class="is-gold" href="${BOOK.url}">${t(BOOK.label)}</a><a class="is-line" href="tel:${tel}">${t('Call')} ${esc(phone)}</a><a class="is-line" href="https://wa.me/${CENTRAL_WHATSAPP}" target="_blank" rel="noopener noreferrer">${t('WhatsApp us')}</a></div></div>
 <div class="lt-foot__main"><div class="lt-foot__brand"><a class="lt-foot__logo" href="/"><svg viewBox="0 0 120 120" aria-hidden="true">${PETALS}</svg><span><b>GENESIS LIFE CARE</b><i>${t('For better care')}</i></span></a>
 <p>${t('Nursing home and senior care across Klang Valley and Johor Bahru.')}</p>
-<a class="lt-foot__rating" href="/reviews">${googleLogoHtml}<b>${rating.rating}</b><span class="lt-foot__stars" aria-hidden="true">★</span><span>${lang === 'zh' ? `来自 ${rating.reviews} 则 Google 评价` : `from ${rating.reviews} Google reviews`}</span></a>
+<a class="lt-foot__rating" href="/reviews">${googleLogoHtml}<b>${rating.rating}</b><span class="lt-foot__stars" aria-hidden="true">★</span><span>${lang === 'zh' ? `来自 ${rating.reviews} 则 Google 评价` : lang === 'ms' ? `daripada ${rating.reviews} ulasan Google` : `from ${rating.reviews} Google reviews`}</span></a>
 <div class="lt-foot__social">${SOCIAL.filter(([k]) => social[k]).map(([k, name, d]) => `<a href="${esc(social[k])}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${d ? `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>` : '<b lang="zh-Hans">小红书</b>'}</a>`).join('')}</div></div>
 ${centreFooter.map(column).join('')}</div>
 <div class="lt-foot__base"><div><span>© ${year} Genesis Life Care Malaysia Sdn Bhd. ${t('All rights reserved.')}</span><span><a href="${privacyHref}">${t('Privacy Policy')}</a><a href="/legal/terms-of-service">${t('Terms of Service')}</a><a href="mailto:${mail}">${mail}</a></span>${
@@ -58,8 +59,11 @@ ${centreFooter.map(column).join('')}</div>
 }
 
 export default function Footer({ settings, privacyHref = '/legal/privacy-policy', rating }: FooterProps) {
-  const lang = useSiteLang();
-  const home = useSitePathname() === '/';
+  const sitePath = useSitePathname();
+  const isMs = isMsPath(sitePath);
+  const siteLang = useSiteLang();
+  const lang: 'en' | 'zh' | 'ms' = isMs ? 'ms' : siteLang;
+  const home = fromMsPath(sitePath) === '/';
   // On phones each list opens and closes; on a wide screen all are open and the headings do nothing.
   const onClick = (e: MouseEvent) => {
     const button = (e.target as HTMLElement).closest('.lt-foot__col h2 button');

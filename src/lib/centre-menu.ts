@@ -1,7 +1,7 @@
 // The menu for the centre pages that carry their own header (CMS pages): swaps the menu typed into each page for the one in
 // lib/nav.ts, so a change there reaches every page. Header.tsx draws the same menu, with the same CSS, on the other pages.
 import type { MenuItem } from '@/lib/supabase';
-import { LANGS } from '@/lib/lang-switch';
+import { langsFor } from '@/lib/lang-switch';
 import { BOOK, LABELS, centreNavEN } from '@/lib/nav';
 
 /** Whether a tab is the page being read, or holds it. */
@@ -16,8 +16,11 @@ const link = (i: { label: string; url: string }, cls = '') => `<a href="${i.url}
 const book = link(BOOK, 'lt-menu__book');
 const GLOBE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z"/></svg>';
 // CSS shows the current language's short name (<html lang>), so the list needs no script to be right on arrival.
-const lang = `<details class="lt-lang"><summary aria-label="Language / 语言">${GLOBE}${LANGS.map((l) => `<span data-is="${l.code}">${l.short}</span>`).join('')}${CHEV}</summary><div class="lt-lang__list">${
-  LANGS.map((l) => `<button type="button" data-lang="${l.code}" lang="${l.tag}">${l.name}</button>`).join('')}</div></details>`;
+const langList = (pathname: string) => {
+  const langs = langsFor(pathname);
+  return `<details class="lt-lang"><summary aria-label="Language / 语言">${GLOBE}${langs.map((l) => `<span data-is="${l.code}">${l.short}</span>`).join('')}${CHEV}</summary><div class="lt-lang__list">${
+    langs.map((l) => `<button type="button" data-lang="${l.code}" lang="${l.tag}">${l.name}</button>`).join('')}</div></details>`;
+};
 
 const OWN_HEADER = /<header class="glc-header">[\s\S]*?GENESIS LIFE CARE<\/span>[\s\S]*?<\/header>/;
 
@@ -36,7 +39,7 @@ export function addCentreMenu(page: string, pathname: string): string {
 
   const next = header
     .replace(/<div class="glc-header__right">[\s\S]*$/, () => `<nav class="lt-menu" aria-label="Main">${tabs}</nav>
-    <div class="lt-tools">${lang}${book}<button type="button" class="lt-menu__burger" id="glc-burger" aria-label="Menu" aria-expanded="false"><i></i></button></div>
+    <div class="lt-tools">${langList(pathname)}${book}<button type="button" class="lt-menu__burger" id="glc-burger" aria-label="Menu" aria-expanded="false"><i></i></button></div>
   </div>
   <div class="lt-menu-list" id="glc-mobile-menu">${list}</div>
   <button type="button" class="glc-lang-toggle" hidden></button>
@@ -86,12 +89,13 @@ export const MENU_CSS = `
 .lt-lang summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:999px;font-size:15px;font-weight:600;color:#33424a;cursor:pointer;list-style:none;white-space:nowrap}
 .lt-lang summary::-webkit-details-marker{display:none}
 .lt-lang summary:hover,.lt-lang[open] summary{background:#eaf3f6;color:#0e5a72}
-.lt-lang__list{right:0;min-width:176px;margin-top:4px}
+.lt-lang__list{right:0;min-width:210px;margin-top:4px}
 .lt-lang__list button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:9px;background:none;font:500 16px/1.3 inherit;font-family:inherit;color:#33424a;text-align:left;cursor:pointer}
 .lt-lang__list button:hover{background:#eaf3f6}
-html:not(:lang(zh)) .lt-lang:not([data-cur]) [data-is="zh"],html:lang(zh) .lt-lang:not([data-cur]) [data-is="en"],.lt-lang[data-cur="en"] [data-is="zh"],.lt-lang[data-cur="zh"] [data-is="en"]{display:none}
-html:not(:lang(zh)) .lt-lang:not([data-cur]) [data-lang="en"],html:lang(zh) .lt-lang:not([data-cur]) [data-lang="zh"],.lt-lang[data-cur="en"] [data-lang="en"],.lt-lang[data-cur="zh"] [data-lang="zh"]{font-weight:700;color:#0e5a72;background:#eaf3f6}
-html:not(:lang(zh)) .lt-lang:not([data-cur]) [data-lang="en"]::after,html:lang(zh) .lt-lang:not([data-cur]) [data-lang="zh"]::after,.lt-lang[data-cur="en"] [data-lang="en"]::after,.lt-lang[data-cur="zh"] [data-lang="zh"]::after{content:"\\2713";color:#b97a0a}
+.lt-lang [data-is]{display:none}
+html:not(:lang(zh)):not(:lang(ms)) .lt-lang:not([data-cur]) [data-is="en"],html:lang(zh) .lt-lang:not([data-cur]) [data-is="zh"],html:lang(ms) .lt-lang:not([data-cur]) [data-is="ms"],.lt-lang[data-cur="en"] [data-is="en"],.lt-lang[data-cur="zh"] [data-is="zh"],.lt-lang[data-cur="ms"] [data-is="ms"]{display:inline}
+html:not(:lang(zh)):not(:lang(ms)) .lt-lang:not([data-cur]) [data-lang="en"],html:lang(zh) .lt-lang:not([data-cur]) [data-lang="zh"],html:lang(ms) .lt-lang:not([data-cur]) [data-lang="ms"],.lt-lang[data-cur="en"] [data-lang="en"],.lt-lang[data-cur="zh"] [data-lang="zh"],.lt-lang[data-cur="ms"] [data-lang="ms"]{font-weight:700;color:#0e5a72;background:#eaf3f6}
+html:not(:lang(zh)):not(:lang(ms)) .lt-lang:not([data-cur]) [data-lang="en"]::after,html:lang(zh) .lt-lang:not([data-cur]) [data-lang="zh"]::after,html:lang(ms) .lt-lang:not([data-cur]) [data-lang="ms"]::after,.lt-lang[data-cur="en"] [data-lang="en"]::after,.lt-lang[data-cur="zh"] [data-lang="zh"]::after,.lt-lang[data-cur="ms"] [data-lang="ms"]::after{content:"\\2713";color:#b97a0a}
 .lt-menu__book{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:linear-gradient(180deg,#f9c04a 0%,#f5b942 55%,#eaa728 100%);color:#173039!important;font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(234,167,40,.7),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s}
 .lt-menu__book:hover{transform:translateY(-1px)}
 .lt-menu__burger{display:none;align-items:center;justify-content:center;width:46px;height:46px;margin-right:-8px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer}

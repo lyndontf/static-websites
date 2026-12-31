@@ -21,6 +21,12 @@ const t = {
     missing: '请填写姓名和电话号码。', error: '发送失败，请直接致电我们。',
     job: '想找工作？', careers: '点此申请', careersHref: '/careers',
   },
+  ms: {
+    open: 'Minta kami menelefon anda semula', name: 'Nama anda', phone: 'Nombor telefon anda', send: 'Telefon saya semula',
+    sending: 'Menghantar…', done: REPLY.ms.call,
+    missing: 'Sila isi nama dan nombor telefon anda.', error: 'Permintaan tidak berjaya dihantar. Sila hubungi kami terus.',
+    job: 'Mencari pekerjaan?', careers: 'Mohon di sini', careersHref: '/careers',
+  },
 };
 
 // Forced colours: a dark banner turns text in the white card white.
@@ -32,7 +38,7 @@ const CSS = `.lt-cb{margin-top:12px;text-align:left}
 .lt-cb .lt-cb-note{margin:8px 0 0;font-size:12px;line-height:1.5;color:#5d6f76!important;text-align:center}
 .lt-cb .lt-cb-note a{color:#0e5a72!important;text-decoration:underline}`;
 
-export default function CallBack({ lang = 'en', centre }: { lang?: 'en' | 'zh'; centre?: string }) {
+export default function CallBack({ lang = 'en', centre }: { lang?: 'en' | 'zh' | 'ms'; centre?: string }) {
   const l = t[lang];
   const guard = useFormGuard();
   const [open, setOpen] = useState(false);

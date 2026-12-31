@@ -2,6 +2,7 @@ import { supabase, getPublishedJobListings, getContentZhSlugs } from '@/lib/supa
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import { ZH_TWIN_SLUGS } from '@/lib/zh-twins';
 import { buildLanguageMap, isNoindexSlug, isRedirectedSlug, pageUrl } from '@/lib/seo';
+import { MS_PAGE_SLUGS, msEnabled } from '@/lib/ms-urls';
 import { CENTRE_EXTRA_SITEMAP_PATHS } from '@/lib/centre-sitemap';
 import { hasContentZhUrls, isCentreZhCmsSlug } from '@/lib/zh-urls';
 
@@ -125,6 +126,12 @@ export async function GET(_req: Request, { params }: { params: Promise<SiteParam
       for (const path of CENTRE_EXTRA_SITEMAP_PATHS) {
         const url = `${baseUrl}/${path}`;
         if (!entries.has(url)) entries.set(url, { url, changeFrequency: 'monthly', priority: 0.4, alternates: {} });
+      }
+      if (msEnabled()) {
+        for (const slug of MS_PAGE_SLUGS) {
+          const url = `${baseUrl}/ms${slug === 'home' ? '' : `/${slug}`}`;
+          entries.set(url, { url, changeFrequency: 'weekly', priority: 0.6, alternates: {} });
+        }
       }
       for (const job of await getPublishedJobListings()) {
         const url = `${baseUrl}/careers/${job.id}`;

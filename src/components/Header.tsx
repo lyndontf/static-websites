@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useSitePathname } from '@/lib/useSitePathname';
 import { MenuItem, SiteSettings } from '@/lib/supabase';
 import { useSiteLang } from '@/lib/useSiteLang';
-import { LANGS } from '@/lib/lang-switch';
+import { langsFor } from '@/lib/lang-switch';
 import { BOOK, LABELS } from '@/lib/nav';
 import { MENU_CSS, isOn } from '@/lib/centre-menu';
 
@@ -82,11 +82,11 @@ export default function Header({ settings, menuItems }: HeaderProps) {
                   <circle cx="12" cy="12" r="9.5" />
                   <path d="M2.5 12h19M12 2.5c2.6 2.6 4 5.9 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.9-4-9.5s1.4-6.9 4-9.5z" />
                 </svg>
-                {LANGS.map((l) => <span key={l.code} data-is={l.code}>{l.short}</span>)}
+                {langsFor(pathname).map((l) => <span key={l.code} data-is={l.code}>{l.short}</span>)}
                 <Chevron />
               </summary>
               <div className="lt-lang__list">
-                {LANGS.map((l) => <button key={l.code} type="button" data-lang={l.code} lang={l.tag}>{l.name}</button>)}
+                {langsFor(pathname).map((l) => <button key={l.code} type="button" data-lang={l.code} lang={l.tag}>{l.name}</button>)}
               </div>
             </details>
             <Link href={BOOK.url} className="lt-menu__book">{tr(BOOK.label, lang)}</Link>
