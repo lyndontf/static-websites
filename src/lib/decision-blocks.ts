@@ -2,6 +2,7 @@
 // One source for CMS pages (addDecisionBlocks) and pages written in code (components/DecisionBlocks.tsx).
 // Every claim is already published: /pricing (what is included, what is billed separately), /admissions (24 to 48 hours, no
 // obligation, written quote). Change it there first, then here.
+import { REPLY } from '@/lib/reply-promise';
 import coverage from '@/data/page-coverage.json';
 import { heroReviewFor, priceLabel, priceLabelZh } from '@/lib/hero-review';
 import { whatsAppForPath } from '@/lib/centre-whatsapp';
@@ -38,7 +39,7 @@ const EXTRAS: [string, string][] = [
   ['Physiotherapy and therapy sessions', '物理治疗及其他治疗'],
 ];
 const STEPS: [string, string, string, string][] = [
-  ['We talk', 'We answer your questions and reply within 24 hours.', '先聊一聊', '我们解答您的疑问，并在24小时内回复。'],
+  ['We talk', 'We answer your questions. ' + REPLY.en.full, '先聊一聊', '我们解答您的疑问。' + REPLY.zh.full],
   ['You visit', 'See the centre and meet the team. No obligation.', '参观中心', '看看环境，认识团队，无需承诺。'],
   ['You decide', 'You get a written, itemised quote. Take your time.', '由您决定', '您会收到逐项列明的书面报价，慢慢考虑。'],
 ];

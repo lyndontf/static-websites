@@ -1,22 +1,23 @@
 'use client';
 
 // "Ask us to call you back" row inside the quick enquiry card (React cards and CMS cards alike).
-// Sends a call-back request (form_type 'callback'). LCS logs it for staff to ring within 24 hours and makes it an enquiry only after the call.
+// Sends a call-back request (form_type 'callback'). LCS logs it for staff to ring within 2 hours (src/lib/reply-promise.ts) and makes it an enquiry only after the call.
 
 import { useState } from 'react';
+import { REPLY } from '@/lib/reply-promise';
 import { submitContactForm } from '@/lib/supabase';
 import { GuardFields, useFormGuard } from '@/lib/formGuard';
 
 const t = {
   en: {
     open: 'Ask us to call you back', name: 'Your name', phone: 'Your phone number', send: 'Call me back',
-    sending: 'Sending…', done: 'Thank you. We will call you within 24 hours.',
+    sending: 'Sending…', done: REPLY.en.call,
     missing: 'Please enter your name and a phone number.', error: 'That did not send. Please call us instead.',
     job: 'Looking for a job?', careers: 'Apply here', careersHref: '/careers',
   },
   zh: {
     open: '请我们回电给您', name: '您的姓名', phone: '您的电话号码', send: '请回电给我',
-    sending: '发送中…', done: '谢谢您。我们将在24小时内致电给您。',
+    sending: '发送中…', done: REPLY.zh.call,
     missing: '请填写姓名和电话号码。', error: '发送失败，请直接致电我们。',
     job: '想找工作？', careers: '点此申请', careersHref: '/careers',
   },

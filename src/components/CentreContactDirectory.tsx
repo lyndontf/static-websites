@@ -1,5 +1,6 @@
 'use client';
 
+import { REPLY } from '@/lib/reply-promise';
 import { useSiteLang } from '@/lib/useSiteLang';
 import Link from 'next/link';
 
@@ -52,7 +53,7 @@ const centres = [
 const nextSteps = [
   {
     title: 'We get back to you',
-    text: 'Our care advisors reply within 24 hours. Tell us which centre you are interested in, or choose "Not sure yet" and we will help you pick.',
+    text: REPLY.en.full + ' Tell us which centre you are interested in, or choose "Not sure yet" and we will help you pick.',
   },
   {
     title: 'You visit the centre',
@@ -77,7 +78,7 @@ const centreZh: Record<string, string> = {
 };
 
 const nextStepsZh = [
-  { title: '我们回复您', text: '护理顾问会在24小时内回复。请告诉我们您感兴趣的中心，或选择“还不确定”，我们会协助您挑选。' },
+  { title: '我们回复您', text: REPLY.zh.full + '请告诉我们您感兴趣的中心，或选择“还不确定”，我们会协助您挑选。' },
   { title: '您到访中心', text: '欢迎亲临中心，认识护理团队，谈谈您亲人的需求。参观不设任何义务。' },
   { title: '护理计划与书面报价', text: '我们会建议合适的护理等级，并提供清晰、逐项列明、无隐藏费用的报价。' },
   { title: '预留床位并入住', text: '缴付一个月费用作为订金，即可确认房间及入住日期。紧急情况通常可在24至48小时内安排入住。' },
