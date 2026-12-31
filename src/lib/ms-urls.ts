@@ -9,12 +9,11 @@
 export const MS_PAGE_SLUGS: readonly string[] = ['home', 'nursing-home-in-klang', 'nursing-home-kajang', 'nursing-home-in-petaling-jaya', 'nursing-home-in-puchong', 'nursing-home-in-johor-bahru'];
 
 /**
- * Whether the BM pages exist for visitors. NOT live yet (LT, 31 Dec 2026: nothing goes live until LT says yes): they work on Vercel
- * preview deployments and on a developer's machine, and answer 404 on production until MS_LIVE=1 is set in the Vercel project
- * (or this is changed once LT has approved the wording).
+ * Whether the BM pages exist for visitors. LIVE (LT approved on 31 Dec 2026). Before that they were limited to previews:
+ * LT approved on 31 Dec 2026: the pages are on everywhere. Set MS_LIVE=0 in Vercel to switch them off again.
  */
 export function msEnabled(): boolean {
-  return process.env.MS_LIVE === '1' || process.env.VERCEL_ENV !== 'production';
+  return process.env.MS_LIVE !== '0';
 }
 
 export const MS_SITE_PARAM_SUFFIX = '.ms';
