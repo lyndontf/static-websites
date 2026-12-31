@@ -38,5 +38,7 @@ jobs:
       - run: node scripts/test-seo.mjs
       - run: node scripts/test-centre-redirects.mjs
       - run: node scripts/test-centre-only-paths.mjs
+      # Every care-home page is listed as showing the price and review banner, or says why not.
+      - run: node scripts/test-page-coverage.mjs
       - run: npx tsc --noEmit
       - run: npx next lint

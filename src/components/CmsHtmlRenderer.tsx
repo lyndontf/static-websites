@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { lazyLoadImages } from '@/lib/lazy-images';
 import { dropGoogleSora } from '@/lib/self-hosted-fonts';
+import { addHeroReview } from '@/lib/hero-review';
+import { useSitePathname } from '@/lib/useSitePathname';
 
 // Browsers never execute <script> tags that arrive via innerHTML (which is what
 // dangerouslySetInnerHTML does under the hood) — only tags parsed directly by
@@ -14,6 +16,7 @@ import { dropGoogleSora } from '@/lib/self-hosted-fonts';
 // after mount forces it to execute, regardless of how hydration went.
 export default function CmsHtmlRenderer({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const pathname = useSitePathname();
 
   useEffect(() => {
     const container = ref.current;
@@ -51,7 +54,7 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
       ref={ref}
       className="cms-html-page"
       suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: dropGoogleSora(lazyLoadImages(html)) }}
+      dangerouslySetInnerHTML={{ __html: dropGoogleSora(lazyLoadImages(addHeroReview(html, pathname))) }}
     />
   );
 }

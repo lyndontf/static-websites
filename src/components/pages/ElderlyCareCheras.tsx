@@ -6,6 +6,7 @@ import FacilityGallery from '@/components/sections/FacilityGallery';
 import Testimonials from '@/components/sections/Testimonials';
 import LocationContact from '@/components/sections/LocationContact';
 import OtherCentres from '@/components/sections/OtherCentres';
+import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
 
@@ -223,15 +224,7 @@ export function ElderlyCareCherasContent({ locale = 'en' }: { locale?: 'en' | 'z
               <h1 className="text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-white mb-5" style={{ color: 'white' }}>
                 <Bilingual en={<>Professional Elderly Care<br />Near Cheras</>} zh={<>专业老年人护理<br />蕉赖附近</>} />
               </h1>
-              <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
-                <Bilingual
-                  en={<>Cheras spans dozens of established neighbourhoods, from Taman Connaught to Alam
-                  Damai, home to one of the Klang Valley&apos;s largest multigenerational communities.
-                  Genesis Life Care Kajang, our nearest centre, offers 24/7 nursing, weekly doctor visits,
-                  dementia care, and comprehensive rehabilitation for Cheras families.</>}
-                  zh={<>蕉赖的家庭信赖Genesis Life Care提供优质的养老院服务。我们位于Kajang的Kawasan Perindustrian Ria的中心提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
-                />
-              </p>
+              <HeroReview path="/elderly-care-in-cheras" />
 
               <div className="flex flex-wrap gap-4">
                 <Link
@@ -279,6 +272,19 @@ export function ElderlyCareCherasContent({ locale = 'en' }: { locale?: 'en' | 'z
           </div>
         </div>
       </section>
+
+      {/* The banner text, moved under the banner so the price and review sit on the first screen */}
+      <div className="max-w-3xl mx-auto px-4 pt-10">
+        <p className="text-base text-gray-600 leading-relaxed">
+          <Bilingual
+                  en={<>Cheras spans dozens of established neighbourhoods, from Taman Connaught to Alam
+                  Damai, home to one of the Klang Valley&apos;s largest multigenerational communities.
+                  Genesis Life Care Kajang, our nearest centre, offers 24/7 nursing, weekly doctor visits,
+                  dementia care, and comprehensive rehabilitation for Cheras families.</>}
+                  zh={<>蕉赖的家庭信赖Genesis Life Care提供优质的养老院服务。我们位于Kajang的Kawasan Perindustrian Ria的中心提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
+                />
+        </p>
+      </div>
 
       <AtAGlance highlights={centre.highlights} />
 

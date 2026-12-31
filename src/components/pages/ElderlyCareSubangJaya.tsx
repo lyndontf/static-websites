@@ -6,6 +6,7 @@ import FacilityGallery from '@/components/sections/FacilityGallery';
 import Testimonials from '@/components/sections/Testimonials';
 import LocationContact from '@/components/sections/LocationContact';
 import OtherCentres from '@/components/sections/OtherCentres';
+import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
 
@@ -259,15 +260,7 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
               <h1 className="text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-white mb-5" style={{ color: 'white' }}>
                 <Bilingual en={<>Professional Elderly Care<br />Near Subang Jaya</>} zh={<>专业老年人护理<br />梳邦再也附近</>} />
               </h1>
-              <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
-                <Bilingual
-                  en={<>Subang Jaya is one of Selangor&apos;s largest townships, and it happens to sit
-                  almost exactly between two Genesis Life Care centres — Puchong and Petaling Jaya
-                  (PJS 1) — both offering 24/7 nursing, weekly doctor visits, dementia care, and
-                  comprehensive rehabilitation.</>}
-                  zh={<>梳邦再也的家庭信赖Genesis Life Care提供优质的养老院服务。我们附近有两间中心——Puchong和Petaling Jaya（PJS 1）——提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
-                />
-              </p>
+              <HeroReview path="/elderly-care-in-subang-jaya" />
 
               <div className="flex flex-wrap gap-4">
                 <Link
@@ -315,6 +308,19 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
           </div>
         </div>
       </section>
+
+      {/* The banner text, moved under the banner so the price and review sit on the first screen */}
+      <div className="max-w-3xl mx-auto px-4 pt-10">
+        <p className="text-base text-gray-600 leading-relaxed">
+          <Bilingual
+                  en={<>Subang Jaya is one of Selangor&apos;s largest townships, and it happens to sit
+                  almost exactly between two Genesis Life Care centres — Puchong and Petaling Jaya
+                  (PJS 1) — both offering 24/7 nursing, weekly doctor visits, dementia care, and
+                  comprehensive rehabilitation.</>}
+                  zh={<>梳邦再也的家庭信赖Genesis Life Care提供优质的养老院服务。我们附近有两间中心——Puchong和Petaling Jaya（PJS 1）——提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。</>}
+                />
+        </p>
+      </div>
 
       <AtAGlance highlights={centre.highlights} />
 

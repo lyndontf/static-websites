@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import HeroEnquiryForm from '@/components/HeroEnquiryForm';
 import TownWhatsAppButton from '@/components/TownWhatsAppButton';
+import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
 import { zhCommon } from '@/data/zhCommon';
 import { GOOGLE_RATINGS } from '@/data/centres';
@@ -275,12 +276,7 @@ export function OldFolksHomePuchongContent({ locale = 'en' }: { locale?: 'en' | 
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6" style={{ color: 'white' }}>
                 <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>蒲种老人院</>} />
               </h1>
-              <p className="text-lg text-white/90 max-w-xl mb-3 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
-                <Bilingual
-                  en="A modern, purpose-built facility where your loved ones receive professional care with dignity and compassion. Our Puchong centre in Taman Perindustrian Puchong features rehabilitation facilities, nutritious meals, and a caring team available around the clock."
-                  zh="一个现代化、专门建造的设施，让您的亲人在此获得尊严与关怀兼备的专业护理。我们位于Taman Perindustrian Puchong的蒲种中心设有康复设施、营养膳食，以及全天候待命的护理团队。无论您要找的是安老院、养老院还是护理中心，都欢迎前来参观。"
-                />
-              </p>
+              <HeroReview path="/old-folks-home-in-puchong" />
               <p className="text-lg font-bold text-white mb-8" style={{ color: 'white' }}>
                 <Bilingual en="Fees from RM2,500 a month." zh="收费每月RM2,500起。" />
               </p>
@@ -310,6 +306,16 @@ export function OldFolksHomePuchongContent({ locale = 'en' }: { locale?: 'en' | 
           </div>
         </div>
       </section>
+
+      {/* The banner text, moved under the banner so the price and review sit on the first screen */}
+      <div className="max-w-3xl mx-auto px-4 pt-10">
+        <p className="text-base text-gray-600 leading-relaxed">
+          <Bilingual
+                  en="A modern, purpose-built facility where your loved ones receive professional care with dignity and compassion. Our Puchong centre in Taman Perindustrian Puchong features rehabilitation facilities, nutritious meals, and a caring team available around the clock."
+                  zh="一个现代化、专门建造的设施，让您的亲人在此获得尊严与关怀兼备的专业护理。我们位于Taman Perindustrian Puchong的蒲种中心设有康复设施、营养膳食，以及全天候待命的护理团队。无论您要找的是安老院、养老院还是护理中心，都欢迎前来参观。"
+                />
+        </p>
+      </div>
 
       {/* ── STATS BAR ─────────────────────────────────────────────────── */}
       <section className="bg-gray-50 border-b border-gray-100">

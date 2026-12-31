@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import HeroEnquiryForm from '@/components/HeroEnquiryForm';
 import TownWhatsAppButton from '@/components/TownWhatsAppButton';
+import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
 import { zhCommon } from '@/data/zhCommon';
 import { GOOGLE_RATINGS } from '@/data/centres';
@@ -281,12 +282,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6" style={{ color: 'white' }}>
                 <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>巴生老人院</>} />
               </h1>
-              <p className="text-lg text-white/90 max-w-xl mb-3 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
-                <Bilingual
-                  en="The original Genesis Life Care centre, established in 2018. Our Klang home offers over seven years of trusted elderly care with 24/7 nursing, dementia support, rehabilitation facilities, and a dedicated in-house kitchen — all in a warm, family-like setting. Searching for an old folks home near you in Klang, Shah Alam or Port Klang? Our home on Jalan Istana is close to Hospital Tengku Ampuan Rahimah."
-                  zh="原始的Genesis Life Care中心，成立于2018年。我们的巴生中心提供超过七年值得信赖的乐龄护理，包括24/7护理、痴呆症支援、康复设施，以及专属的内部厨房——所有这一切都在温暖、家庭般的氛围中进行。正在巴生、莎阿南或巴生港寻找附近的老人院？我们位于Jalan Istana的中心邻近Hospital Tengku Ampuan Rahimah。无论您要找的是安老院、养老院还是护理中心，都欢迎前来参观。"
-                />
-              </p>
+              <HeroReview path="/old-folks-home-in-klang" />
               <p className="text-lg font-bold text-white mb-8" style={{ color: 'white' }}>
                 <Bilingual en="Fees from RM2,500 a month." zh="收费每月RM2,500起。" />
               </p>
@@ -316,6 +312,16 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
           </div>
         </div>
       </section>
+
+      {/* The banner text, moved under the banner so the price and review sit on the first screen */}
+      <div className="max-w-3xl mx-auto px-4 pt-10">
+        <p className="text-base text-gray-600 leading-relaxed">
+          <Bilingual
+                  en="The original Genesis Life Care centre, established in 2018. Our Klang home offers over seven years of trusted elderly care with 24/7 nursing, dementia support, rehabilitation facilities, and a dedicated in-house kitchen — all in a warm, family-like setting. Searching for an old folks home near you in Klang, Shah Alam or Port Klang? Our home on Jalan Istana is close to Hospital Tengku Ampuan Rahimah."
+                  zh="原始的Genesis Life Care中心，成立于2018年。我们的巴生中心提供超过七年值得信赖的乐龄护理，包括24/7护理、痴呆症支援、康复设施，以及专属的内部厨房——所有这一切都在温暖、家庭般的氛围中进行。正在巴生、莎阿南或巴生港寻找附近的老人院？我们位于Jalan Istana的中心邻近Hospital Tengku Ampuan Rahimah。无论您要找的是安老院、养老院还是护理中心，都欢迎前来参观。"
+                />
+        </p>
+      </div>
 
       {/* ── STATS BAR ─────────────────────────────────────────────────── */}
       <section className="bg-gray-50 border-b border-gray-100">

@@ -6,6 +6,7 @@ import FacilityGallery from '@/components/sections/FacilityGallery';
 import Testimonials from '@/components/sections/Testimonials';
 import LocationContact from '@/components/sections/LocationContact';
 import OtherCentres from '@/components/sections/OtherCentres';
+import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
 
@@ -264,15 +265,7 @@ export function StrokeRehabilitationJohorBahruContent({ locale = 'en' }: { local
               <h1 className="text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-white mb-5" style={{ color: 'white' }}>
                 <Bilingual en={<>Stroke Rehabilitation<br />in Johor Bahru</>} zh={<>中风康复<br />新山</>} />
               </h1>
-              <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
-                <Bilingual
-                  en={<>Genesis Life Care Johor Bahru provides comprehensive stroke rehabilitation
-                  with physiotherapy, occupational therapy, and speech therapy. Our dedicated
-                  southern region team helps stroke survivors regain independence with personalised
-                  recovery plans and 24-hour nursing support in our {centre.beds} bed facility.</>}
-                  zh={<>Genesis Life Care新山提供全面的中风康复，包括物理治疗、职业治疗和言语治疗。我们专业的南部地区团队协助中风幸存者透过个性化康复计划和24小时护理支持，在我们{centre.beds}张床位的设施中恢复独立性。</>}
-                />
-              </p>
+              <HeroReview path="/stroke-rehabilitation-in-johor-bahru" />
 
               <div className="flex flex-wrap gap-4">
                 <Link
@@ -319,6 +312,19 @@ export function StrokeRehabilitationJohorBahruContent({ locale = 'en' }: { local
           </div>
         </div>
       </section>
+
+      {/* The banner text, moved under the banner so the price and review sit on the first screen */}
+      <div className="max-w-3xl mx-auto px-4 pt-10">
+        <p className="text-base text-gray-600 leading-relaxed">
+          <Bilingual
+                  en={<>Genesis Life Care Johor Bahru provides comprehensive stroke rehabilitation
+                  with physiotherapy, occupational therapy, and speech therapy. Our dedicated
+                  southern region team helps stroke survivors regain independence with personalised
+                  recovery plans and 24-hour nursing support in our {centre.beds} bed facility.</>}
+                  zh={<>Genesis Life Care新山提供全面的中风康复，包括物理治疗、职业治疗和言语治疗。我们专业的南部地区团队协助中风幸存者透过个性化康复计划和24小时护理支持，在我们{centre.beds}张床位的设施中恢复独立性。</>}
+                />
+        </p>
+      </div>
 
       <AtAGlance highlights={sharedCentre.highlights} />
 

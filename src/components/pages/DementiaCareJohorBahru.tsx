@@ -6,6 +6,7 @@ import FacilityGallery from '@/components/sections/FacilityGallery';
 import Testimonials from '@/components/sections/Testimonials';
 import LocationContact from '@/components/sections/LocationContact';
 import OtherCentres from '@/components/sections/OtherCentres';
+import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
 
@@ -254,12 +255,7 @@ export function DementiaCareJBContent({ locale = 'en' }: { locale?: 'en' | 'zh' 
               <h1 className="text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-white mb-5" style={{ color: 'white' }}>
                 <Bilingual en={<>Dementia Care in<br />Johor Bahru</>} zh={<>痴呆症护理<br />新山</>} />
               </h1>
-              <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
-                <Bilingual
-                  en="Genesis Life Care Johor Bahru provides specialised dementia and memory care with psychologist-led programmes, 24/7 nursing supervision, and a safe, structured environment — serving families across JB, Iskandar Puteri, Skudai, and surrounding areas."
-                  zh="Genesis Life Care Johor Bahru提供专业的痴呆症和记忆护理，具有心理学家主导的计划、24/7护理监督以及安全、结构化的环境，为JB、Iskandar Puteri、Skudai及周边地区的家庭服务。"
-                />
-              </p>
+              <HeroReview path="/dementia-care-in-johor-bahru" />
 
               <div className="flex flex-wrap gap-4">
                 <Link href="/contact" className="inline-flex items-center gap-2 bg-gold text-gray-900 font-bold px-6 py-3.5 rounded-xl hover:bg-yellow-400 transition-colors text-sm whitespace-nowrap">
@@ -293,6 +289,16 @@ export function DementiaCareJBContent({ locale = 'en' }: { locale?: 'en' | 'zh' 
           </div>
         </div>
       </section>
+
+      {/* The banner text, moved under the banner so the price and review sit on the first screen */}
+      <div className="max-w-3xl mx-auto px-4 pt-10">
+        <p className="text-base text-gray-600 leading-relaxed">
+          <Bilingual
+                  en="Genesis Life Care Johor Bahru provides specialised dementia and memory care with psychologist-led programmes, 24/7 nursing supervision, and a safe, structured environment — serving families across JB, Iskandar Puteri, Skudai, and surrounding areas."
+                  zh="Genesis Life Care Johor Bahru提供专业的痴呆症和记忆护理，具有心理学家主导的计划、24/7护理监督以及安全、结构化的环境，为JB、Iskandar Puteri、Skudai及周边地区的家庭服务。"
+                />
+        </p>
+      </div>
 
       <AtAGlance highlights={centreData.highlights} />
 

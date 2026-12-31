@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import HeroEnquiryForm from '@/components/HeroEnquiryForm';
 import TownWhatsAppButton from '@/components/TownWhatsAppButton';
+import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
 import { zhCommon } from '@/data/zhCommon';
 import { GOOGLE_RATINGS } from '@/data/centres';
@@ -276,12 +277,7 @@ export function OldFolksHomeKajangContent({ locale = 'en' }: { locale?: 'en' | '
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-6" style={{ color: 'white' }}>
                 <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>加影老人院</>} />
               </h1>
-              <p className="text-lg text-white/90 max-w-xl mb-3 leading-relaxed" style={{ color: 'rgba(255,255,255,0.9)' }}>
-                <Bilingual
-                  en="A warm, family-friendly environment where your loved ones receive professional care with dignity and compassion. Our Kajang centre features 24/7 nursing care, an in-house kitchen, dementia care, and rehabilitation facilities serving the southern Klang Valley."
-                  zh="一个温暖、家庭友好的环境，您的亲人在这里获得尊严和同情心的专业护理。我们的加影中心提供24/7护理、内部厨房、痴呆症护理和康复设施，为南巴生谷地区提供服务。无论您要找的是安老院、养老院还是护理中心，都欢迎前来参观。"
-                />
-              </p>
+              <HeroReview path="/old-folks-home-in-kajang" />
               <p className="text-lg font-bold text-white mb-8" style={{ color: 'white' }}>
                 <Bilingual en="Fees from RM2,500 a month." zh="收费每月RM2,500起。" />
               </p>
@@ -311,6 +307,16 @@ export function OldFolksHomeKajangContent({ locale = 'en' }: { locale?: 'en' | '
           </div>
         </div>
       </section>
+
+      {/* The banner text, moved under the banner so the price and review sit on the first screen */}
+      <div className="max-w-3xl mx-auto px-4 pt-10">
+        <p className="text-base text-gray-600 leading-relaxed">
+          <Bilingual
+                  en="A warm, family-friendly environment where your loved ones receive professional care with dignity and compassion. Our Kajang centre features 24/7 nursing care, an in-house kitchen, dementia care, and rehabilitation facilities serving the southern Klang Valley."
+                  zh="一个温暖、家庭友好的环境，您的亲人在这里获得尊严和同情心的专业护理。我们的加影中心提供24/7护理、内部厨房、痴呆症护理和康复设施，为南巴生谷地区提供服务。无论您要找的是安老院、养老院还是护理中心，都欢迎前来参观。"
+                />
+        </p>
+      </div>
 
       {/* ── STATS BAR ─────────────────────────────────────────────────── */}
       <section className="bg-gray-50 border-b border-gray-100">
