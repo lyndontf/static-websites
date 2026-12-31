@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="23.5 23.5 73 73">
+  <style>.a{fill:#0e5a72}.b{fill:#2c88a2}.c{fill:#5faec1}.d{fill:#9bcfda}@media(prefers-color-scheme:dark){.a{fill:#5faec1}.b{fill:#7fc1d0}.c{fill:#a9d8e1}.d{fill:#cde9ef}}</style>
+  <g transform="translate(60 60) rotate(0) translate(-20 -36)"><path d="M20,36 C8,24 0,16 0,10 C0,4 4,0 10,0 C15,0 18,3 20,6 C22,3 25,0 30,0 C36,0 40,4 40,10 C40,16 32,24 20,36 Z" class="a"></path></g>
+  <g transform="translate(60 60) rotate(90) translate(-20 -36)"><path d="M20,36 C8,24 0,16 0,10 C0,4 4,0 10,0 C15,0 18,3 20,6 C22,3 25,0 30,0 C36,0 40,4 40,10 C40,16 32,24 20,36 Z" class="b"></path></g>
+  <g transform="translate(60 60) rotate(180) translate(-20 -36)"><path d="M20,36 C8,24 0,16 0,10 C0,4 4,0 10,0 C15,0 18,3 20,6 C22,3 25,0 30,0 C36,0 40,4 40,10 C40,16 32,24 20,36 Z" class="c"></path></g>
+  <g transform="translate(60 60) rotate(270) translate(-20 -36)"><path d="M20,36 C8,24 0,16 0,10 C0,4 4,0 10,0 C15,0 18,3 20,6 C22,3 25,0 30,0 C36,0 40,4 40,10 C40,16 32,24 20,36 Z" class="d"></path></g>
+</svg>
