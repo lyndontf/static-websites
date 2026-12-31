@@ -25,6 +25,8 @@ export const CENTRE_CSS = `
 .glc-hero__overlay{background:linear-gradient(100deg,rgba(14,90,114,.88) 0%,rgba(14,90,114,.62) 48%,rgba(14,90,114,.18) 100%)!important}
 .glc-stats{box-shadow:var(--glc-shadow-lg)}
 .glc-header{box-shadow:0 1px 0 var(--glc-line),0 8px 24px -16px rgba(14,90,114,.35)}
+/* breathing room above the calculator when it follows a shaded section */
+section[style*="background"]+#cost-calculator{padding-top:56px!important}
 /* new blocks */
 .lt-urgent{background:var(--glc-grad-deep);color:#fff;text-align:center;padding:12px 16px;font:600 15px/1.4 var(--glc-font)}
 .lt-urgent a{color:#fff;font-weight:800;text-decoration:underline;margin:0 6px;white-space:nowrap}
