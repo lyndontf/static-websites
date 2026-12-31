@@ -7,6 +7,12 @@
 
 import { COMMON, HOME, KLANG, PATTERNS } from '@/data/ms/strings';
 import { KAJANG, PJ, PUCHONG, JB } from '@/data/ms/strings-centres';
+import { LABELS } from '@/lib/nav';
+
+/** The menu and footer words (src/lib/nav.ts), by their English text. */
+const MENU_MS: Record<string, string> = Object.fromEntries(Object.entries(LABELS).filter(([, v]) => v.ms).map(([k, v]) => [k, v.ms as string]));
+MENU_MS.Main = 'Utama';
+MENU_MS['Language / 语言'] = 'Bahasa / Language';
 import { MS_PAGE_SLUGS, fromMsPath, toMsPath } from '@/lib/ms-urls';
 
 const PAGE_STRINGS: Record<string, Record<string, string>> = { home: HOME, 'nursing-home-in-klang': KLANG, 'nursing-home-kajang': KAJANG, 'nursing-home-in-petaling-jaya': PJ, 'nursing-home-in-puchong': PUCHONG, 'nursing-home-in-johor-bahru': JB };
@@ -28,7 +34,7 @@ export const nodeKey = (raw: string) => decodeEntities(raw).replace(/\s+/g, ' ')
 
 export function lookupMs(key: string, slug: string): string | undefined {
   // A page's own text first, then the wording shared by every page, then the home page's (its sections reappear on the centre pages).
-  const own = PAGE_STRINGS[slug]?.[key] ?? COMMON[key] ?? HOME[key];
+  const own = PAGE_STRINGS[slug]?.[key] ?? COMMON[key] ?? HOME[key] ?? MENU_MS[key];
   if (own !== undefined) return own;
   for (const [re, fn] of PATTERNS) {
     const m = re.exec(key);

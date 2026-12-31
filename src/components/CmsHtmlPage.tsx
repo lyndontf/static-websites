@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { ContentBlock } from '@/lib/supabase';
 import { noteWhenRun } from '@/lib/note-when-run';
+import { addCentreMenu } from '@/lib/centre-menu';
+import { useSitePathname } from '@/lib/useSitePathname';
 import { addReplyPromise } from '@/lib/reply-promise';
 
 const JobListingsEmbed = dynamic(() => import('./JobListingsEmbed'), { ssr: false });
@@ -13,6 +15,7 @@ interface CmsHtmlPageProps {
 }
 
 export function CmsHtmlPage({ html }: CmsHtmlPageProps) {
+  const pathname = useSitePathname();
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -36,7 +39,7 @@ export function CmsHtmlPage({ html }: CmsHtmlPageProps) {
     <div
       ref={containerRef}
       className="cms-html-page"
-      dangerouslySetInnerHTML={{ __html: noteWhenRun(addReplyPromise(html)) }}
+      dangerouslySetInnerHTML={{ __html: noteWhenRun(addReplyPromise(addCentreMenu(html, pathname))) }}
     />
   );
 }

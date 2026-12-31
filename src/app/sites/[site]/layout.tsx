@@ -11,6 +11,7 @@ import GtaOrgSchema from '@/components/GtaOrgSchema';
 import { MaidsSiteSchema } from '@/components/MaidsSchema';
 import { MaidsHeader, MaidsFooter } from '@/components/MaidsChrome';
 import MaidsWhatsAppWidget from '@/components/MaidsWhatsAppWidget';
+import { GOOGLE_GROUP } from '@/data/centres';
 import SiteShell from '@/components/SiteShell';
 import JsonLd from '@/components/JsonLd';
 import { buildSiteJsonLd } from '@/lib/site-schema';
@@ -186,6 +187,7 @@ export default async function RootLayout({
         <SiteShell
           siteSlug={siteSlug}
           settings={settings}
+          rating={GOOGLE_GROUP}
           fullHtmlSlugs={fullHtmlSlugs}
           fontBloom={hanken.className}
           fontBase={inter.className}
