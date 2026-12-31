@@ -10,6 +10,7 @@ import { dropGoogleSora } from '@/lib/self-hosted-fonts';
 import { addGoogleLogos } from '@/lib/google-logo';
 import { addHeroReview, addHomeRating } from '@/lib/hero-review';
 import { addReplyPromise } from '@/lib/reply-promise';
+import { addFamilyLinks } from '@/lib/family-links';
 import { addCentreMenu } from '@/lib/centre-menu';
 import { addTeamFaces } from '@/lib/team-faces';
 import { addDecisionBlocks } from '@/lib/decision-blocks';
@@ -114,7 +115,7 @@ export default function CmsHtmlRenderer({ html, lang = 'en', msHref = null }: { 
   // One object per page: a new one on each render would rewrite the HTML and wipe the call-back row.
   const markup = useMemo(() => {
     const page = dropGoogleSora(addGoogleLogos(smallerCardPhotos(lazyLoadImages(addDecisionBlocks(addTeamFaces(addHomeRating(addHeroReview(addReplyPromise(addCentreMenu(html, pathname)).replace(/(<\/header>|-->)(?:\\n)+/g, '$1'), pathname), pathname), pathname), pathname)))));
-    return { __html: noteWhenRun(lang === 'ms' ? translateToMs(page, msSlugOfPath(pathname), pathname) : addMsSwitch(page, msHref)) };
+    return { __html: noteWhenRun(addFamilyLinks(lang === 'ms' ? translateToMs(page, msSlugOfPath(pathname), pathname) : addMsSwitch(page, msHref), pathname)) };
   }, [html, pathname, lang, msHref]);
 
   return (
