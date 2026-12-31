@@ -33,7 +33,7 @@ const SHARED = [
   'nursing-home-in-puchong', 'nursing-home-kajang', 'our-ecosystem', 'our-gallery', 'our-team', 'palliative-care-malaysia',
   'post-op-care-malaysia', 'pricing', 'referrals', 'respite-care-in-malaysia', 'reviews', 'stroke-rehabilitation-centre',
   // generic per-site routes
-  'blog', 'careers', 'contact', 'legal', 'lp', 'preview', 'sitemap.xml', 'robots.txt', 'llms.txt', 'zh',
+  'blog', 'careers', 'contact', 'legal', 'lp', 'preview', 'sitemap.xml', 'robots.txt', 'llms.txt', 'zh', 'ms',
   // the agency's own hand-built pages (not centre pages)
   'biodata', 'for-workers',
 ];
