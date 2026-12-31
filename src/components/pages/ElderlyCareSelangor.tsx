@@ -6,6 +6,7 @@ import FacilityGallery from '@/components/sections/FacilityGallery';
 import Testimonials from '@/components/sections/Testimonials';
 import LocationContact from '@/components/sections/LocationContact';
 import OtherCentres from '@/components/sections/OtherCentres';
+import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS, GOOGLE_SELANGOR } from '@/data/centres';
 
@@ -280,15 +281,7 @@ export function ElderlyCareSelangorContent({ locale = 'en' }: { locale?: 'en' | 
               <h1 className="text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-white mb-5" style={{ color: 'white' }}>
                 <Bilingual en={<>Elderly Care Centres<br />Across Selangor</>} zh={<>老年人护理中心<br />遍布雪兰莪</>} />
               </h1>
-              <p className="text-lg text-white leading-relaxed mb-8 max-w-xl" style={{ color: 'white' }}>
-                <Bilingual
-                  en={<>Genesis Life Care operates 4 professional nursing homes across Selangor&apos;s
-                  Klang Valley — in Petaling Jaya, Klang, Kajang, and Puchong. Each centre
-                  offers 24/7 nursing, weekly doctor visits, dementia care, and
-                  comprehensive rehabilitation services.</>}
-                  zh="Genesis Life Care在雪兰莪巴生谷设有4间专业养老院——分别位于Petaling Jaya、Klang、Kajang及Puchong。每间中心均提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。"
-                />
-              </p>
+              <HeroReview path="/elderly-care-in-selangor" />
 
               <div className="flex flex-wrap gap-4">
                 <Link
@@ -336,6 +329,19 @@ export function ElderlyCareSelangorContent({ locale = 'en' }: { locale?: 'en' | 
           </div>
         </div>
       </section>
+
+      {/* The banner text, moved under the banner so the price and review sit on the first screen */}
+      <div className="max-w-3xl mx-auto px-4 pt-10">
+        <p className="text-base text-gray-600 leading-relaxed">
+          <Bilingual
+                  en={<>Genesis Life Care operates 4 professional nursing homes across Selangor&apos;s
+                  Klang Valley — in Petaling Jaya, Klang, Kajang, and Puchong. Each centre
+                  offers 24/7 nursing, weekly doctor visits, dementia care, and
+                  comprehensive rehabilitation services.</>}
+                  zh="Genesis Life Care在雪兰莪巴生谷设有4间专业养老院——分别位于Petaling Jaya、Klang、Kajang及Puchong。每间中心均提供24/7护理、每周医生到访、失智症护理以及全面的康复服务。"
+                />
+        </p>
+      </div>
 
       <AtAGlance highlights={centre.highlights} />
 

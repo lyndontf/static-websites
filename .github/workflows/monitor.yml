@@ -26,3 +26,14 @@ jobs:
             if [ "$code" != "200" ] || [ -z "$title" ]; then echo "::error::$host -> HTTP $code, title='$title'"; failed=1; else echo "ok $host -> $code '$title'"; fi
           done
           exit $failed
+
+  # Every page on the care-home sitemap is in src/data/page-coverage.json and the banner pages still show it.
+  page-coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/test-page-coverage.mjs --live

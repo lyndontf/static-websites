@@ -1,0 +1,230 @@
+{
+ "reviews": {
+  "klang": {
+   "quote": "I sent my mum here for 2 months after her hip operation, they take care of my mum very well.",
+   "who": "Kenneth Ng, Klang",
+   "stars": 5
+  },
+  "pj": {
+   "quote": "My mum stayed for 23 months , well taken care of by trained workers.",
+   "who": "Gan SK, Petaling Jaya",
+   "stars": 5
+  },
+  "puchong": {
+   "quote": "The team at Genesis took wonderful care of my dad. Kind, patient, and compassionate — they treated him like family.",
+   "who": "sf Lee, Puchong",
+   "stars": 5
+  },
+  "kajang": {
+   "quote": "Professional, enthusiastic, transparent. I would trust the carers/nurses/employees wholeheartedly to care for my mother",
+   "who": "Nasrul Mohd Noor, Kajang",
+   "stars": 5
+  },
+  "jb": {
+   "quote": "My mom had a good experience with Genesis life care the staff are friendly, caring, and professional.",
+   "who": "The Tmthee, Johor Bahru",
+   "stars": 5
+  },
+  "husband": {
+   "quote": "Thank you for taking good care of my husband during his stay at your centre.",
+   "who": "Sim Judy, Puchong",
+   "stars": 5
+  },
+  "peaceful": {
+   "quote": "Though she was only there a short time, she passed away peacefully, and I am truly grateful.",
+   "who": "Lee Steffi, Klang",
+   "stars": 4
+  }
+ },
+ "banner": {
+  "/nursing-home-in-klang": {
+   "review": "klang",
+   "price": 2500
+  },
+  "/nursing-home-in-petaling-jaya": {
+   "review": "pj",
+   "price": 2500
+  },
+  "/nursing-home-in-puchong": {
+   "review": "puchong",
+   "price": 2500
+  },
+  "/nursing-home-kajang": {
+   "review": "kajang",
+   "price": 2500
+  },
+  "/nursing-home-in-johor-bahru": {
+   "review": "jb",
+   "price": 2500
+  },
+  "/dementia-care": {
+   "review": "husband",
+   "price": 2500
+  },
+  "/stroke-rehabilitation-centre": {
+   "review": "klang",
+   "price": 2500
+  },
+  "/post-op-care-malaysia": {
+   "review": "klang",
+   "price": 2500
+  },
+  "/palliative-care-malaysia": {
+   "review": "peaceful",
+   "price": 4500
+  },
+  "/complex-care": {
+   "review": "pj",
+   "price": 4500
+  },
+  "/admissions": {
+   "review": "pj",
+   "price": 2500
+  },
+  "/clinical-services": {
+   "review": "klang",
+   "price": 2500
+  },
+  "/how-to-choose-a-nursing-home-malaysia": {
+   "review": "husband",
+   "price": 2500
+  },
+  "/nursing-home-cost-malaysia": {
+   "review": "pj",
+   "price": 2500
+  },
+  "/elderly-day-care": {
+   "review": "husband",
+   "price": null
+  },
+  "/respite-care-in-malaysia": {
+   "review": "klang",
+   "price": null
+  },
+  "/dementia-care-in-klang": {
+   "review": "klang",
+   "price": 2500
+  },
+  "/stroke-rehabilitation-in-klang": {
+   "review": "klang",
+   "price": 2500
+  },
+  "/old-folks-home-in-klang": {
+   "review": "klang",
+   "price": 2500
+  },
+  "/dementia-care-in-petaling-jaya": {
+   "review": "pj",
+   "price": 2500
+  },
+  "/stroke-rehabilitation-in-petaling-jaya": {
+   "review": "pj",
+   "price": 2500
+  },
+  "/old-folks-home-in-petaling-jaya": {
+   "review": "pj",
+   "price": 2500
+  },
+  "/dementia-care-in-puchong": {
+   "review": "puchong",
+   "price": 2500
+  },
+  "/stroke-rehabilitation-in-puchong": {
+   "review": "puchong",
+   "price": 2500
+  },
+  "/old-folks-home-in-puchong": {
+   "review": "puchong",
+   "price": 2500
+  },
+  "/dementia-care-in-kajang": {
+   "review": "kajang",
+   "price": 2500
+  },
+  "/stroke-rehabilitation-in-kajang": {
+   "review": "kajang",
+   "price": 2500
+  },
+  "/old-folks-home-in-kajang": {
+   "review": "kajang",
+   "price": 2500
+  },
+  "/dementia-care-in-johor-bahru": {
+   "review": "jb",
+   "price": 2500
+  },
+  "/stroke-rehabilitation-in-johor-bahru": {
+   "review": "jb",
+   "price": 2500
+  },
+  "/old-folks-home-in-johor-bahru": {
+   "review": "jb",
+   "price": 2500
+  },
+  "/elderly-care-in-bangsar": {
+   "review": "pj",
+   "price": 2500
+  },
+  "/elderly-care-in-bukit-jalil": {
+   "review": "puchong",
+   "price": 2500
+  },
+  "/elderly-care-in-cheras": {
+   "review": "kajang",
+   "price": 2500
+  },
+  "/elderly-care-in-damansara": {
+   "review": "pj",
+   "price": 2500
+  },
+  "/elderly-care-in-johor": {
+   "review": "jb",
+   "price": 2500
+  },
+  "/elderly-care-in-selangor": {
+   "review": "pj",
+   "price": 2500
+  },
+  "/elderly-care-in-shah-alam": {
+   "review": "klang",
+   "price": 2500
+  },
+  "/elderly-care-in-subang-jaya": {
+   "review": "pj",
+   "price": 2500
+  }
+ },
+ "none": {
+  "/": "home page: has its own review section; banner not approved",
+  "/pricing": "the fees page itself",
+  "/cost-calculator": "price tool",
+  "/booking": "booking form",
+  "/register-interest": "form",
+  "/contact": "has a call button and the centre list",
+  "/our-locations": "shows every centre rating",
+  "/our-services": "overview of services, own layout",
+  "/home-care": "in-home care is priced differently",
+  "/nursing-home-vs-home-care-cost": "cost article",
+  "/nursing-home-in-kuala-lumpur": "area guide, different layout; no centre in KL",
+  "/reviews": "the reviews page itself",
+  "/our-facilities": "photo page",
+  "/our-gallery": "photo page",
+  "/about-us": "company page",
+  "/our-story": "company page",
+  "/our-team": "company page",
+  "/our-ecosystem": "company page",
+  "/ai-powered-care": "company page",
+  "/family-app": "app page for current families",
+  "/for-investors": "investors",
+  "/referrals": "for referrers, not families",
+  "/careers": "job seekers",
+  "/blog": "articles"
+ },
+ "nonePrefixes": {
+  "/blog/": "articles",
+  "/careers/": "job adverts",
+  "/legal/": "legal",
+  "/notis-privasi": "legal",
+  "/top-": "comparison lists that include other homes"
+ }
+}
