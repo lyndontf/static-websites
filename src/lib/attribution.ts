@@ -114,6 +114,51 @@ export function pageWhatsAppCode(): string | undefined {
   return m ? CENTRE_WEB_CODES[m[1]] : undefined;
 }
 
+// Matching a WhatsApp chat to its ad click (Google Ads: bid on booked visits). A WhatsApp tap cannot carry the click id into the chat, so a
+// visitor who pressed Accept and arrived with a gclid gets a short visit code, shown in the same "Ref:" they already see ("Ref: GK..., k7f3").
+// The code and the click id are saved together in LCS (submit-website-form, form_type wa_click); LCS reads the code when the chat arrives and
+// stamps the click id on the enquiry. Nothing about the family leaves LCS. Declined or no click id: no code, the message is unchanged.
+const TOKEN_KEY = 'lcs_wa_token';
+const TOKEN_CHARS = 'abcdefghjkmnpqrstuvwxyz23456789'; // no 0 o 1 l i
+const TOKEN_RE = /^[a-z2-9]{4}$/;
+
+function registerVisitToken(token: string, gclid: string): void {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!url || typeof fetch !== 'function') return;
+  try {
+    void fetch(`${url}/functions/v1/submit-website-form`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ form_type: 'wa_click', token, gclid }),
+      keepalive: true,
+    }).then((r) => {
+      // 409: another visit drew the same code (LCS then uses it for neither). Forget it, so the next link gets a fresh one.
+      if (r && r.status === 409) sessionStorage.removeItem(TOKEN_KEY);
+    }).catch(() => undefined);
+  } catch {
+    // the message simply goes without a code
+  }
+}
+
+/** This visit's WhatsApp code, or undefined (declined cookies, no gclid, storage blocked). Made and saved once per visit. */
+export function visitToken(): string | undefined {
+  if (typeof window === 'undefined' || !accepted()) return undefined;
+  try {
+    const gclid = read().utm?.gclid;
+    if (!gclid) return undefined;
+    const have = sessionStorage.getItem(TOKEN_KEY);
+    if (have && TOKEN_RE.test(have)) return have;
+    const bytes = new Uint8Array(4);
+    crypto.getRandomValues(bytes);
+    const token = Array.from(bytes, (b) => TOKEN_CHARS[b % TOKEN_CHARS.length]).join('');
+    sessionStorage.setItem(TOKEN_KEY, token);
+    registerVisitToken(token, gclid);
+    return token;
+  } catch {
+    return undefined;
+  }
+}
+
 /** The visit's utm_campaign, cut to something short and readable for a WhatsApp message ("jan-klang-visits"), or undefined. */
 export function campaignRef(): string | undefined {
   const c = read().utm?.utm_campaign;
@@ -128,8 +173,9 @@ export function campaignRef(): string | undefined {
  * " (Ref: campaign)". A campaign already in the text is not added again.
  */
 export function withCampaignRef(text: string): string {
-  const ref = campaignRef();
-  if (!ref || text.toLowerCase().includes(ref.toLowerCase())) return text;
+  const parts = [campaignRef(), visitToken()].filter((r): r is string => !!r && !text.toLowerCase().includes(r.toLowerCase()));
+  if (!parts.length) return text;
+  const ref = parts.join(', ');
   const m = /Ref:\s*[^\s,)]+/i.exec(text);
   if (m) return text.slice(0, m.index + m[0].length) + `, ${ref}` + text.slice(m.index + m[0].length);
   return `${text} (Ref: ${ref})`;
