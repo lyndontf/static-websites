@@ -216,7 +216,7 @@ export default function RegisterInterestPage() {
       </section>
 
       {/* ── CTA ───────────────────────────────────────────────────────── */}
-      <section className="bg-gradient-to-br from-bloom-900 to-bloom-700">
+      <section className="lt-cta bg-gradient-to-br from-bloom-900 to-bloom-700">
         <div className="max-w-4xl mx-auto px-4 py-16 text-center">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">Be first to know as we grow</h2>
           <p className="text-lg text-white/85 mb-8 max-w-xl mx-auto">Tell us where you need care and we&apos;ll keep you posted — and help however we can in the meantime.</p>
