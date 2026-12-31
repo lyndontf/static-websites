@@ -36,7 +36,7 @@ export default function JobListingsEmbed() {
   if (listings.length === 0) {
     return (
       <div className="py-8 text-center">
-        <p className="text-gray-500 text-lg">No open positions at the moment. Please check back later.</p>
+        <p className="lt-no-jobs text-gray-500 text-lg">No open positions at the moment. Please check back later.</p>
       </div>
     );
   }

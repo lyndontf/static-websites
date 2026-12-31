@@ -1,3 +1,4 @@
+import { careersBlocks } from '@/lib/careers-card';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { getPublishedJobListings, getPageBySlug, getSiteSettings } from '@/lib/supabase';
@@ -76,7 +77,7 @@ export default async function CareersPage({ params }: { params: Promise<SitePara
     // sequences render directly (no generic hero), anything else falls back to the
     // standard hero + ContentRenderer treatment.
     if (isRawBlockSequence(cmsPage.content)) {
-      return <CmsRawBlocks blocks={cmsPage.content} />;
+      return <CmsRawBlocks blocks={siteSlug === 'centre' ? careersBlocks(cmsPage.content) : cmsPage.content} />;
     }
 
     return (
