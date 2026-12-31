@@ -24,9 +24,9 @@ const TEXT = {
 const contactBlocked = () => document.cookie.split('; ').some((c) => c.startsWith('glc-contact-blocked=1'));
 
 /**
- * Facts such as "500+" and "4.6" count up once as they are reached. The real text is in the page all along and is put back
+ * Facts such as "500+" count up once as they are reached. The real text is in the page all along and is put back
  * exactly, so search engines, screen readers and a visitor who prefers less motion see the plain number. Years, "24/7",
- * ranges and numbers under 3 stay still.
+ * ranges, ratings such as 4.6 (a passing "1.1" would mislead) and small numbers stay still.
  */
 function countUp() {
   const touch = () => {}; // lets iPhones show the pressed look of buttons and cards
@@ -40,17 +40,16 @@ function countUp() {
       seen.unobserve(target);
       const node = target.firstChild as Text;
       const full = node.data;
-      const m = /^(\s*(?:RM\s?)?)(\d[\d,]*(?:\.\d+)?)(\D*)$/.exec(full);
+      const m = /^(\s*(?:RM\s?)?)(\d[\d,]*)([^\d.]*)$/.exec(full);
       const goal = m ? Number(m[2].replace(/,/g, '')) : 0;
-      if (!m || goal < 3 || (goal >= 1900 && goal <= 2100 && !m[2].includes(','))) continue;
-      const places = m[2].split('.')[1]?.length ?? 0;
+      if (!m || goal < 10 || (goal >= 1900 && goal <= 2100 && !m[2].includes(','))) continue;
       const from = performance.now();
       const run = { id: 0, end: () => { node.data = full; } };
       const step = (now: number) => {
         const t = Math.min(1, (now - from) / 900);
         if (t === 1) { run.end(); frames.delete(target); return; }
         const v = goal * (1 - (1 - t) ** 3);
-        node.data = m[1] + v.toLocaleString('en-US', { minimumFractionDigits: places, maximumFractionDigits: places, useGrouping: m[2].includes(',') }) + m[3];
+        node.data = m[1] + v.toLocaleString('en-US', { maximumFractionDigits: 0, useGrouping: m[2].includes(',') }) + m[3];
         run.id = requestAnimationFrame(step);
       };
       frames.set(target, run);

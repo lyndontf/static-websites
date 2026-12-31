@@ -22,7 +22,7 @@ Colours, shadows, gradients and texture for the care home site. The tokens are C
 
 8. Bolder accents: tinted sections fade in and out of white with a teal and a gold glow; the enquiry card, cost card, quotes
    and team cards have a gold-to-teal edge. Keep that edge for these cards only, so they stand out.
-9. Buttons, cards and photos press in slightly when touched. Fact numbers count up once (`countUp` in `CentreContact.tsx`).
+9. Buttons, cards and photos press in slightly when touched. Fact numbers count up once, but never ratings (`countUp` in `CentreContact.tsx`).
    Both are off for visitors who prefer less motion. No other movement: many readers are older or on slow phones.
 
 New pages use the existing class patterns so they pick this up without their own CSS.
