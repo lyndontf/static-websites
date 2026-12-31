@@ -73,9 +73,11 @@ export async function BlogContent({ site: siteSlug, locale = 'en' }: { site: str
   return (
     <div className="py-10 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="lt-hero lt-bleed">
         <div className="text-xs font-bold uppercase tracking-[0.14em] text-bloom-700 mb-3">Genesis Life Care</div>
         <h1 className="text-4xl font-extrabold text-bloom-ink mb-2 tracking-tight"><Bilingual en="Blog" zh="部落格" /></h1>
         <p className="text-lg text-bloom-muted mb-8"><Bilingual en="News, insights, and updates" zh="新闻、洞见与最新消息" /></p>
+        </div>
 
         <BlogClient posts={posts} categories={categories} />
       </div>

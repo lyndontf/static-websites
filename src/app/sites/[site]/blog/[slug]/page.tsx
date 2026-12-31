@@ -149,7 +149,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
           </nav>
 
           {/* Header */}
-          <header>
+          <header className="lt-post">
             {post.category && (
               <span className="text-xs font-bold uppercase tracking-[0.1em] text-[#2c88a2]">
                 {post.category}
