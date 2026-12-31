@@ -216,7 +216,7 @@ export default function HomeCareVsNursingHomeCostPage() {
       </section>
 
       {/* ── CTA ───────────────────────────────────────────────────────── */}
-      <section className="bg-gradient-to-br from-bloom-900 to-bloom-700">
+      <section className="lt-cta bg-gradient-to-br from-bloom-900 to-bloom-700">
         <div className="max-w-4xl mx-auto px-4 py-16 text-center">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">Not sure which option fits your family?</h2>
           <p className="text-lg text-white/85 mb-8 max-w-xl mx-auto">Request a no-obligation care needs review — we&apos;ll help you work out the real cost and the right level of care.</p>

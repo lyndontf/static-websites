@@ -25,6 +25,10 @@ Colours, shadows, gradients and texture for the care home site. The tokens are C
 9. Buttons, cards and photos press in slightly when touched. Fact numbers count up once, but never ratings (`countUp` in `CentreContact.tsx`).
    Both are off for visitors who prefer less motion. No other movement: many readers are older or on slow phones.
 
+10. Three stronger backgrounds, in these places only: statistics bands (deep teal, gold top line, white numbers; `lt-stats`),
+    reviews sections (warm cream with `images/paper.webp`; `lt-reviews`) and the closing "Book a visit" section (teal to gold;
+    `lt-cta`). Words never sit on the gold end. CMS pages get them through their own classes in `centreStyles.ts`.
+
 New pages use the existing class patterns so they pick this up without their own CSS.
 
 ### Top banner (every page)

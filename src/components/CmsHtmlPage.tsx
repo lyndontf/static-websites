@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { ContentBlock } from '@/lib/supabase';
+import { noteWhenRun } from '@/lib/note-when-run';
 import { addReplyPromise } from '@/lib/reply-promise';
 
 const JobListingsEmbed = dynamic(() => import('./JobListingsEmbed'), { ssr: false });
@@ -17,8 +18,8 @@ export function CmsHtmlPage({ html }: CmsHtmlPageProps) {
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // Execute inline <script> tags that dangerouslySetInnerHTML doesn't run
-    const scripts = containerRef.current.querySelectorAll('script');
+    // Execute inline <script> tags the browser has not run
+    const scripts = containerRef.current.querySelectorAll('script:not([data-executed])');
     scripts.forEach((oldScript) => {
       const newScript = document.createElement('script');
       // Copy attributes
@@ -35,7 +36,7 @@ export function CmsHtmlPage({ html }: CmsHtmlPageProps) {
     <div
       ref={containerRef}
       className="cms-html-page"
-      dangerouslySetInnerHTML={{ __html: addReplyPromise(html) }}
+      dangerouslySetInnerHTML={{ __html: noteWhenRun(addReplyPromise(html)) }}
     />
   );
 }

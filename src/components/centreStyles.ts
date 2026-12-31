@@ -190,6 +190,35 @@ section.glc-section[style*="background"]:not([style*="#fff"]),section.bg-gray-50
  background-image:radial-gradient(700px 340px at 96% 18%,rgba(245,185,66,.17),transparent 65%),radial-gradient(760px 420px at 0% 82%,rgba(63,160,186,.20),transparent 65%),var(--glc-texture),linear-gradient(180deg,#fff 0%,#e3f0f4 22%,#dcecf1 78%,#fff 100%)!important;background-size:auto,auto,160px 160px,auto!important}
 .lt-cost__card,.lt-steps>.lt-next,.lt-face,.lt-quote,.glc-enquiry,.hp-enquiry{border:2px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f5b942 0%,#fbe3ab 38%,#9bcfda 70%,#f5b942 100%) border-box!important}
 .lt-cost__card{box-shadow:var(--glc-shadow-lg)}
+.lt-jobs-card .glc-btn{width:100%;justify-content:center;margin-top:6px}
+.lt-jobs-card__pool{border-top:1px solid #dfe9ed;margin:24px 0 6px!important;padding-top:20px}
+.lt-jobs-card__more{display:inline-flex;align-items:center;min-height:44px;color:#0e5a72;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* 10. three stronger backgrounds (LT, 31 Dec 2026), in these three places only: statistics, reviews, the closing "Book a visit" */
+.glc-stats,.lt-stats{background:linear-gradient(115deg,#062c39 0%,#0c4f64 48%,#1b7088 100%)!important;border-top:3px solid #f5b942!important}
+.glc-stats{border-color:#f5b942 transparent transparent!important;box-shadow:0 22px 44px -18px rgba(3,30,40,.65);backdrop-filter:none!important}
+.glc-stats b,.glc-stats__num,.lt-stats [class*="font-extrabold"],.lt-stats [class*="font-black"]{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.glc-stats__label,.lt-stats [class*="text-gray"],.lt-stats [class*="text-[#"]{color:#d5e8ee!important}
+.glc-stats__icon svg{stroke:#f5b942!important}
+.lt-reviews,.lt-quotes,.glc-section:has(.glc-loc-review-card){position:relative;isolation:isolate;background:none!important}
+.lt-reviews::before,.lt-quotes::before,.glc-section:has(.glc-loc-review-card)::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:url(/images/paper.webp),linear-gradient(180deg,#fdf4e0 0%,#f9e6c1 100%);background-size:180px 180px,auto}
+main{overflow-x:clip}
+.lt-quotes{padding-bottom:40px}
+:is(.lt-reviews,.lt-quotes,.glc-section:has(.glc-loc-review-card)) :is(.glc-eyebrow,.sub,.more a,a:not([class*="rounded"]),[class*="uppercase"]){color:#0b4a5e!important}
+:is(.lt-reviews,.lt-quotes,.glc-section:has(.glc-loc-review-card)) :is(h2+p,h2+div,h2+div *):not(.lt-stars,[class*="text-gold"],img){color:#3b4d55!important}
+.glc-loc-review-card__meta,.lt-quote cite span,.lt-reviews [class*="text-gray-400"]{color:#5b6b73!important}
+.glc-stats__icon svg[fill="#fff"]{fill:#f5b942!important}
+.lt-cta,.glc-svc-cta:not([style*="radius"]),.glc-final-cta,.loc-cta,section.hero-dark:not(:has(h1)){background:linear-gradient(112deg,#0b4a5e 0%,#0e5a72 48%,#1b6a80 72%,#7fa488 86%,#f5b942 99%)!important}
+:is(.lt-cta,.glc-svc-cta:not([style*="radius"]),.glc-final-cta,.loc-cta,section.hero-dark:not(:has(h1)))::before{background:none!important}
+.glc-final-cta{background:radial-gradient(22% 62% at 101% 104%,#f5b942 0%,rgba(245,185,66,.8) 38%,rgba(245,185,66,0) 100%),linear-gradient(112deg,#0b4a5e 0%,#0e5a72 60%,#1b6a80 100%)!important}
+.glc-final-cta p{color:#fff!important}
+.glc-final-cta__body a:first-of-type{background:var(--glc-grad-gold)!important;color:#173039!important;border-color:transparent!important}
+.glc-svc-cta__card>div:last-child:not([class*="contact"]),.glc-svc-cta__card__fine{color:#56666e!important}
+.glc-svc-cta__card .glc-eyebrow{color:#0e5a72!important}
+.glc-svc-cta__card :is(p,.glc-contact-card__label,.glc-enquiry__field-label,.glc-enquiry__fine,[class*="label"],[class*="fine"]):not(.glc-eyebrow){color:#56666e!important}
+@media(max-width:900px){.lt-cta,.glc-svc-cta:not([style*="radius"]),.glc-final-cta,.loc-cta,section.hero-dark:not(:has(h1)){background:linear-gradient(172deg,#0b4a5e 0%,#0e5a72 55%,#1f748a 80%,#f5b942 100%)!important}.glc-final-cta{background:linear-gradient(172deg,#0b4a5e 0%,#0e5a72 60%,#1f748a 90%,#f5b942 101%)!important}.glc-final-cta__body{padding-bottom:84px!important}}
+#open-jobs,#talent-pool{scroll-margin-top:90px}
+#open-jobs{padding-bottom:0}#open-jobs>div{margin-bottom:0!important}
+.cms-html-page:has(>.cms-html-page #open-jobs)>.grid{width:min(1000px,calc(100% - 40px));margin-left:auto;margin-right:auto}
 .lt-face{transition:transform .25s ease,box-shadow .25s ease}
 .lt-face:hover{transform:translateY(-4px);box-shadow:var(--glc-shadow-lg)}
 a[class*="rounded"],button,.glc-btn,.lt-cost__go a,.lt-callback{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease}
