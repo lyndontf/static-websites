@@ -5,6 +5,7 @@ import { whatsAppForPath, centreForPath, defaultWhatsAppMessage } from '@/lib/ce
 import { pageWhatsAppCode, withCampaignRef } from '@/lib/attribution';
 import { CENTRE_CSS, HOME_CSS, LOOK_CSS } from '@/components/centreStyles';
 import { heroPhotoCss, heroPhotoPreloads } from '@/lib/hero-photo';
+import { fromMsPath, isMsPath } from '@/lib/ms-urls';
 
 // Care home site only: the Call / WhatsApp bar on phones, and a "care or a job?" question before WhatsApp.
 //
@@ -18,6 +19,7 @@ const WA_URL = /(wa\.me|api\.whatsapp\.com)\//;
 const TEXT = {
   en: { title: 'How can we help?', care: 'Care for a family member', job: 'I am looking for a job', close: 'Close', call: 'Call us', wa: 'WhatsApp us' },
   zh: { title: '请问您需要什么帮助？', care: '为家人寻找照护', job: '我想找工作', close: '关闭', call: '致电我们', wa: 'WhatsApp联系我们' },
+  ms: { title: 'Bagaimana kami boleh membantu?', care: 'Penjagaan untuk ahli keluarga', job: 'Saya mencari pekerjaan', close: 'Tutup', call: 'Hubungi kami', wa: 'WhatsApp kami' },
 };
 
 /** Visitors from the countries middleware.ts flags see no phone numbers or WhatsApp links (see the layout). */
@@ -66,8 +68,11 @@ function countUp() {
   };
 }
 
-export default function CentreContact({ pathname }: { pathname: string }) {
-  const [lang, setLang] = useState<'en' | 'zh'>(pathname === '/zh' || pathname.startsWith('/zh/') ? 'zh' : 'en');
+export default function CentreContact({ pathname: shownPath }: { pathname: string }) {
+  // A Bahasa Malaysia page (/ms/<slug>) is the English page of the same slug: its centre, photos and styles follow that path.
+  const isMs = isMsPath(shownPath);
+  const pathname = fromMsPath(shownPath);
+  const [lang, setLang] = useState<'en' | 'zh' | 'ms'>(isMs ? 'ms' : pathname === '/zh' || pathname.startsWith('/zh/') ? 'zh' : 'en');
   const [waHref, setWaHref] = useState<string | null>(null);
   const [ask, setAsk] = useState<string | null>(null);
   const t = TEXT[lang];
@@ -78,15 +83,15 @@ export default function CentreContact({ pathname }: { pathname: string }) {
     if (contactBlocked()) return;
     const zh = document.documentElement.lang.startsWith('zh');
     if (zh) setLang('zh');
-    const typed = defaultWhatsAppMessage(zh ? 'zh' : 'en', centreForPath(pathname));
+    const typed = defaultWhatsAppMessage(isMs ? 'ms' : zh ? 'zh' : 'en', centreForPath(pathname));
     const code = pageWhatsAppCode();
     const text = withCampaignRef(code ? `${typed} (Ref: ${code})` : typed);
     setWaHref(`https://wa.me/${digits}?text=${encodeURIComponent(text)}`);
-  }, [pathname, digits]);
+  }, [pathname, digits, isMs]);
 
   useEffect(() => {
     const show = (href: string) => {
-      setLang(document.documentElement.lang.startsWith('zh') ? 'zh' : 'en');
+      setLang(document.documentElement.lang === 'ms' ? 'ms' : document.documentElement.lang.startsWith('zh') ? 'zh' : 'en');
       setAsk(href);
     };
     const onClick = (e: MouseEvent) => {

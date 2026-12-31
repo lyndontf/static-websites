@@ -22,7 +22,13 @@ export const CENTRE_WHATSAPP: Record<CentreKey, { digits: string; en: string; zh
 };
 
 /** The message a visitor's WhatsApp opens with, in the language of the page they are reading. */
-export function defaultWhatsAppMessage(lang: 'en' | 'zh', centre?: CentreKey | null): string {
+export function defaultWhatsAppMessage(lang: 'en' | 'zh' | 'ms', centre?: CentreKey | null): string {
+  // Bahasa Malaysia: words such as "saya", "ingin" and "maklumat" are how LCS recognises a BM enquiry (cms_form_to_enquiry).
+  if (lang === 'ms') {
+    return centre
+      ? `Helo, saya ingin mendapatkan maklumat tentang yuran dan kemasukan di Genesis Life Care ${CENTRE_WHATSAPP[centre].en}.`
+      : 'Helo, saya ingin mendapatkan maklumat tentang penjagaan dan yuran di Genesis Life Care.';
+  }
   if (lang !== 'zh') return 'Hello, I have a question about Genesis Life Care.';
   return centre
     ? `您好，我想了解Genesis Life Care${CENTRE_WHATSAPP[centre].zh}中心的收费和入住安排。`
@@ -32,7 +38,7 @@ export function defaultWhatsAppMessage(lang: 'en' | 'zh', centre?: CentreKey | n
 // A town page of a centre: nursing-home-in-<town> (Kajang's is nursing-home-kajang), dementia-care-in-, old-folks-home-in-,
 // stroke-rehabilitation-in-, with or without /zh/ in front.
 const CENTRE_PAGE =
-  /^\/(?:zh\/)?(?:nursing-home-in|nursing-home|dementia-care-in|old-folks-home-in|stroke-rehabilitation-in|elderly-care-in)-(klang|petaling-jaya|puchong|kajang|johor-bahru)\/?$/;
+  /^\/(?:(?:zh|ms)\/)?(?:nursing-home-in|nursing-home|dementia-care-in|old-folks-home-in|stroke-rehabilitation-in|elderly-care-in)-(klang|petaling-jaya|puchong|kajang|johor-bahru)\/?$/;
 
 // elderly-care-in-<area> pages for an area without a centre name the one nearest centre they promote ("Genesis Life Care
 // Puchong is the nearest Genesis centre to Bukit Jalil"). Subang Jaya (two centres) and Selangor (four) are not one centre's.
@@ -44,7 +50,7 @@ const NEAREST_CENTRE: Record<string, CentreKey> = {
   'shah-alam': 'klang',
   johor: 'johor-bahru',
 };
-const AREA_PAGE = /^\/(?:zh\/)?elderly-care-in-([a-z-]+?)\/?$/;
+const AREA_PAGE = /^\/(?:(?:zh|ms)\/)?elderly-care-in-([a-z-]+?)\/?$/;
 
 /** The centre a page belongs to, from its path ("/zh/dementia-care-in-klang" -> "klang"), or null for a group page. */
 export function centreForPath(pathname: string | null | undefined): CentreKey | null {

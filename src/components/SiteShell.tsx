@@ -10,6 +10,7 @@ import LayoutWrapper from '@/components/LayoutWrapper';
 import { centreNavEN } from '@/lib/nav';
 import { LangProvider } from '@/lib/LangContext';
 import { useSitePathname } from '@/lib/useSitePathname';
+import { fromMsPath, isMsPath, msSlugOfPath } from '@/lib/ms-urls';
 import type { SiteSettings } from '@/lib/supabase';
 import { PRIVACY_PATH } from '@/lib/privacy-path';
 import { centreForPath } from '@/lib/centre-whatsapp';
@@ -51,7 +52,9 @@ export default function SiteShell({
   const isAgencyPage =
     pathname === '/for-workers' || pathname.startsWith('/for-workers/') || pathname === '/biodata' || pathname.startsWith('/biodata/');
 
-  const slug = pathname === '/' ? 'home' : pathname.replace(/^\/+|\/+$/g, '');
+  // Bahasa Malaysia addresses (/ms/<slug>) are the same CMS pages as their English slugs (src/lib/ms-urls.ts).
+  const isMsRoute = isMsPath(pathname);
+  const slug = msSlugOfPath(fromMsPath(pathname));
   const isFullHtmlPage = !isAgencyPage && !isCmsSite && slug !== '' && fullHtmlSlugs.includes(slug);
 
   // Header/Footer/WhatsApp widget use the Bloom rebrand (Hanken Grotesk, glc-* palette): only the centre
@@ -65,7 +68,7 @@ export default function SiteShell({
   const shell = (
     <>
       {/* Centre site: an English address forces nothing, so the visitor's saved choice applies. */}
-      <LangProvider initialLang={isZhRoute ? 'zh' : siteSlug === 'centre' ? null : 'en'}>
+      <LangProvider initialLang={isZhRoute ? 'zh' : isMsRoute ? 'en' : siteSlug === 'centre' ? null : 'en'}>
         {!isCmsSite && !isAgencyPage && !isFullHtmlPage && <Header settings={settings} menuItems={centreNavEN} />}
         {maidsHeader}
         <LayoutWrapper
