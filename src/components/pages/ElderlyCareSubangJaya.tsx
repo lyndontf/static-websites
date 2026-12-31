@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 import Link from 'next/link';
 import { centres, getOtherCentres } from '@/data/centres';
 import { zhCommon } from '@/data/zhCommon';
@@ -288,7 +289,7 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
             <div className="relative hidden lg:block">
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
                 <img
-                  src={puchongCentre.img}
+                  {...photo(puchongCentre.img)}
                   alt="Genesis Life Care Centre Puchong — nearest elderly care to Subang Jaya"
                   className="w-full h-[420px] object-cover"
                 />
@@ -428,7 +429,7 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
               <div className="h-56">
                 <img
-                  src={puchongCentre.img}
+                  {...photo(puchongCentre.img)}
                   alt={puchongCentre.fullName}
                   className="w-full h-full object-cover"
                 />
@@ -479,7 +480,7 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
               <div className="h-56">
                 <img
-                  src={pjCentre.img}
+                  {...photo(pjCentre.img)}
                   alt={pjCentre.fullName}
                   className="w-full h-full object-cover"
                 />

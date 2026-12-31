@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 import Link from 'next/link';
 import { centres, getOtherCentres } from '@/data/centres';
 import { zhCommon } from '@/data/zhCommon';
@@ -292,7 +293,7 @@ export function StrokeRehabilitationKajangContent({ locale = 'en' }: { locale?: 
             <div className="relative hidden lg:block">
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
                 <img
-                  src={centre.img}
+                  {...photo(centre.img)}
                   alt="Stroke Rehabilitation Centre in Kajang — Genesis Life Care"
                   className="w-full h-[420px] object-cover"
                 />
@@ -471,7 +472,7 @@ export function StrokeRehabilitationKajangContent({ locale = 'en' }: { locale?: 
             <div className="grid md:grid-cols-2">
               <div className="h-64 md:h-auto">
                 <img
-                  src={centre.img}
+                  {...photo(centre.img)}
                   alt={centre.fullName}
                   className="w-full h-full object-cover"
                 />

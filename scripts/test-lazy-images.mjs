@@ -2,7 +2,7 @@
 // typescript package already in devDependencies.
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
-const src = readFileSync('src/lib/lazy-images.ts', 'utf8');
+const src = readFileSync('src/lib/small-photo.ts', 'utf8') + readFileSync('src/lib/lazy-images.ts', 'utf8').replace(/^import .*small-photo.*$/m, '');
 const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2019 } }).outputText;
 const mod = { exports: {} }; new Function('module', 'exports', js)(mod, mod.exports);
 const { lazyLoadImages } = mod.exports;
@@ -14,3 +14,7 @@ eq('> inside alt does not end tag', lazyLoadImages('<img src="a"><img alt="a > b
 eq('single quotes and bare values', lazyLoadImages("<img src='a'><img src=b width=10>"), "<img src='a' fetchpriority=\"high\"><img src=b width=10 loading=\"lazy\" decoding=\"async\">");
 eq('other tags untouched', lazyLoadImages('<div class="x"><imgx></imgx></div><picture></picture>'), '<div class="x"><imgx></imgx></div><picture></picture>');
 eq('eager=0 (all lazy)', lazyLoadImages('<img src="a">', 0), '<img src="a" loading="lazy" decoding="async">');
+const set = lazyLoadImages('<img src="a"><img class="x" src="/images/klang-centre.jpg">');
+eq('photo gets smaller copies and keeps src', /<img sizes="[^"]*" srcset="\/_next\/image\?url=%2Fimages%2Fklang-centre\.jpg&amp;w=384&amp;q=75 384w, .*" class="x" src="\/images\/klang-centre\.jpg" loading="lazy"/.test(set), true);
+eq('logos keep one file', lazyLoadImages('<img src="/images/logos/a.png">'), '<img src="/images/logos/a.png" fetchpriority="high">');
+eq('hidden banner is lazy, next picture too', lazyLoadImages('<img class="glc-hero__bg" src="/images/h.jpeg"><img src="b">'), '<img class="glc-hero__bg" src="/images/h.jpeg" loading="lazy" decoding="async"><img src="b" loading="lazy" decoding="async">');
