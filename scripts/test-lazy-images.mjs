@@ -19,3 +19,7 @@ eq('photo gets smaller copies and keeps src', /<img sizes="[^"]*" srcset="\/_nex
 eq('logos keep one file', lazyLoadImages('<img src="/images/logos/a.png">'), '<img src="/images/logos/a.png" fetchpriority="high">');
 eq('hidden banner is not downloaded, next picture is lazy', lazyLoadImages('<img class="glc-hero__bg" src="/images/h.jpeg"><img src="b">'), '<img class="glc-hero__bg" data-src="/images/h.jpeg"><img src="b" loading="lazy" decoding="async">');
 eq('card photo gets a smaller copy', smallerCardPhotos(`<div style="background-image:url('/images/a.jpg')">`), `<div style="background-image:url('/_next/image?url=%2Fimages%2Fa.jpg&amp;w=828&amp;q=75')">`);
+const cover = 'https://hztfeqfnvwzkaeiwldmd.supabase.co/storage/v1/object/public/marketing-videos/topics/a_thumb.png';
+eq('video cover img gets smaller copies', lazyLoadImages(`<img src="${cover}">`).includes(`url=${encodeURIComponent(cover)}&amp;w=384`), true);
+eq('video poster gets a smaller copy', smallerCardPhotos(`<video src="a.mp4" poster="${cover}" muted>`), `<video src="a.mp4" poster="/_next/image?url=${encodeURIComponent(cover)}&amp;w=828&amp;q=75" muted>`);
+eq('other hosts untouched', lazyLoadImages('<img src="https://x.com/images/a.png">'), '<img src="https://x.com/images/a.png" fetchpriority="high">');
