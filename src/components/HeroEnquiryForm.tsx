@@ -106,7 +106,9 @@ export default function HeroEnquiryForm({
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-7">
+    <div className="lt-eq bg-white rounded-2xl shadow-2xl p-6 sm:p-7">
+      {/* The dark banner forces white text on p/span; this card is white. */}
+      <style>{'.hero-dark .lt-eq .lt-eq-label{color:#1d7fa3!important}.hero-dark .lt-eq .lt-eq-muted{color:#6b7280!important}'}</style>
       {submitted ? (
         <div className="text-center py-6">
           <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -126,11 +128,11 @@ export default function HeroEnquiryForm({
       ) : (
         <>
           <div className="mb-5">
-            <span className="text-xs font-bold tracking-[.14em] uppercase mb-3 block" style={{ color: '#1d7fa3' }}>{l.label}</span>
+            <span className="text-xs font-bold tracking-[.14em] uppercase mb-3 block lt-eq-label">{l.label}</span>
             <h3 className="text-xl font-extrabold text-gray-900 leading-tight">
               {heading || l.heading}
             </h3>
-            <p className="text-xs mt-1" style={{ color: '#6b7280' }}>
+            <p className="text-xs mt-1 lt-eq-muted">
               {subheading || l.subheading}
             </p>
           </div>
@@ -193,7 +195,7 @@ export default function HeroEnquiryForm({
             </button>
           </form>
 
-          <p className="text-center text-[11px] mt-3" style={{ color: '#9ca3af' }}>
+          <p className="text-center text-[11px] mt-3 lt-eq-muted">
             {l.trust1} · {l.trust2}
           </p>
         </>
