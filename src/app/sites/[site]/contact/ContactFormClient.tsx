@@ -35,6 +35,7 @@ const t = {
     needHelp: 'Need Immediate Help?',
     needHelpDesc: 'Our care team is available to answer your questions and help you find the right care solution.',
     callToday: 'Call us today',
+    callNow: 'Call',
   },
   zh: {
     eyebrow: '联系方式',
@@ -65,6 +66,7 @@ const t = {
     needHelp: '需要即时协助？',
     needHelpDesc: '我们的护理团队随时为您解答疑问，协助您找到合适的护理方案。',
     callToday: '立即致电我们',
+    callNow: '致电',
   },
 };
 
@@ -292,7 +294,13 @@ export default function ContactFormClient() {
               <p className="text-sm text-white/85 mb-4">
                 {l.needHelpDesc}
               </p>
-              <p className="text-2xl font-bold">{l.callToday}</p>
+              {isGenesis ? (
+                <a href="tel:+60193250457" className="inline-block rounded-full bg-[#f5b335] px-5 py-3 font-bold text-[#173039]">
+                  {l.callNow} +6019-325 0457
+                </a>
+              ) : (
+                <p className="text-2xl font-bold">{l.callToday}</p>
+              )}
             </div>
           </div>
         </div>
