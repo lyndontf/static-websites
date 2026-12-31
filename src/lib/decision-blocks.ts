@@ -109,7 +109,7 @@ export function addDecisionBlocks(html: string, pathname: string): string {
   if (start < 0) return html;
   let out = html;
 
-  // What happens next, in a slim row under the banner. /referrals and /careers have a card for other people.
+  // What happens next, in a slim row under the banner. /referrals and /careers have a card for other people (careers: src/lib/careers-card.ts).
   const fine = '<div class="glc-enquiry__fine">';
   const card = !['/referrals', '/careers', '/for-investors'].includes(path) && out.includes(fine);
   if (showsCosts(path)) {

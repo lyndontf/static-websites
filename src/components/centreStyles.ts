@@ -190,6 +190,12 @@ section.glc-section[style*="background"]:not([style*="#fff"]),section.bg-gray-50
  background-image:radial-gradient(700px 340px at 96% 18%,rgba(245,185,66,.17),transparent 65%),radial-gradient(760px 420px at 0% 82%,rgba(63,160,186,.20),transparent 65%),var(--glc-texture),linear-gradient(180deg,#fff 0%,#e3f0f4 22%,#dcecf1 78%,#fff 100%)!important;background-size:auto,auto,160px 160px,auto!important}
 .lt-cost__card,.lt-steps>.lt-next,.lt-face,.lt-quote,.glc-enquiry,.hp-enquiry{border:2px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f5b942 0%,#fbe3ab 38%,#9bcfda 70%,#f5b942 100%) border-box!important}
 .lt-cost__card{box-shadow:var(--glc-shadow-lg)}
+.lt-jobs-card .glc-btn{width:100%;justify-content:center;margin-top:6px}
+.lt-jobs-card__pool{border-top:1px solid #dfe9ed;margin:24px 0 6px!important;padding-top:20px}
+.lt-jobs-card__more{display:inline-flex;align-items:center;min-height:44px;color:#0e5a72;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#open-jobs,#talent-pool{scroll-margin-top:90px}
+#open-jobs{padding-bottom:0}#open-jobs>div{margin-bottom:0!important}
+.cms-html-page:has(>.cms-html-page #open-jobs)>.grid{width:min(1000px,calc(100% - 40px));margin-left:auto;margin-right:auto}
 .lt-face{transition:transform .25s ease,box-shadow .25s ease}
 .lt-face:hover{transform:translateY(-4px);box-shadow:var(--glc-shadow-lg)}
 a[class*="rounded"],button,.glc-btn,.lt-cost__go a,.lt-callback{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease}
