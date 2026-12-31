@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 /* Family WhatsApp updates section (REC-016) — reusable, EN + /zh.
    Marketing-only; feature already live. Claims confirmed 2026-07-02:
    regular updates · photos included · two-way messaging. */
@@ -70,7 +71,7 @@ export default function FamilyUpdates({ lang = 'en' }: { lang?: Lang }) {
             </ul>
           </div>
           <div className="space-y-5">
-            <img src="/images/general/staff-care.jpg" alt={c.imgAlt} className="rounded-2xl shadow-lg w-full" />
+            <img {...photo('/images/general/staff-care.jpg')} alt={c.imgAlt} className="rounded-2xl shadow-lg w-full" />
             <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
               <p className="text-sm text-gray-500">{c.cardLead}</p>
               <a href={c.href} className="mt-3 inline-flex items-center gap-2 bg-gold hover:bg-yellow-500 text-gray-900 font-bold px-6 py-3 rounded-full transition">

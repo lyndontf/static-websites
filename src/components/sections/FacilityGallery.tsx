@@ -1,5 +1,6 @@
 'use client';
 
+import { photo } from '@/lib/small-photo';
 import { useSiteLang } from '@/lib/useSiteLang';
 
 type FacilityImage = { src: string; alt: string };
@@ -42,7 +43,7 @@ export default function FacilityGallery({
               }`}
             >
               <img
-                src={img.src}
+                {...photo(img.src)}
                 alt={img.alt}
                 className={`w-full object-cover hover:scale-105 transition-transform duration-500 ${
                   i === 0 ? 'h-[400px]' : 'h-[190px]'

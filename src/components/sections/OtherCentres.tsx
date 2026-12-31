@@ -1,5 +1,6 @@
 'use client';
 
+import { photo } from '@/lib/small-photo';
 import Link from 'next/link';
 import { useSiteLang } from '@/lib/useSiteLang';
 
@@ -78,7 +79,7 @@ export default function OtherCentres({
               className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md hover:border-primary/20 transition-all group text-center"
             >
               <div className="h-36 overflow-hidden">
-                <img src={c.img} alt={c.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <img {...photo(c.img)} alt={c.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               </div>
               <div className="p-4">
                 <p className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors">

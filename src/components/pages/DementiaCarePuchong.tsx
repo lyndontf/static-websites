@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 import Link from 'next/link';
 import { centres, getOtherCentres } from '@/data/centres';
 import { zhCommon } from '@/data/zhCommon';
@@ -272,7 +273,7 @@ export function DementiaCarePuchongContent({ locale = 'en' }: { locale?: 'en' | 
 
             <div className="relative hidden lg:block">
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
-                <img src={centre.img} alt="Genesis Life Care Centre Puchong — dementia care centre" className="w-full h-[420px] object-cover" />
+                <img {...photo(centre.img)} alt="Genesis Life Care Centre Puchong — dementia care centre" className="w-full h-[420px] object-cover" />
               </div>
               <div className="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-lg px-5 py-3 flex items-center gap-3">
                 <div className="bg-primary/10 rounded-full p-2">
@@ -403,7 +404,7 @@ export function DementiaCarePuchongContent({ locale = 'en' }: { locale?: 'en' | 
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden max-w-4xl mx-auto">
             <div className="grid md:grid-cols-2">
               <div className="h-64 md:h-auto">
-                <img src={centre.img} alt={centre.fullName} className="w-full h-full object-cover" />
+                <img {...photo(centre.img)} alt={centre.fullName} className="w-full h-full object-cover" />
               </div>
               <div className="p-8">
                 <div className="flex items-center gap-2 mb-3">

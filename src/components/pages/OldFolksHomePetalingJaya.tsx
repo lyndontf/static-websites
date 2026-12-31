@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 import Link from 'next/link';
 import QuickEnquiryCard from '@/components/QuickEnquiryCard';
 import TownWhatsAppButton from '@/components/TownWhatsAppButton';
@@ -372,7 +373,7 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
             </div>
             <div>
               <img
-                src="/images/services/common-area-scenic.jpg"
+                {...photo('/images/services/common-area-scenic.jpg')}
                 alt="Common area at our old folks home in Petaling Jaya"
                 className="rounded-2xl shadow-lg w-full object-cover"
                 style={{ maxHeight: '400px' }}
@@ -529,7 +530,7 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
             {otherHomes.map((home) => (
               <Link key={home.slug} href={`/${home.slug}`} className="group bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition-all">
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img src={home.img} loading="lazy" decoding="async" alt={`Old folks home in ${home.name}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img {...photo(home.img)} alt={`Old folks home in ${home.name}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="p-4">
                   <span className="inline-block bg-primary-50 text-primary text-xs font-semibold px-2 py-0.5 rounded-full mb-2"><Bilingual en={home.tag} zh={home.tagZh} /></span>

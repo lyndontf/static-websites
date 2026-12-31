@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 import Link from 'next/link';
 import { zhCommon } from '@/data/zhCommon';
 import Bilingual from '@/components/Bilingual';
@@ -165,9 +166,7 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
                 {/* Image */}
                 <div className="md:w-2/5 aspect-[4/3] md:aspect-auto overflow-hidden bg-[#eaf3f6] flex-shrink-0">
                   <img
-                    src={c.img}
-                    loading="lazy"
-                    decoding="async"
+                    {...photo(c.img)}
                     alt={`Genesis Life Care Centre ${c.name}`}
                     className="w-full h-full object-cover"
                   />

@@ -1,5 +1,6 @@
 'use client';
 
+import { photo } from '@/lib/small-photo';
 import Link from 'next/link';
 import { useSiteLang } from '@/lib/useSiteLang';
 
@@ -47,7 +48,7 @@ export default function GlcHireSection({ lang }: GlcHireSectionProps) {
             </div>
             <div className="hidden md:block h-full">
               <img
-                src="/images/general/staff-care.jpg"
+                {...photo('/images/general/staff-care.jpg')}
                 alt="Genesis Life Care team"
                 className="w-full h-full object-cover"
               />

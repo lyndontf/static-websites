@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 import Link from 'next/link';
 import { centres, getOtherCentres } from '@/data/centres';
 import { zhCommon } from '@/data/zhCommon';
@@ -289,7 +290,7 @@ export function DementiaCareKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
             <div className="relative hidden lg:block">
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
                 <img
-                  src={centre.img}
+                  {...photo(centre.img)}
                   alt="Genesis Life Care Centre Klang — dementia care centre"
                   className="w-full h-[420px] object-cover"
                 />
@@ -455,7 +456,7 @@ export function DementiaCareKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
             <div className="grid md:grid-cols-2">
               <div className="h-64 md:h-auto">
                 <img
-                  src={centre.img}
+                  {...photo(centre.img)}
                   alt={centre.fullName}
                   className="w-full h-full object-cover"
                 />

@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 import { Metadata } from 'next';
 import { transformMaidsBlocks } from '@/lib/maids-blocks';
 import CmsContentPage from '@/components/CmsContentPage';
@@ -314,7 +315,7 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
       <section className="hp-hero relative overflow-hidden">
         {/* Background image */}
         <img
-          src="/images/general/hero-main.jpeg"
+          {...photo('/images/general/hero-main.jpeg')}
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />

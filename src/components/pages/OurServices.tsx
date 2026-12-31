@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 import { Fragment } from 'react';
 import Link from 'next/link';
 import GlcHireSection from '@/components/sections/GlcHireSection';
@@ -292,7 +293,7 @@ export function OurServicesContent({ locale = 'en' }: { locale?: 'en' | 'zh' } =
       <section className="hero-dark relative overflow-hidden">
         {/* Background image */}
         <img
-          src="/images/general/hero-main.jpeg"
+          {...photo('/images/general/hero-main.jpeg')}
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -447,7 +448,7 @@ export function OurServicesContent({ locale = 'en' }: { locale?: 'en' | 'zh' } =
               <div className={i % 2 !== 0 ? 'lg:order-1' : ''}>
                 <div className="rounded-2xl overflow-hidden shadow-xl">
                   <img
-                    src={svc.img}
+                    {...photo(svc.img)}
                     alt={svc.imgAlt}
                     className="w-full h-[350px] object-cover"
                   />
@@ -535,7 +536,7 @@ export function OurServicesContent({ locale = 'en' }: { locale?: 'en' | 'zh' } =
                 className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md hover:border-primary/20 transition-all group text-center"
               >
                 <div className="h-28 overflow-hidden">
-                  <img src={c.img} alt={c.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <img {...photo(c.img)} alt={c.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="p-3">
                   <p className="text-sm font-bold text-gray-900 group-hover:text-primary transition-colors">

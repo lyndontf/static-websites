@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 import Link from 'next/link';
 import { centres, allCentreCards } from '@/data/centres';
 import { zhCommon } from '@/data/zhCommon';
@@ -309,7 +310,7 @@ export function ElderlyCareSelangorContent({ locale = 'en' }: { locale?: 'en' | 
             <div className="relative hidden lg:block">
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
                 <img
-                  src="/images/pj-centre.jpg"
+                  {...photo('/images/pj-centre.jpg')}
                   alt="Genesis Life Care centres across Selangor"
                   className="w-full h-[420px] object-cover"
                 />
@@ -411,7 +412,7 @@ export function ElderlyCareSelangorContent({ locale = 'en' }: { locale?: 'en' | 
               >
                 <div className="h-44 overflow-hidden">
                   <img
-                    src={c.img}
+                    {...photo(c.img)}
                     alt={c.fullName}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />

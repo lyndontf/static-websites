@@ -1,3 +1,4 @@
+import { photo } from '@/lib/small-photo';
 import Link from 'next/link';
 import { centres, getOtherCentres } from '@/data/centres';
 import { zhCommon } from '@/data/zhCommon';
@@ -255,7 +256,7 @@ export function ElderlyCareJohorContent({ locale = 'en' }: { locale?: 'en' | 'zh
             <div className="relative hidden lg:block">
               <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
                 <img
-                  src={nearestCentre.img}
+                  {...photo(nearestCentre.img)}
                   alt="Genesis Life Care Centre Johor Bahru — elderly care in Johor"
                   className="w-full h-[420px] object-cover"
                 />
@@ -395,7 +396,7 @@ export function ElderlyCareJohorContent({ locale = 'en' }: { locale?: 'en' | 'zh
             <div className="grid md:grid-cols-2">
               <div className="h-64 md:h-auto">
                 <img
-                  src={nearestCentre.img}
+                  {...photo(nearestCentre.img)}
                   alt={nearestCentre.fullName}
                   className="w-full h-full object-cover"
                 />
