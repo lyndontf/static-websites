@@ -126,11 +126,11 @@ export default function HeroEnquiryForm({
       ) : (
         <>
           <div className="mb-5">
-            <span className="text-xs font-bold tracking-[.14em] uppercase text-primary mb-3 block">{l.label}</span>
+            <span className="text-xs font-bold tracking-[.14em] uppercase mb-3 block" style={{ color: '#1d7fa3' }}>{l.label}</span>
             <h3 className="text-xl font-extrabold text-gray-900 leading-tight">
               {heading || l.heading}
             </h3>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs mt-1" style={{ color: '#6b7280' }}>
               {subheading || l.subheading}
             </p>
           </div>
@@ -193,7 +193,7 @@ export default function HeroEnquiryForm({
             </button>
           </form>
 
-          <p className="text-center text-[11px] text-gray-400 mt-3">
+          <p className="text-center text-[11px] mt-3" style={{ color: '#9ca3af' }}>
             {l.trust1} · {l.trust2}
           </p>
         </>
