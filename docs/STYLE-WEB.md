@@ -59,6 +59,7 @@ One standard for all care home pages, English and Chinese: 720px high on desktop
 - Phones: logo, language and menu button on one row. Call, WhatsApp and Book a visit are in the bar at the bottom of the screen, also over the open menu, so
   they are not repeated in the menu or the footer.
 - Footer: the row with Book a visit, Call and WhatsApp hides where the page ends with its own "Book a visit" section, and on phones. Lists open and close on phones.
+- Narrow phones (down to 280px) and large text: each button in the bottom bar is as wide as its words plus an equal share of the room left, at least 6px clear at each side. The name in the header gives way before the menu button does. A phone number never breaks over two lines.
 - Tap targets are at least 44px on phones.
 
 ## Side by side
