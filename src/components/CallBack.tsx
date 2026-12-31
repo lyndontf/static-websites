@@ -18,7 +18,7 @@ const t = {
     open: '请我们回电给您', name: '您的姓名', phone: '您的电话号码', send: '请回电给我',
     sending: '发送中…', done: '谢谢您。我们将在24小时内致电给您。',
     missing: '请填写姓名和电话号码。', error: '发送失败，请直接致电我们。',
-    job: '想找工作？', careers: '点此申请', careersHref: '/zh/careers',
+    job: '想找工作？', careers: '点此申请', careersHref: '/careers',
   },
 };
 
