@@ -215,7 +215,7 @@ main{overflow-x:clip}
 .glc-svc-cta__card>div:last-child:not([class*="contact"]),.glc-svc-cta__card__fine{color:#56666e!important}
 .glc-svc-cta__card .glc-eyebrow{color:#0e5a72!important}
 .glc-svc-cta__card :is(p,.glc-contact-card__label,.glc-enquiry__field-label,.glc-enquiry__fine,[class*="label"],[class*="fine"]):not(.glc-eyebrow){color:#56666e!important}
-@media(max-width:900px){.lt-cta,.glc-svc-cta:not([style*="radius"]),.glc-final-cta,.loc-cta,section.hero-dark:not(:has(h1)){background:linear-gradient(172deg,#0b4a5e 0%,#0e5a72 55%,#1f748a 80%,#f5b942 100%)!important}.glc-final-cta__body{padding-bottom:84px!important}}
+@media(max-width:900px){.lt-cta,.glc-svc-cta:not([style*="radius"]),.glc-final-cta,.loc-cta,section.hero-dark:not(:has(h1)){background:linear-gradient(172deg,#0b4a5e 0%,#0e5a72 55%,#1f748a 80%,#f5b942 100%)!important}.glc-final-cta{background:linear-gradient(172deg,#0b4a5e 0%,#0e5a72 60%,#1f748a 90%,#f5b942 101%)!important}.glc-final-cta__body{padding-bottom:84px!important}}
 #open-jobs,#talent-pool{scroll-margin-top:90px}
 #open-jobs{padding-bottom:0}#open-jobs>div{margin-bottom:0!important}
 .cms-html-page:has(>.cms-html-page #open-jobs)>.grid{width:min(1000px,calc(100% - 40px));margin-left:auto;margin-right:auto}
