@@ -9,6 +9,12 @@ export function photoSrcSet(src: string): string | undefined {
   return WIDTHS.map((w) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75 ${w}w`).join(', ');
 }
 
+// Card photos set as style="background-image:url('/images/…')": one copy that is sharp on a phone and in a desktop card.
+export function smallerCardPhotos(html: string): string {
+  return html.replace(/(background-image:\s*url\()(['"]?)(\/images\/[^'")]+)\2\)/gi, (m, open: string, q: string, src: string) =>
+    RESIZABLE.test(src) ? `${open}${q}/_next/image?url=${encodeURIComponent(src)}&amp;w=828&amp;q=75${q})` : m);
+}
+
 // Not sizes="auto": browsers then give a picture without a set height a 150px placeholder height, which changes the page.
 export const PHOTO_SIZES = '(max-width: 767px) 100vw, 50vw';
 

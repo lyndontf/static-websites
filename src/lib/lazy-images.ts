@@ -6,8 +6,8 @@ import { photoSrcSet, PHOTO_SIZES } from './small-photo';
 // (which is nearly always the hero picture: it keeps loading eagerly and is marked fetchpriority="high" so the
 // browser fetches it first), and never touches a tag that already says how it wants to load.
 
-// Pictures from /images/ also get smaller copies to choose from (small-photo.ts), and an old banner picture (class …__bg, hidden on the
-// care home site: the banner photo is now a CSS background) is made lazy so a hidden one is never downloaded.
+// Pictures from /images/ also get smaller copies to choose from (small-photo.ts), and the care home site's old banner
+// picture (glc-hero__bg / glc-svc-hero__bg, hidden by LOOK_CSS: the banner photo is a CSS background now) is not downloaded.
 
 // One <img ...> tag: attributes are name, name=value, name="value" or name='value', so a ">" inside a quoted
 // value (alt="a > b") does not end the tag early.
@@ -20,14 +20,14 @@ function smaller(attrs: string): string {
   return set ? ` sizes="${PHOTO_SIZES}" srcset="${set.replace(/&/g, '&amp;')}"${attrs}` : attrs;
 }
 
-const HIDDEN_BANNER = /\sclass="[^"]*hero__bg\b/i;
+const HIDDEN_BANNER = /\sclass="[^"]*\bglc-(?:svc-)?hero__bg\b/i;
 
 export function lazyLoadImages(html: string, eager = 1): string {
   let seen = 0;
   return html.replace(IMG_TAG, (tag, raw: string, slash: string) => {
-    if (HIDDEN_BANNER.test(raw) && !/\sloading\s*=/i.test(raw)) {
+    if (HIDDEN_BANNER.test(raw)) {
       seen += 1;
-      return `<img${raw} loading="lazy" decoding="async"${slash ? ' /' : ''}>`;
+      return `<img${raw.replace(/\ssrc\s*=/i, ' data-src=')}${slash ? ' /' : ''}>`;
     }
     const attrs = smaller(raw);
     const plain = attrs === raw ? tag : `<img${attrs}${slash ? ' /' : ''}>`;
