@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import CallBack from '@/components/CallBack';
 import { CENTRES } from '@/components/QuickEnquiryCard';
 import { lazyLoadImages } from '@/lib/lazy-images';
 import { dropGoogleSora } from '@/lib/self-hosted-fonts';
@@ -18,6 +20,9 @@ import { useSitePathname } from '@/lib/useSitePathname';
 export default function CmsHtmlRenderer({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = useSitePathname();
+  // Where the call-back row goes in a CMS enquiry card, and the centre picked there.
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [picked, setPicked] = useState<string>();
 
   useEffect(() => {
     const container = ref.current;
@@ -37,11 +42,25 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
       });
     }
 
+    function addCallBackSlot() {
+      const whatsapp = container?.querySelector('#glc-cc-whatsapp');
+      if (!container || !whatsapp) return;
+      let el = container.querySelector<HTMLElement>('.lt-cb-slot');
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'lt-cb-slot';
+        whatsapp.after(el);
+      }
+      setSlot(el);
+      setPicked(container.querySelector<HTMLSelectElement>('#glc-enquiry-centre')?.value);
+    }
+
     // The enquiry card in CMS pages: picking a centre changes the Call and WhatsApp rows.
     function pickCentre(e: Event) {
       const select = e.target as HTMLSelectElement;
       if (select.id !== 'glc-enquiry-centre') return;
       const centre = CENTRES.find((c) => c.name === select.value);
+      setPicked(centre?.name);
       if (!centre) return;
       container!.querySelector('#glc-cc-call')?.setAttribute('href', `tel:+${centre.wa}`);
       container!.querySelector('#glc-cc-whatsapp')?.setAttribute('href', `https://wa.me/${centre.wa}`);
@@ -53,13 +72,14 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
     container.addEventListener('change', pickCentre);
 
     runScripts();
+    addCallBackSlot();
 
     // If a hydration mismatch fires elsewhere on the page, React "repairs" this
     // subtree by wholesale-replacing its innerHTML with the original (unexecuted)
     // server HTML — silently killing every listener the scripts above attached.
     // Since the effect's [html] dependency never changes, it won't re-fire on its
     // own, so watch the subtree directly and re-run against any fresh script tags.
-    const observer = new MutationObserver(() => runScripts());
+    const observer = new MutationObserver(() => { runScripts(); addCallBackSlot(); });
     observer.observe(container, { childList: true, subtree: true });
 
     return () => {
@@ -68,12 +88,21 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
     };
   }, [html]);
 
+  // One object per page: a new one on each render would rewrite the HTML and wipe the call-back row.
+  const markup = useMemo(() => ({ __html: dropGoogleSora(lazyLoadImages(addHeroReview(html, pathname))) }), [html, pathname]);
+
   return (
-    <div
-      ref={ref}
-      className="cms-html-page"
-      suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: dropGoogleSora(lazyLoadImages(addHeroReview(html, pathname))) }}
-    />
+    <>
+      <div
+        ref={ref}
+        className="cms-html-page"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={markup}
+      />
+      {slot && createPortal(
+        <CallBack lang={pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />,
+        slot,
+      )}
+    </>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import CallBack from '@/components/CallBack';
 
 export const CENTRES = [
   { name: 'Klang', phone: '+6012 321 0457', phoneCTA: '+6012-321-0457', wa: '60123210457' },
@@ -148,6 +149,7 @@ export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', l
           </div>
         </a>}
       </div>
+      <div className="-mt-5 mb-5"><CallBack lang={lang} centre={centre.name} /></div>
 
       {!compact && <Link
         href={l.contactLink}
