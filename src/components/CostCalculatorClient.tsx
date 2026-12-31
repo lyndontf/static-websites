@@ -21,6 +21,7 @@ const T = {
     perDay: '/ day', yourEstimate: 'Your monthly estimate', item: 'Item', price: 'Price', sst: 'SST', total: 'Total', priceRow: 'Price', sstRow: 'SST', totalRow: 'Total per month',
     pickRoom: 'Choose a centre and a room type to see your estimate.', loading: 'Working out your estimate…', unavailable: 'The estimate is not available right now. Please call us and we will help.',
     note: 'Indicative estimate only, based on 30 days a month. Final pricing is confirmed after assessment.',
+    sstNote: 'Estimate only. SST rules for elderly care change on 1 January 2027, so the SST you pay may differ. Your written quote will show the exact amount.',
     callTitle: 'Want us to call you about this estimate?', name: 'Your name', phone: 'Mobile number', email: 'Email',
     send: 'Call me', sending: 'Sending…', sent: 'Thank you. Our team will call you soon about this estimate.', failed: 'We could not send that. Please try again or call us.',
     privacy: 'We use your details only to contact you about this enquiry.', need: 'Please fill in your name, mobile number and email.',
@@ -36,6 +37,7 @@ const T = {
     perDay: '/ 天', yourEstimate: '您的每月费用估算', item: '项目', price: '价格', sst: '服务税 (SST)', total: '合计', priceRow: '费用', sstRow: '服务税 (SST)', totalRow: '每月合计',
     pickRoom: '请选择护理中心和房型，即可查看估算。', loading: '正在计算…', unavailable: '暂时无法提供估算，请致电我们，我们乐意协助。',
     note: '此为参考估算，以每月 30 天计算，最终价格以评估后确认为准。',
+    sstNote: '仅为估算。安老护理的服务税 (SST) 规定将于 2027 年 1 月 1 日起变动，您实际需缴的服务税可能有所不同，确切金额以书面报价为准。',
     callTitle: '希望我们就此估算联系您？', name: '您的姓名', phone: '手机号码', email: '电邮',
     send: '请致电给我', sending: '提交中…', sent: '谢谢，我们的团队会尽快就此估算联系您。', failed: '提交失败，请重试或直接致电我们。',
     privacy: '我们只会使用您的资料来回复此查询。', need: '请填写姓名、手机号码和电邮。',
@@ -205,6 +207,7 @@ export default function CostCalculatorClient() {
                   <div className="flex justify-between font-extrabold text-lg pt-2 border-t border-[#e4eaed]"><span>{t.totalRow}</span><span>{formatRM(quote.total)}</span></div>
                 </div>
                 <p className={`mt-3 text-xs ${MUTED}`}>{t.note}</p>
+                <p className={`mt-2 text-xs font-semibold text-[#173039]`}>{t.sstNote}</p>
               </>
             )}
           </div>
