@@ -5,61 +5,23 @@ import { useState } from 'react';
 import { useSitePathname } from '@/lib/useSitePathname';
 import { MenuItem, SiteSettings } from '@/lib/supabase';
 import { useLangToggle } from '@/lib/useSiteLang';
+import { BOOK, LABELS } from '@/lib/nav';
+import { MENU_CSS, isOn } from '@/lib/centre-menu';
 
 interface HeaderProps {
   settings: SiteSettings | null;
   menuItems: MenuItem[];
 }
 
-// Nav-label translations for the language toggle shown in the mockups' own
-// header. Scoped to the nav itself (not full-page translation) since these
-// shared-chrome pages don't carry per-page translation dictionaries. Exported
-// so Footer.tsx (which repeats the same Locations/For Families items, plus
-// its own Services list and section chrome) can reuse the same dictionary
-// instead of maintaining a second, easily-diverging copy.
-export const ZH_LABELS: Record<string, string> = {
-  Home: '首页',
-  Locations: '分院',
-  'For Families': '家属专区',
-  'Petaling Jaya': '八打灵再也',
-  Klang: '巴生',
-  Kajang: '加影',
-  Puchong: '蒲种',
-  'Johor Bahru': '新山',
-  'New Locations — Register Interest': '新分院 — 登记兴趣',
-  'Admissions & Eligibility': '入住与资格',
-  'Referrals & Partnerships': '转介与合作',
-  'Fees & Care Packages': '收费与配套',
-  'Nursing Home Cost Guide': '养老院收费指南',
-  'Home Care vs. Nursing Home Cost': '居家护理与养老院费用比较',
-  'Family Care App': '家属关怀应用',
-  Reviews: '评价',
-  'Book a Free Visit': '预约参观',
-  Call: '致电',
-  // Footer-only labels
-  Services: '服务',
-  Contact: '联系方式',
-  'About Us': '关于我们',
-  'Our Story': '我们的故事',
-  'For Investors': '投资者关系',
-  'Privacy Policy': '隐私政策',
-  'Terms of Service': '服务条款',
-  'Dementia & Memory Care': '痴呆症与记忆护理',
-  'Stroke Rehabilitation': '中风康复',
-  'Palliative Care': '缓和医疗',
-  'Post-Operative Care': '术后护理',
-  'Respite Care': '喘息护理',
-  'Elderly Day Care': '老年人日间护理',
-  'Complex Care': '复杂护理',
-  'Home Care': '居家护理',
-  'Clinical & Allied Health': '临床与专职医疗服务',
-  'AI-Assisted Care': 'AI辅助护理',
-};
-
 export function tr(label: string, lang: 'en' | 'zh'): string {
-  if (lang === 'en') return label;
-  return ZH_LABELS[label] || label;
+  return lang === 'zh' ? LABELS[label]?.zh || label : label;
 }
+
+const Chevron = () => (
+  <svg className="lt-menu__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M19 9l-7 7-7-7" />
+  </svg>
+);
 
 export default function Header({ settings, menuItems }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -72,11 +34,6 @@ export default function Header({ settings, menuItems }: HeaderProps) {
   const pathname = useSitePathname();
 
   const toggleLang = () => toggleLangTo(lang === 'en' ? 'zh' : 'en');
-
-  const isActive = (url: string) => {
-    if (url === '/') return pathname === '/';
-    return pathname === url || pathname.startsWith(url + '/');
-  };
 
   const phone = settings?.contact_phone || '+6019-325 0457';
   const phoneHref = `tel:${phone.replace(/[^+\d]/g, '')}`;
@@ -98,11 +55,12 @@ export default function Header({ settings, menuItems }: HeaderProps) {
   );
 
   return (
-    <header id="site-header" className="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-bloom-line">
+    <header id="site-header" className="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-bloom-line">
+      <style dangerouslySetInnerHTML={{ __html: MENU_CSS }} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 sm:h-24 gap-6">
           {/* Logo / Site Name */}
-          <Link href="/" className="flex items-center gap-2.5 flex-shrink-0">
+          <Link href="/" className="lt-menu-logo flex items-center gap-2.5 flex-shrink-0">
             {settings?.logo_url ? (
               <img
                 src={settings.logo_url}
@@ -129,105 +87,57 @@ export default function Header({ settings, menuItems }: HeaderProps) {
             )}
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1 ml-auto">
-            {menuItems.map((item, i) => (
-              <div key={i} className="relative group">
-                <Link
-                  href={item.url}
-                  className={`inline-flex items-center gap-1 px-3 py-2 text-[15px] font-semibold rounded-md transition-colors ${
-                    isActive(item.url)
-                      ? 'text-bloom-700 underline underline-offset-4 decoration-2'
-                      : 'text-bloom-slate hover:text-bloom-700 hover:bg-bloom-50'
-                  }`}
-                >
+          <nav className="lt-menu" aria-label="Main">
+            {menuItems.map((item) => (
+              <div key={item.label} className="lt-menu__item">
+                <Link href={item.url} className={isOn(item, pathname) ? 'is-on' : undefined}>
                   {tr(item.label, lang)}
-                  {item.children && item.children.length > 0 && (
-                    <svg className="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  )}
+                  {item.children && <Chevron />}
                 </Link>
-                {item.children && item.children.length > 0 && (
-                  <div className="absolute left-0 top-full pt-1 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
-                    <div className="bg-white rounded-xl shadow-[0_20px_44px_-20px_rgba(20,64,90,0.35)] border border-bloom-line p-1.5">
-                      {item.children.map((child, j) => (
-                        <Link
-                          key={j}
-                          href={child.url}
-                          className="block px-3 py-2.5 text-sm font-medium text-bloom-slate rounded-lg hover:text-bloom-700 hover:bg-bloom-50"
-                        >
-                          {tr(child.label, lang)}
-                        </Link>
-                      ))}
-                    </div>
+                {item.children && (
+                  <div className="lt-menu__drop">
+                    {item.children.map((child) => (
+                      <Link key={child.label} href={child.url}>{tr(child.label, lang)}</Link>
+                    ))}
                   </div>
                 )}
               </div>
             ))}
-            <LangToggle className="ml-2" />
+            <LangToggle />
+            <Link href={BOOK.url} className="lt-menu__book">{tr(BOOK.label, lang)}</Link>
           </nav>
 
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 text-bloom-slate hover:text-bloom-700"
-            aria-label="Toggle menu"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {mobileOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
-
-        {/* Mobile Nav */}
-        {mobileOpen && (
-          <div className="md:hidden border-t border-bloom-line py-3">
-            {menuItems.map((item, i) => (
-              <div key={i}>
-                <Link
-                  href={item.url}
-                  className={`block px-3 py-2.5 text-sm font-semibold rounded-md ${
-                    isActive(item.url)
-                      ? 'text-bloom-700 underline underline-offset-4'
-                      : 'text-bloom-slate hover:text-bloom-700 hover:bg-bloom-50'
-                  }`}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {tr(item.label, lang)}
-                </Link>
-                {item.children?.map((child, j) => (
-                  <Link
-                    key={j}
-                    href={child.url}
-                    className="block pl-8 pr-3 py-2 text-sm text-bloom-muted hover:text-bloom-700 hover:bg-bloom-50 rounded-md"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {tr(child.label, lang)}
-                  </Link>
-                ))}
-              </div>
-            ))}
-            <div className="flex flex-col gap-2 mt-3 pt-3 border-t border-bloom-line">
-              <LangToggle className="mx-3 justify-center" />
-              <a href={phoneHref} className="px-3 py-2 text-sm font-bold text-bloom-700">
-                {tr('Call', lang)} {phone}
-              </a>
-              <Link
-                href="/booking"
-                className="inline-flex items-center justify-center rounded-full bg-bloom-700 text-white text-sm font-bold px-6 py-3 mx-3"
-                onClick={() => setMobileOpen(false)}
-              >
-                {tr('Book a Free Visit', lang)}
-              </Link>
-            </div>
+          <div className="lt-menu-phone">
+            <Link href={BOOK.url} className="lt-menu__book">{tr(BOOK.label, lang)}</Link>
+            <button type="button" onClick={() => setMobileOpen(!mobileOpen)} className="lt-menu__burger" aria-label="Menu" aria-expanded={mobileOpen}>
+              <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d={mobileOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 7h16M4 12h16M4 17h16'} />
+              </svg>
+            </button>
           </div>
-        )}
+        </div>
       </div>
+
+      {mobileOpen && (
+        // Any link closes the menu, also one that only moves down the same page.
+        <div className="lt-menu-list is-open" onClick={(e) => (e.target as HTMLElement).closest('a') && setMobileOpen(false)}>
+          {menuItems.map((item) =>
+            item.children ? (
+              <details key={item.label}>
+                <summary>{tr(item.label, lang)}<Chevron /></summary>
+                {item.children.map((child) => (
+                  <Link key={child.label} href={child.url}>{tr(child.label, lang)}</Link>
+                ))}
+              </details>
+            ) : (
+              <Link key={item.label} href={item.url}>{tr(item.label, lang)}</Link>
+            ),
+          )}
+          <a href={phoneHref}>{tr('Call', lang)} {phone}</a>
+          <Link href={BOOK.url} className="lt-menu__book">{tr(BOOK.label, lang)}</Link>
+          <LangToggle className="justify-center" />
+        </div>
+      )}
     </header>
   );
 }

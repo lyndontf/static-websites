@@ -16,8 +16,12 @@ export default function Footer({ settings, privacyHref = '/legal/privacy-policy'
   const lang = useSiteLang();
   const social = settings?.social_links || {};
   const hasSocial = ['facebook', 'instagram', 'youtube', 'tiktok', 'xiaohongshu', 'linkedin'].some((k) => social[k]);
-  const locations = centreNavEN.find((item) => item.label === 'Locations')?.children || [];
-  const forFamilies = centreNavEN.find((item) => item.label === 'For Families')?.children || [];
+  const locations = centreNavEN.find((item) => item.label === 'Locations')?.children?.filter((c) => c.url !== '/our-locations') || [];
+  // Fees is a tab of its own in the menu; the footer keeps it with the family pages.
+  const forFamilies = [
+    ...(centreNavEN.find((item) => item.label === 'For Families')?.children || []),
+    { label: 'Fees & Care Packages', url: '/pricing', type: 'page' as const },
+  ];
 
   return (
     <footer className="bg-bloom-700 text-[#e4f1f4]">
