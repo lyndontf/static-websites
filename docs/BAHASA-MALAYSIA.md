@@ -1,6 +1,6 @@
 # Bahasa Malaysia pages (genesiscare.com.my)
 
-BM pages live at `/ms` (homepage) and `/ms/<slug>` (centre pages). English stays at the plain address.
+BM pages live at `/ms` (homepage) and `/ms/<slug>` for the five centre pages (Klang, Kajang, Petaling Jaya, Puchong, Johor Bahru).
 
 ## How it works
 - The English CMS page stays the only source. `translateToMs` (src/lib/ms-translate.ts) swaps its text, `alt`/`title`/`placeholder`/`aria-label`, the page's own scripts and its internal links, using the dictionaries in src/data/ms/strings.ts (keyed by the exact English text). It runs on the server, so search engines read Malay.
@@ -18,7 +18,7 @@ BM pages live at `/ms` (homepage) and `/ms/<slug>` (centre pages). English stays
 3. Wording is checked by a Malay-speaking staff member before go-live.
 
 ## Rules
-- Do not write that all five centres are JKM registered: only Klang and Kajang are; the others are pending.
+- Do not write that all five centres are JKM registered: only Klang and Kajang are. The PJ, Puchong and Johor Bahru pages say the application is pending (src/data/ms/strings-centres.ts).
 - Reply promise: within 2 hours, 9 am to 6 pm; otherwise the next morning.
 
 ## Known gaps

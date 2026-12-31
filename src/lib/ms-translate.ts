@@ -6,9 +6,10 @@
 // the distance button); the EN / 中文 button, which on a BM page becomes three links. Everything else is left alone.
 
 import { COMMON, HOME, KLANG, PATTERNS } from '@/data/ms/strings';
+import { KAJANG, PJ, PUCHONG, JB } from '@/data/ms/strings-centres';
 import { MS_PAGE_SLUGS, fromMsPath, toMsPath } from '@/lib/ms-urls';
 
-const PAGE_STRINGS: Record<string, Record<string, string>> = { home: HOME, 'nursing-home-in-klang': KLANG };
+const PAGE_STRINGS: Record<string, Record<string, string>> = { home: HOME, 'nursing-home-in-klang': KLANG, 'nursing-home-kajang': KAJANG, 'nursing-home-in-petaling-jaya': PJ, 'nursing-home-in-puchong': PUCHONG, 'nursing-home-in-johor-bahru': JB };
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', middot: '·', copy: '©' };
 export function decodeEntities(s: string): string {
@@ -54,8 +55,40 @@ const WA_MESSAGES: Record<string, string[]> = {
     'Pusat Klang kami berdaftar dengan JKM dan kami ahli AGECOPE. Mahu tahu lebih lanjut?',
     'Kes mendesak selalunya boleh diterima masuk dalam tempoh 24–48 jam.',
   ],
+  'nursing-home-kajang': [
+    'Hai, ini pasukan Genesis Life Care Centre Kajang.',
+    'Adakah anda ingin menjadualkan lawatan tanpa komitmen?',
+    'Tahukah anda doktor kami mengadakan konsultasi mingguan di setiap pusat?',
+    'Yuran bermula RM2,500 sebulan — harga telus, tiada caj tersembunyi.',
+    'Pusat Kajang kami berdaftar dengan JKM dan kami ahli AGECOPE. Mahu tahu lebih lanjut?',
+    'Kes mendesak selalunya boleh diterima masuk dalam tempoh 24–48 jam.',
+  ],
+  'nursing-home-in-petaling-jaya': [
+    'Hai, ini pasukan Genesis Life Care Centre Petaling Jaya.',
+    'Adakah anda ingin menjadualkan lawatan tanpa komitmen?',
+    'Tahukah anda doktor kami mengadakan konsultasi mingguan di setiap pusat?',
+    'Yuran bermula RM2,500 sebulan — harga telus, tiada caj tersembunyi.',
+    'Kami ahli AGECOPE; pusat Klang dan Kajang berdaftar dengan JKM, dan permohonan bagi pusat lain sedang diproses. Mahu tahu lebih lanjut?',
+    'Kes mendesak selalunya boleh diterima masuk dalam tempoh 24–48 jam.',
+  ],
+  'nursing-home-in-puchong': [
+    'Hai, ini pasukan Genesis Life Care Centre Puchong.',
+    'Adakah anda ingin menjadualkan lawatan tanpa komitmen?',
+    'Tahukah anda doktor kami mengadakan konsultasi mingguan di setiap pusat?',
+    'Yuran bermula RM2,500 sebulan — harga telus, tiada caj tersembunyi.',
+    'Kami ahli AGECOPE; pusat Klang dan Kajang berdaftar dengan JKM, dan permohonan bagi pusat lain sedang diproses. Mahu tahu lebih lanjut?',
+    'Kes mendesak selalunya boleh diterima masuk dalam tempoh 24–48 jam.',
+  ],
+  'nursing-home-in-johor-bahru': [
+    'Hai, ini pasukan Genesis Life Care Centre Johor Bahru.',
+    'Adakah anda ingin menjadualkan lawatan tanpa komitmen?',
+    'Tahukah anda doktor kami mengadakan konsultasi mingguan di setiap pusat?',
+    'Yuran bermula RM2,500 sebulan — harga telus, tiada caj tersembunyi.',
+    'Kami ahli AGECOPE; pusat Klang dan Kajang berdaftar dengan JKM, dan permohonan bagi pusat lain sedang diproses. Mahu tahu lebih lanjut?',
+    'Kes mendesak selalunya boleh diterima masuk dalam tempoh 24–48 jam.',
+  ],
 };
-const WA_NAME: Record<string, string> = { home: 'Pasukan Genesis Life Care', 'nursing-home-in-klang': 'Genesis Life Care Centre Klang' };
+const WA_NAME: Record<string, string> = { home: 'Pasukan Genesis Life Care', 'nursing-home-in-klang': 'Genesis Life Care Centre Klang', 'nursing-home-kajang': 'Genesis Life Care Centre Kajang', 'nursing-home-in-petaling-jaya': 'Genesis Life Care Centre Petaling Jaya', 'nursing-home-in-puchong': 'Genesis Life Care Centre Puchong', 'nursing-home-in-johor-bahru': 'Genesis Life Care Centre Johor Bahru' };
 
 /** [English word as the script writes it, BM]. Applied to every script on the page; each is a whole quoted word or phrase. */
 const SCRIPT_WORDS: [string, string][] = [

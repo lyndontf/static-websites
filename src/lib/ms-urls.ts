@@ -6,7 +6,7 @@
 // site param lets the root layout write <html lang="ms">.
 
 /** CMS slugs that have a BM page. "home" is /ms. Add a slug here only when its text is in src/data/ms/strings.ts. */
-export const MS_PAGE_SLUGS: readonly string[] = ['home', 'nursing-home-in-klang'];
+export const MS_PAGE_SLUGS: readonly string[] = ['home', 'nursing-home-in-klang', 'nursing-home-kajang', 'nursing-home-in-petaling-jaya', 'nursing-home-in-puchong', 'nursing-home-in-johor-bahru'];
 
 /**
  * Whether the BM pages exist for visitors. NOT live yet (LT, 31 Dec 2026: nothing goes live until LT says yes): they work on Vercel
