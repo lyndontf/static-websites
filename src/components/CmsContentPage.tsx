@@ -24,11 +24,9 @@ export default function CmsContentPage({ page, plainHero = false }: { page: any;
   }) || [];
 
   const heroTitle = heroHeading?.content || heroHeading?.text || page.title;
-  const heroSubtitle =
-    page.meta_description ||
-    heroParagraph?.content ||
-    heroParagraph?.text ||
-    '';
+  // Paragraph blocks may carry <strong> and the like; the banner prints plain text.
+  const plain = (t: unknown) => String(t || '').replace(/<[^>]+>/g, '');
+  const heroSubtitle = plain(page.meta_description || heroParagraph?.content || heroParagraph?.text);
 
   const heroLabel = page.title;
 
@@ -41,7 +39,7 @@ export default function CmsContentPage({ page, plainHero = false }: { page: any;
     return true;
   }) || null;
   const heroTitleZh = heroHeadingZh?.content || heroHeadingZh?.text || null;
-  const heroSubtitleZh = heroParagraphZh?.content || heroParagraphZh?.text || '';
+  const heroSubtitleZh = plain(heroParagraphZh?.content || heroParagraphZh?.text);
 
   return (
     <article>

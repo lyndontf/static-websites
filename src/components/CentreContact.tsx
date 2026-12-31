@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import { whatsAppForPath, centreForPath, defaultWhatsAppMessage } from '@/lib/centre-whatsapp';
 import { pageWhatsAppCode, withCampaignRef } from '@/lib/attribution';
-import { CENTRE_CSS, HOME_CSS } from '@/components/centreStyles';
+import { CENTRE_CSS, HOME_CSS, LOOK_CSS } from '@/components/centreStyles';
+import { heroPhotoCss } from '@/lib/hero-photo';
 
 // Care home site only: the Call / WhatsApp bar on phones, and a "care or a job?" question before WhatsApp.
 //
@@ -77,7 +78,7 @@ export default function CentreContact({ pathname }: { pathname: string }) {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: pathname === '/' ? CENTRE_CSS + HOME_CSS : CENTRE_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: CENTRE_CSS + LOOK_CSS + heroPhotoCss(pathname) + (pathname === '/' ? HOME_CSS : '') }} />
       {waHref && (
         <div id="lt-contact-bar">
           <a className="call" href={`tel:+${digits}`}>{t.call}</a>

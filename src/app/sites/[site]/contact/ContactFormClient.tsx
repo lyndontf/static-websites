@@ -127,6 +127,7 @@ export default function ContactFormClient() {
   return (
     <div className="py-10 sm:py-16 bg-[#edf1f3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="lt-hero lt-bleed">
         <div className="max-w-2xl mx-auto text-center mb-12">
           <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[.14em] uppercase text-[#2c88a2] mb-3">
             <span className="w-5 h-0.5 bg-[#2c88a2] rounded" />
@@ -137,6 +138,7 @@ export default function ContactFormClient() {
           <p className="text-lg text-[#5b6b73]">
             {l.subtitle}
           </p>
+        </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">

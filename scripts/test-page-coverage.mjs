@@ -25,6 +25,13 @@ for (const [path, e] of Object.entries(cover.banner)) {
   if (!cover.reviews[e.review]) problems.push(`${path}: unknown review "${e.review}"`);
 }
 
+// Every listed page has a hero background photo, and the file is there. The Chinese twin uses the same one.
+for (const path of [...Object.keys(cover.banner), ...Object.keys(cover.none)]) {
+  const file = cover.photos[path] || Object.entries(cover.photoPrefixes).find(([x]) => path.startsWith(x))?.[1];
+  if (!file) problems.push(`${path}: no hero photo in page-coverage.json`);
+  else if (!fs.existsSync(`public/images/${file}`)) problems.push(`${path}: hero photo ${file} is missing`);
+}
+
 if (process.argv.includes('--live')) {
   const base = 'https://genesiscare.com.my';
   const get = (url) => fetch(url, { headers: { 'user-agent': 'page-coverage-check' } });
@@ -34,6 +41,7 @@ if (process.argv.includes('--live')) {
   for (const p of paths) {
     const en = p.replace(/^\/zh(?=\/|$)/, '') || '/';
     if (!listed(en)) problems.push(`${p}: on the sitemap, not listed in page-coverage.json`);
+    else if (!cover.photos[en] && !Object.keys(cover.photoPrefixes).some((x) => en.startsWith(x))) problems.push(`${p}: no hero photo`);
   }
   let skipped = 0;
   for (const path of Object.keys(cover.banner)) {
