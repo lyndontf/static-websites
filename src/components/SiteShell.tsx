@@ -17,6 +17,8 @@ import { centreForPath } from '@/lib/centre-whatsapp';
 interface SiteShellProps {
   siteSlug: string;
   settings: SiteSettings | null;
+  /** All centres' Google rating together, for the footer. */
+  rating: { rating: string; reviews: number };
   /** Slugs of centre pages that carry their own header/footer (see lib/full-html.ts). */
   fullHtmlSlugs: string[];
   /** next/font class names for the centre site, whose font depends on the page. */
@@ -35,6 +37,7 @@ interface SiteShellProps {
 export default function SiteShell({
   siteSlug,
   settings,
+  rating,
   fullHtmlSlugs,
   fontBloom,
   fontBase,
@@ -70,10 +73,9 @@ export default function SiteShell({
         {maidsHeader}
         <LayoutWrapper
           isCmsSite={isCmsSite}
-          isFullHtmlPage={isFullHtmlPage}
           // Agency-branded pages render their own GLC Hire footer: suppress the site footer so visitors
           // don't see two stacked footers.
-          footer={isAgencyPage ? <></> : <Footer settings={settings} privacyHref={PRIVACY_PATH[siteSlug]} />}
+          footer={isAgencyPage ? <></> : <Footer settings={settings} privacyHref={PRIVACY_PATH[siteSlug]} rating={rating} />}
         >
           {children}
         </LayoutWrapper>

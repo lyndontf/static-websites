@@ -59,19 +59,41 @@ export const centreNavEN: MenuItem[] = [
 /** The gold button at the end of the menu. */
 export const BOOK = { label: 'Book a visit', url: '/booking' };
 
-// The Bloom footer lists every service — matches genesis-life-care-site/index.html's
-// footer "Services" column exactly.
-export const centreFooterServices: MenuItem[] = [
-  { label: 'Dementia & Memory Care', url: '/dementia-care', type: 'page' },
-  { label: 'Stroke Rehabilitation', url: '/stroke-rehabilitation-centre', type: 'page' },
-  { label: 'Palliative Care', url: '/palliative-care-malaysia', type: 'page' },
-  { label: 'Post-Operative Care', url: '/post-op-care-malaysia', type: 'page' },
-  { label: 'Respite Care', url: '/respite-care-in-malaysia', type: 'page' },
-  { label: 'Elderly Day Care', url: '/elderly-day-care', type: 'page' },
-  { label: 'Complex Care', url: '/complex-care', type: 'page' },
-  { label: 'Home Care', url: '/home-care', type: 'page' },
-  { label: 'Clinical & Allied Health', url: '/clinical-services', type: 'page' },
-  { label: 'AI-Assisted Care', url: '/ai-powered-care', type: 'page' },
+const items = (label: string) => centreNavEN.find((i) => i.label === label)?.children || [];
+
+// The footer: the menu's own lists, plus pages the menu leaves out. Search engines follow these links, so a page is moved to
+// `more` rather than dropped.
+export const centreFooter: { label: string; items: MenuItem[]; more?: MenuItem[] }[] = [
+  {
+    label: 'Our Care',
+    items: items('Our Care'),
+    more: [
+      { label: 'Complex Care', url: '/complex-care', type: 'page' },
+      { label: 'Clinical & Allied Health', url: '/clinical-services', type: 'page' },
+      { label: 'AI-Assisted Care', url: '/ai-powered-care', type: 'page' },
+    ],
+  },
+  { label: 'Our Centres', items: items('Locations') },
+  {
+    label: 'For Families',
+    items: [{ label: 'Fees & Care Packages', url: '/pricing', type: 'page' }, ...items('For Families').filter((i) => i.url !== '/referrals'), { label: 'Blog', url: '/blog', type: 'page' }],
+  },
+  {
+    label: 'About Us',
+    items: [
+      { label: 'About Genesis', url: '/about-us', type: 'page' },
+      { label: 'Our Team', url: '/our-team', type: 'page' },
+      { label: 'Careers', url: '/careers', type: 'page' },
+      { label: 'Contact', url: '/contact', type: 'page' },
+    ],
+    more: [
+      { label: 'Our Story', url: '/our-story', type: 'page' },
+      { label: 'Gallery', url: '/our-gallery', type: 'page' },
+      { label: 'Our Ecosystem', url: '/our-ecosystem', type: 'page' },
+      { label: 'Referrals & Partnerships', url: '/referrals', type: 'page' },
+      { label: 'For Investors', url: '/for-investors', type: 'page' },
+    ],
+  },
 ];
 
 // Every menu and footer label in the other languages. `ms` (Malay) is filled in with the /ms pages; until then English shows.
@@ -121,4 +143,19 @@ export const LABELS: Record<string, { zh: string; ms?: string }> = {
   'Home Care': { zh: '居家护理' },
   'Clinical & Allied Health': { zh: '临床与专职医疗服务' },
   'AI-Assisted Care': { zh: 'AI辅助护理' },
+  'Our Centres': { zh: '我们的中心' },
+  'More': { zh: '更多' },
+  'Come and see a centre': { zh: '欢迎前来参观' },
+  'WhatsApp us': { zh: 'WhatsApp联系我们' },
+  'Nursing home and senior care across Klang Valley and Johor Bahru.': { zh: '巴生谷与新山的养老院及长者护理服务。' },
+  'All rights reserved.': { zh: '版权所有。' },
+  'Our care records, medication and finance run on': { zh: '我们的护理记录、用药与财务均使用' },
+  'Life Care Systems nursing home software': { zh: 'Life Care Systems 养老院管理软件' },
+  'About Genesis': { zh: '关于 Genesis' },
+  'Our Team': { zh: '我们的团队' },
+  'Careers': { zh: '招聘' },
+  'Gallery': { zh: '照片集' },
+  'Blog': { zh: '博客' },
+  'Our Ecosystem': { zh: '我们的生态圈' },
+  'For better care': { zh: '为了更好的护理' },
 };

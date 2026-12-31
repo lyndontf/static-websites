@@ -47,3 +47,16 @@ One standard for all care home pages, English and Chinese: 720px high on desktop
 - `src/data/team.ts`: who leads each centre. It is the only list; update it when someone joins or leaves. Photos are 400px
   square in `public/images/team/`; without one the card shows initials.
 - No countdowns, "only 2 left" or similar unless the number is true and kept up to date.
+
+## Header, menu and footer (centre site)
+
+- One header, one footer on every page. The lists and every label (English, Chinese, a slot for Malay) are in `src/lib/nav.ts`. The look is `MENU_CSS` in
+  `src/lib/centre-menu.ts` (header) and part 11 of `centreStyles.ts` (footer). Coded pages use `Header.tsx`; pages from the CMS have their own header swapped and
+  their own footer dropped by `addCentreMenu`. Never edit a header or footer inside a CMS page.
+- Header: 76px, 60px once scrolled (phones 62 and 54), white, slightly see-through with blur when scrolled. "Book a visit" is the only gold button. The current
+  section has a gold line under it.
+- Language: a globe and a list (`src/lib/lang-switch.ts`). It lands on the same page in the other language.
+- Phones: logo, language and menu button on one row. Call, WhatsApp and Book a visit are in the bar at the bottom of the screen, also over the open menu, so
+  they are not repeated in the menu or the footer.
+- Footer: the row with Book a visit, Call and WhatsApp hides where the page ends with its own "Book a visit" section, and on phones. Lists open and close on phones.
+- Tap targets are at least 44px on phones.
