@@ -5,7 +5,7 @@ import { submitContactForm } from '@/lib/supabase';
 import { GuardFields, useFormGuard } from '@/lib/formGuard';
 import { useSiteLang } from '@/lib/useSiteLang';
 import {
-  centreSlugFor, formatRM, getCostCentres, getCostOptions, getCostQuote, quoteSummary, shortCentreName,
+  centreSlugFor, formatRM, getCostCentres, getCostOptions, getCostQuote, getElderlySstEnabled, quoteSummary, shortCentreName,
   type CostCentre, type CostOption, type CostOptions, type CostPick, type CostQuote,
 } from '@/lib/costCalculator';
 
@@ -22,6 +22,9 @@ const T = {
     pickRoom: 'Choose a centre and a room type to see your estimate.', loading: 'Working out your estimate…', unavailable: 'The estimate is not available right now. Please call us and we will help.',
     note: 'Indicative estimate only, based on 30 days a month. Final pricing is confirmed after assessment.',
     sstNote: 'Estimate only. SST rules for elderly care change on 1 January 2027, so the SST you pay may differ. Your written quote will show the exact amount.',
+    age: 'Is the resident 60 years old or older?', age60Yes: 'Yes, 60 or older', age60No: 'No, under 60',
+    sstNone: 'No SST is charged on care fees up to RM 8,000 a month for a resident aged 60 or older at a centre registered under the Care Centres Act 1993 or the Private Aged Healthcare Facilities and Services Act 2018.',
+    sstSix: 'SST of 6% applies to the care fees of a resident aged 60 or older, as worked out above. Your written quote will show the exact amount.',
     callTitle: 'Want us to call you about this estimate?', name: 'Your name', phone: 'Mobile number', email: 'Email',
     send: 'Call me', sending: 'Sending…', sent: 'Thank you. Our team will call you soon about this estimate.', failed: 'We could not send that. Please try again or call us.',
     privacy: 'We use your details only to contact you about this enquiry.', need: 'Please fill in your name, mobile number and email.',
@@ -38,6 +41,9 @@ const T = {
     pickRoom: '请选择护理中心和房型，即可查看估算。', loading: '正在计算…', unavailable: '暂时无法提供估算，请致电我们，我们乐意协助。',
     note: '此为参考估算，以每月 30 天计算，最终价格以评估后确认为准。',
     sstNote: '仅为估算。安老护理的服务税 (SST) 规定将于 2027 年 1 月 1 日起变动，您实际需缴的服务税可能有所不同，确切金额以书面报价为准。',
+    age: '入住者是否年满 60 岁？', age60Yes: '是，60 岁或以上', age60No: '否，未满 60 岁',
+    sstNone: '年满 60 岁的入住者，若入住的中心已按《1993 年护理中心法令》或《2018 年私人老年医疗设施及服务法令》注册，每月 RM 8,000 以内的护理费无需缴付服务税。',
+    sstSix: '年满 60 岁的入住者，护理费须缴付 6% 服务税，已按上表计算。确切金额以书面报价为准。',
     callTitle: '希望我们就此估算联系您？', name: '您的姓名', phone: '手机号码', email: '电邮',
     send: '请致电给我', sending: '提交中…', sent: '谢谢，我们的团队会尽快就此估算联系您。', failed: '提交失败，请重试或直接致电我们。',
     privacy: '我们只会使用您的资料来回复此查询。', need: '请填写姓名、手机号码和电邮。',
@@ -63,6 +69,9 @@ export default function CostCalculatorClient() {
   const [pick, setPick] = useState<Partial<Record<Cat, string>>>({});
   const [sessions, setSessions] = useState<Record<(typeof SESSIONS)[number], string>>({ doctor: '', dietician: '', activity: '', physio: '' });
   const [short, setShort] = useState(false);
+  // The 2027 elderly care SST rule: asked only once the switch is on (public_elderly_sst_info); null = not answered, priced as under 60.
+  const [askAge, setAskAge] = useState(false);
+  const [age60, setAge60] = useState<boolean | null>(null);
   const [quote, setQuote] = useState<CostQuote | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -71,7 +80,7 @@ export default function CostCalculatorClient() {
   const seq = useRef(0);
   const guard = useFormGuard();
 
-  useEffect(() => { getCostCentres().then(setCentres); }, []);
+  useEffect(() => { getCostCentres().then(setCentres); getElderlySstEnabled().then(setAskAge); }, []);
 
   useEffect(() => {
     setOpts(null); setPick({}); setQuote(null);
@@ -84,8 +93,9 @@ export default function CostCalculatorClient() {
     for (const c of CATS) if (pick[c]) p[c] = pick[c];
     for (const s of SESSIONS) { const n = Number(sessions[s]); if (n > 0) p[`${s}_n` as 'doctor_n'] = Math.min(60, n); }
     if (short) p.stay = 'short';
+    if (askAge && age60 === true) p.age60 = true;
     return p;
-  }, [pick, sessions, short]);
+  }, [pick, sessions, short, askAge, age60]);
 
   useEffect(() => {
     if (!centreId || !request.room) { setQuote(null); setFailed(false); return; }
@@ -160,6 +170,15 @@ export default function CostCalculatorClient() {
                   <label><input type="radio" checked={short} onChange={() => setShort(true)} /> {t.short}</label>
                 </div>
               </div>
+              {askAge && (
+                <div>
+                  <label className={LABEL}>{t.age}</label>
+                  <div className="flex gap-5 text-sm text-[#173039]">
+                    <label><input type="radio" name="age60" checked={age60 === true} onChange={() => setAge60(true)} /> {t.age60Yes}</label>
+                    <label><input type="radio" name="age60" checked={age60 === false} onChange={() => setAge60(false)} /> {t.age60No}</label>
+                  </div>
+                </div>
+              )}
               {CATS.map(selectFor)}
               <div>
                 <label className={LABEL}>{t.sessions}</label>
@@ -207,7 +226,9 @@ export default function CostCalculatorClient() {
                   <div className="flex justify-between font-extrabold text-lg pt-2 border-t border-[#e4eaed]"><span>{t.totalRow}</span><span>{formatRM(quote.total)}</span></div>
                 </div>
                 <p className={`mt-3 text-xs ${MUTED}`}>{t.note}</p>
-                <p className={`mt-2 text-xs font-semibold text-[#173039]`}>{t.sstNote}</p>
+                <p className={`mt-2 text-xs font-semibold text-[#173039]`}>
+                  {quote.elderly?.applied ? (quote.sst === 0 ? t.sstNone : t.sstSix) : t.sstNote}
+                </p>
               </>
             )}
           </div>
