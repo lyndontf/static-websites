@@ -3,6 +3,7 @@ import Link from 'next/link';
 import QuickEnquiryCard from '@/components/QuickEnquiryCard';
 import TownWhatsAppButton from '@/components/TownWhatsAppButton';
 import HeroReview from '@/components/HeroReview';
+import { ClearCosts, TeamFaces, UrgentBar } from '@/components/DecisionBlocks';
 import Bilingual from '@/components/Bilingual';
 import { zhCommon } from '@/data/zhCommon';
 import { GOOGLE_RATINGS } from '@/data/centres';
@@ -259,6 +260,8 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd.localBusiness) }}
       />
 
+      <UrgentBar path="/old-folks-home-in-klang" />
+
       {/* ── HERO ──────────────────────────────────────────────────────── */}
       <section className="hero-dark relative bg-[linear-gradient(120deg,#0e5a72_0%,#2c88a2_100%)] overflow-hidden">
         <div
@@ -336,6 +339,8 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
           </div>
         </div>
       </section>
+
+      <ClearCosts path="/old-folks-home-in-klang" />
 
       {/* ── WHY CHOOSE US ─────────────────────────────────────────────── */}
       <section className="py-16 sm:py-20">
@@ -507,6 +512,8 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
           </div>
         </div>
       </section>
+
+      <TeamFaces path="/old-folks-home-in-klang" />
 
       {/* ── FAQS ──────────────────────────────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-[#f4f8fb]">

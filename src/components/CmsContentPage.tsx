@@ -1,5 +1,6 @@
 import BilingualHero from '@/components/BilingualHero';
 import ContentRenderer from '@/components/ContentRenderer';
+import { UrgentBar } from '@/components/DecisionBlocks';
 
 // Renders a CMS page's hero + body, deriving both the English and (optional)
 // Chinese variant from the same `page` row — `content_zh` holds the zh blocks
@@ -46,6 +47,7 @@ export default function CmsContentPage({ page, plainHero = false }: { page: any;
       <style dangerouslySetInnerHTML={{ __html: `
         .cms-hero h1, .cms-hero p, .cms-hero span, .cms-hero div { color: #ffffff !important; }
       ` }} />
+      {page.slug === 'nursing-home-in-kuala-lumpur' && <UrgentBar path="/nursing-home-in-kuala-lumpur" />}
       {/* ─── HERO ─── */}
       <section
         className="cms-hero relative bg-gradient-to-br from-primary-800 via-primary to-secondary overflow-hidden"

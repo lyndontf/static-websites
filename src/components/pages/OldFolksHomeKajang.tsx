@@ -3,6 +3,7 @@ import Link from 'next/link';
 import QuickEnquiryCard from '@/components/QuickEnquiryCard';
 import TownWhatsAppButton from '@/components/TownWhatsAppButton';
 import HeroReview from '@/components/HeroReview';
+import { ClearCosts, TeamFaces, UrgentBar } from '@/components/DecisionBlocks';
 import Bilingual from '@/components/Bilingual';
 import { zhCommon } from '@/data/zhCommon';
 import { GOOGLE_RATINGS } from '@/data/centres';
@@ -254,6 +255,8 @@ export function OldFolksHomeKajangContent({ locale = 'en' }: { locale?: 'en' | '
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd.localBusiness) }}
       />
 
+      <UrgentBar path="/old-folks-home-in-kajang" />
+
       {/* ── HERO ──────────────────────────────────────────────────────── */}
       <section className="hero-dark relative bg-[linear-gradient(120deg,#0e5a72_0%,#2c88a2_100%)] overflow-hidden">
         <div
@@ -331,6 +334,8 @@ export function OldFolksHomeKajangContent({ locale = 'en' }: { locale?: 'en' | '
           </div>
         </div>
       </section>
+
+      <ClearCosts path="/old-folks-home-in-kajang" />
 
       {/* ── WHY CHOOSE US ─────────────────────────────────────────────── */}
       <section className="py-16 sm:py-20">
@@ -501,6 +506,8 @@ export function OldFolksHomeKajangContent({ locale = 'en' }: { locale?: 'en' | '
           </div>
         </div>
       </section>
+
+      <TeamFaces path="/old-folks-home-in-kajang" />
 
       {/* ── FAQS ──────────────────────────────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-[#f4f8fb]">

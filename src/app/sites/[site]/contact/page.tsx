@@ -6,6 +6,7 @@ import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import ContactFormClient from './ContactFormClient';
 import CentreContactDirectory from '@/components/CentreContactDirectory';
 import MaidsContent, { generateMetadata as maidsMetadata } from '../[...slugPath]/page';
+import { UrgentBar } from '@/components/DecisionBlocks';
 
 export const revalidate = 60;
 
@@ -47,6 +48,7 @@ export default async function ContactPage({ params }: { params: Promise<SitePara
   // Otherwise the default contact form, followed by the five centres and what happens after you get in touch
   return (
     <>
+      <UrgentBar path="/contact" />
       <ContactFormClient />
       <CentreContactDirectory />
     </>

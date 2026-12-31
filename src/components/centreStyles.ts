@@ -35,8 +35,59 @@ export const CENTRE_CSS = `
 /* breathing room above the calculator when it follows a shaded section */
 section[style*="background"]+#cost-calculator{padding-top:56px!important}
 /* new blocks */
-.lt-urgent{background:var(--glc-grad-deep);color:#fff;text-align:center;padding:12px 16px;font:600 15px/1.4 var(--glc-font)}
-.lt-urgent a{color:#fff;font-weight:800;text-decoration:underline;margin:0 6px;white-space:nowrap}
+.lt-urgent{background:var(--glc-grad-deep);color:#fff;text-align:center;padding:10px 16px;font:500 15px/1.5 var(--glc-font);border-bottom:2px solid #f5b942}
+.lt-urgent b{font-weight:800}
+.lt-urgent a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin:0 8px;white-space:nowrap}
+.lt-urgent small{font-size:13px;opacity:.9}
+/* costs and what happens next (lib/decision-blocks.ts), people (lib/team-faces.ts) */
+.lt-cost{max-width:1200px;margin:0 auto;padding:48px 24px;font-family:var(--glc-font);scroll-margin-top:90px}
+.lt-cost__card{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:20px;border-radius:24px;padding:28px}
+.lt-cost h2{font-size:28px;line-height:1.2;font-weight:800;color:var(--glc-ink);margin:10px 0 8px}
+.lt-cost p{color:var(--glc-slate);font-size:16px;line-height:1.55;margin:0 0 16px}
+.lt-cost .lt-cost__price{font-size:20px;font-weight:800;color:#0e5a72;margin:0 0 8px}
+.lt-cost__go{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.lt-cost__go a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.lt-cost__main{background:var(--glc-grad-gold);color:#173039!important;box-shadow:0 10px 22px -12px rgba(200,140,20,.8)}
+.lt-cost__more{border:2px solid #2c88a2;color:#0e5a72!important;background:#fff}
+.lt-cost .lt-cost__fine{font-size:13px;margin:0;color:var(--glc-muted)}
+.lt-cost__box{background:#f2f8fa;border-radius:18px;padding:20px 22px}
+.lt-cost__box.is-extra{background:#fdf6e7}
+.lt-cost__box h3{font-size:17px;font-weight:800;color:var(--glc-ink);margin:0 0 12px}
+.lt-cost__box ul{list-style:none;margin:0;padding:0}
+.lt-cost__box li{position:relative;padding-left:28px;margin:0 0 10px;font-size:15px;line-height:1.45;color:var(--glc-slate)}
+.lt-cost__box li::before{content:"\\2713";position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:#2c88a2;color:#fff;font:700 12px/19px var(--glc-font);text-align:center}
+.lt-cost__box.is-extra li::before{content:"+";background:#b97a0a}
+.lt-next{font-family:var(--glc-font);margin-top:18px;padding-top:16px;border-top:1px solid var(--glc-line);text-align:left}
+.lt-next__title{font-size:14px;font-weight:800;color:var(--glc-ink);margin-bottom:10px}
+.lt-next ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
+.lt-next li{counter-increment:s;position:relative;padding-left:36px;min-height:26px;font-size:14px;line-height:1.4}
+.lt-next li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--glc-grad-gold);color:#173039;font:800 13px/26px var(--glc-font);text-align:center}
+.lt-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1d7fa3}
+.lt-next li b{display:block}
+.lt-next__title,.lt-next li b,.hero-dark .hp-enquiry .lt-next :is(.lt-next__title,b){color:var(--glc-ink)!important}
+.lt-next li span,.hero-dark .hp-enquiry .lt-next li span{color:var(--glc-slate)!important}
+section:has(>div>form)>.lt-next,section>.lt-next{border:0;margin-top:24px;padding:22px 24px;border-radius:20px;background:#fff;box-shadow:var(--glc-shadow-md)}
+section>.lt-next ol{grid-template-columns:repeat(3,1fr);gap:20px}
+section>.lt-next li{font-size:15px}
+.hp-enquiry .lt-next{margin:0 0 16px}
+.lt-team{padding:64px 24px;font-family:var(--glc-font)}
+.lt-team__head{text-align:center;max-width:620px;margin:0 auto 32px}
+.lt-team__head h2{font-size:32px;line-height:1.2;font-weight:800;color:var(--glc-ink);margin:10px 0}
+.lt-team__head p{font-size:16px;color:var(--glc-slate);margin:0}
+.lt-faces{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:1100px;margin:0 auto}
+.lt-face{flex:0 1 250px;text-align:center;border-radius:20px;padding:26px 18px;box-shadow:var(--glc-shadow-md)}
+.lt-face img,.lt-face__initials{width:112px;height:112px;border-radius:50%;object-fit:cover;margin:0 auto 14px;display:block;border:4px solid #fff;box-shadow:0 0 0 2px #f5b942}
+.lt-face__initials{background:var(--glc-grad-deep);color:#fff;font:800 34px/104px var(--glc-font)}
+.lt-face h3{font-size:17px;font-weight:800;color:var(--glc-ink);margin:0 0 4px}
+.lt-face p{font-size:14px;font-weight:600;color:#1d7fa3;margin:0}
+.lt-faces.has-text>.glc-loc-team-card{flex:0 1 250px}
+@media (max-width:900px){.lt-cost__card{grid-template-columns:1fr;padding:22px 18px}.lt-cost{padding:32px 16px}.lt-cost h2{font-size:24px}.lt-cost__go a{flex:1 1 100%}
+ section>.lt-next ol{grid-template-columns:1fr;gap:12px}
+ .lt-urgent small{display:block}.lt-team{padding:44px 16px}.lt-team__head h2{font-size:25px}
+ .lt-faces{flex-direction:column;gap:12px}.lt-face,.lt-faces.has-text>.glc-loc-team-card{flex:none;width:100%}
+ .lt-face{display:grid;grid-template-columns:72px 1fr;column-gap:16px;text-align:left;padding:16px;align-items:center}
+ .lt-face img,.lt-face__initials{grid-row:1/3;width:72px;height:72px;margin:0;border-width:3px}.lt-face__initials{font-size:22px;line-height:66px;text-align:center}
+ .lt-face h3{align-self:end}.lt-face p{align-self:start}}
 .lt-quotes{max-width:1200px;margin:0 auto;padding:44px 24px 8px;font-family:var(--glc-font)}
 .lt-quotes h2{font-size:26px;font-weight:800;color:var(--glc-ink);margin:0 0 6px;letter-spacing:-.02em;text-align:center}
 .lt-quotes .sub{text-align:center;color:var(--glc-muted);margin:0 0 22px;font-size:14px}
@@ -70,6 +121,7 @@ section[style*="background"]+#cost-calculator{padding-top:56px!important}
 // The look layer: rhythm, depth, headings, icons, photos and motion for every page (docs/STYLE-WEB.md, "Look").
 export const LOOK_CSS = `
 :root{
+ --glc-font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--glc-ink:#173039;--glc-slate:#33424a;--glc-muted:#7a8a92;--glc-line:#e4eaed;--glc-blue-050:#eaf3f6;
  --lt-card:linear-gradient(180deg,#fff 0%,#f9fcfd 100%);
  --lt-edge:#dfecf0;
  --lt-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 48V30c240 20 480 20 720-2s480-26 720-6v26z'/%3E%3C/svg%3E");
@@ -116,9 +168,23 @@ section div[class*="overflow-hidden"][class*="rounded-"]>img,.glc-loc-card img,.
 section div[class*="overflow-hidden"][class*="rounded-"]:hover>img,.glc-loc-card:hover img,.glc-blog-card:hover img{transform:scale(1.045)}
 /* 7. motion: content rises into place as it is reached; off for anyone who prefers less motion */
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
- .glc-sec-head,.glc-card,.glc-svc-feature,.glc-step,.glc-content-step,.glc-content-tier,.glc-loc-team-card,.glc-svc-loc-card,.lt-quote,.glc-svc-2col>*,section [class*="grid"]>[class*="rounded-"]{animation:lt-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ .glc-sec-head,.glc-card,.glc-svc-feature,.glc-step,.glc-content-step,.glc-content-tier,.glc-loc-team-card,.glc-svc-loc-card,.lt-quote,.lt-cost__box,.lt-face,.lt-team__head,.glc-service-card,.glc-svc-2col>*,section:not(:has(h1)) .text-center>h2,section:not(:has(h1)) h2+p,section [class*="grid"]>[class*="rounded-"]{animation:lt-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
  @keyframes lt-rise{from{opacity:.25;translate:0 26px}to{opacity:1;translate:0 0}}
 }}
+/* 9. bolder: tinted bands that fade in and out of white, gold edges on the cards that matter, answers to a touch */
+section.glc-section[style*="background"]:not([style*="#fff"]),section.bg-gray-50,.lt-team,section[class*="bg-[#f4f8fb]"],section[class*="bg-[#edf1f3]"]{
+ background-image:radial-gradient(700px 340px at 96% 18%,rgba(245,185,66,.17),transparent 65%),radial-gradient(760px 420px at 0% 82%,rgba(63,160,186,.20),transparent 65%),var(--glc-texture),linear-gradient(180deg,#fff 0%,#e3f0f4 22%,#dcecf1 78%,#fff 100%)!important;background-size:auto,auto,160px 160px,auto!important}
+.lt-cost__card,.lt-face,.lt-quote,.glc-enquiry,.hp-enquiry{border:2px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f5b942 0%,#fbe3ab 38%,#9bcfda 70%,#f5b942 100%) border-box!important}
+.lt-cost__card{box-shadow:var(--glc-shadow-lg)}
+.lt-face{transition:transform .25s ease,box-shadow .25s ease}
+.lt-face:hover{transform:translateY(-4px);box-shadow:var(--glc-shadow-lg)}
+a[class*="rounded"],button,.glc-btn,.lt-cost__go a,.lt-callback{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease}
+.lt-cost__go a:hover,.glc-btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:no-preference){
+ a[class*="rounded"]:active,button:active,.glc-btn:active,.lt-cost__go a:active,.lt-callback:active{transform:scale(.96)}
+ :is(.glc-card,.glc-service-card,.glc-svc-feature,.glc-loc-card,.glc-blog-card,.lt-face,.lt-quote):active{transform:scale(.985)}
+ section div[class*="overflow-hidden"][class*="rounded-"]:active>img{transform:scale(1.06)}
+}
 /* 8. one top banner for every page: same height and padding, a photo (lib/hero-photo.ts) under one teal wash, and the wave */
 section:has(h1),.lt-hero{position:relative;overflow:hidden;box-sizing:border-box;min-height:720px;align-content:center;
  padding-top:40px!important;padding-bottom:48px!important;color:#fff;

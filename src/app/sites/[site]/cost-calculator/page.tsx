@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import CostCalculatorClient from '@/components/CostCalculatorClient';
 import CostCalculatorGuide from '@/components/CostCalculatorGuide';
+import { UrgentBar } from '@/components/DecisionBlocks';
 
 export const metadata: Metadata = {
   // Canonical + reciprocal hreflang: the Chinese twin already points back at this page.
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 export default function CostCalculatorPage() {
   return (
     <div className="min-h-screen bg-[#edf1f3]">
+      <UrgentBar path="/cost-calculator" />
       <CostCalculatorClient />
       {/* English page only: how the estimate is built and the published starting fees (from /pricing). */}
       <CostCalculatorGuide />

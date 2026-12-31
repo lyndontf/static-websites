@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import BookingFormClient from '@/components/BookingFormClient';
 import Bilingual from '@/components/Bilingual';
+import { NextSteps, UrgentBar } from '@/components/DecisionBlocks';
 
 export const metadata: Metadata = {
   title: "Book a Visit",
@@ -26,6 +27,7 @@ export default function BookingPage() {
   return (
     <div className="min-h-screen bg-[#edf1f3]">
       {/* Hero banner */}
+      <UrgentBar path="/booking" />
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0e5a72] to-[#2c88a2] py-14 sm:py-20">
         <div
           className="absolute inset-0 opacity-[0.06]"
@@ -55,6 +57,7 @@ export default function BookingPage() {
       {/* Booking form */}
       <section className="max-w-3xl mx-auto px-4 -mt-10 sm:-mt-12 pb-16 relative z-10">
         <BookingFormClient />
+        <NextSteps />
       </section>
 
       {/* Trust bar */}

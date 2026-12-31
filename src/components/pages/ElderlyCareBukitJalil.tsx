@@ -8,6 +8,7 @@ import Testimonials from '@/components/sections/Testimonials';
 import LocationContact from '@/components/sections/LocationContact';
 import OtherCentres from '@/components/sections/OtherCentres';
 import HeroReview from '@/components/HeroReview';
+import { ClearCosts, TeamFaces, UrgentBar } from '@/components/DecisionBlocks';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
 
@@ -197,6 +198,8 @@ export function ElderlyCareBukitJalilContent({ locale = 'en' }: { locale?: 'en' 
         .hero-dark .text-gold { color: #FAB515 !important; }
       ` }} />
 
+      <UrgentBar path="/elderly-care-in-bukit-jalil" />
+
       {/* ── HERO ──────────────────────────────────────────────────────── */}
       <section className="hero-dark relative bg-[linear-gradient(120deg,#0e5a72_0%,#2c88a2_100%)] overflow-hidden">
         <div
@@ -289,6 +292,8 @@ export function ElderlyCareBukitJalilContent({ locale = 'en' }: { locale?: 'en' 
       </div>
 
       <AtAGlance highlights={centre.highlights} />
+
+      <ClearCosts path="/elderly-care-in-bukit-jalil" withSteps />
 
       {/* ── ABOUT ELDERLY CARE IN BUKIT JALIL ──────────────────────────── */}
       <section className="py-16 sm:py-20">
@@ -447,6 +452,8 @@ export function ElderlyCareBukitJalilContent({ locale = 'en' }: { locale?: 'en' 
       </section>
 
       <LocationContact centre={centre} />
+
+      <TeamFaces path="/elderly-care-in-bukit-jalil" />
 
       {/* ── FAQ ────────────────────────────────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-gray-50">

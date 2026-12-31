@@ -4,6 +4,7 @@ import { zhCommon } from '@/data/zhCommon';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
 import { OurLocationsGuide } from '@/components/pages/OurLocationsGuide';
+import { UrgentBar } from '@/components/DecisionBlocks';
 
 const centres = [
   {
@@ -126,6 +127,7 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
   return (
     <>
       {/* ─── HERO ─── */}
+      <UrgentBar path="/our-locations" />
       <section className="loc-hero relative bg-gradient-to-br from-[#0e5a72] to-[#2c88a2] text-white py-16 sm:py-24">
         <div
           className="absolute inset-0 opacity-[0.06]"
