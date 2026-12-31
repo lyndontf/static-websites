@@ -23,6 +23,50 @@ const TEXT = {
 /** Visitors from the countries middleware.ts flags see no phone numbers or WhatsApp links (see the layout). */
 const contactBlocked = () => document.cookie.split('; ').some((c) => c.startsWith('glc-contact-blocked=1'));
 
+/**
+ * Facts such as "500+" and "4.6" count up once as they are reached. The real text is in the page all along and is put back
+ * exactly, so search engines, screen readers and a visitor who prefers less motion see the plain number. Years, "24/7",
+ * ranges and numbers under 3 stay still.
+ */
+function countUp() {
+  const touch = () => {}; // lets iPhones show the pressed look of buttons and cards
+  document.addEventListener('touchstart', touch, { passive: true });
+  const stop = () => document.removeEventListener('touchstart', touch);
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return stop;
+  const frames = new Map<Element, { id: number; end: () => void }>();
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      seen.unobserve(target);
+      const node = target.firstChild as Text;
+      const full = node.data;
+      const m = /^(\s*(?:RM\s?)?)(\d[\d,]*(?:\.\d+)?)(\D*)$/.exec(full);
+      const goal = m ? Number(m[2].replace(/,/g, '')) : 0;
+      if (!m || goal < 3 || (goal >= 1900 && goal <= 2100 && !m[2].includes(','))) continue;
+      const places = m[2].split('.')[1]?.length ?? 0;
+      const from = performance.now();
+      const run = { id: 0, end: () => { node.data = full; } };
+      const step = (now: number) => {
+        const t = Math.min(1, (now - from) / 900);
+        if (t === 1) { run.end(); frames.delete(target); return; }
+        const v = goal * (1 - (1 - t) ** 3);
+        node.data = m[1] + v.toLocaleString('en-US', { minimumFractionDigits: places, maximumFractionDigits: places, useGrouping: m[2].includes(',') }) + m[3];
+        run.id = requestAnimationFrame(step);
+      };
+      frames.set(target, run);
+      run.id = requestAnimationFrame(step);
+    }
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.glc-stats__num,.glc-stats b,section.bg-gray-50 p[class*="font-extrabold"][class*="text-primary"]').forEach((el) => {
+    if (el.childNodes.length === 1 && el.firstChild?.nodeType === Node.TEXT_NODE) seen.observe(el);
+  });
+  return () => {
+    stop();
+    seen.disconnect();
+    frames.forEach((r) => { cancelAnimationFrame(r.id); r.end(); });
+  };
+}
+
 export default function CentreContact({ pathname }: { pathname: string }) {
   const [lang, setLang] = useState<'en' | 'zh'>(pathname === '/zh' || pathname.startsWith('/zh/') ? 'zh' : 'en');
   const [waHref, setWaHref] = useState<string | null>(null);
@@ -73,6 +117,8 @@ export default function CentreContact({ pathname }: { pathname: string }) {
       window.open = open;
     };
   }, []);
+
+  useEffect(() => countUp(), [pathname]);
 
   const button = 'flex items-center justify-center min-h-[52px] mt-2.5 rounded-xl font-bold text-base no-underline';
 

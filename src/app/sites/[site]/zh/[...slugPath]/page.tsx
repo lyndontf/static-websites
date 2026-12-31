@@ -8,6 +8,7 @@ import ContactFormClient from '../../contact/ContactFormClient';
 import CentreContactDirectory from '@/components/CentreContactDirectory';
 import { hasContentZhUrls, isCentreZhCmsSlug, parseSiteParam } from '@/lib/zh-urls';
 import { ContentZhPage, contentZhMetadata, zhSlugFromSegments } from '@/lib/content-zh-page';
+import { UrgentBar } from '@/components/DecisionBlocks';
 
 // Real, crawlable /zh/<slug> URLs for CMS-driven centre pages (e.g.
 // old-folks-home-in-klang, old-folks-home-in-puchong) — these are NOT the
@@ -153,6 +154,7 @@ export default async function ZhDynamicPage({ params }: PageProps) {
   if (isCentreContact(site, slugPath)) {
     return (
       <>
+        <UrgentBar path="/contact" />
         <ContactFormClient />
         <CentreContactDirectory />
       </>

@@ -8,6 +8,7 @@ import Testimonials from '@/components/sections/Testimonials';
 import LocationContact from '@/components/sections/LocationContact';
 import OtherCentres from '@/components/sections/OtherCentres';
 import HeroReview from '@/components/HeroReview';
+import { ClearCosts, TeamFaces, UrgentBar } from '@/components/DecisionBlocks';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
 
@@ -239,6 +240,8 @@ export function DementiaCareKajangContent({ locale = 'en' }: { locale?: 'en' | '
         .hero-dark .text-gold { color: #FAB515 !important; }
       ` }} />
 
+      <UrgentBar path="/dementia-care-in-kajang" />
+
       {/* ── HERO ──────────────────────────────────────────────────────── */}
       <section className="hero-dark relative bg-[linear-gradient(120deg,#0e5a72_0%,#2c88a2_100%)] overflow-hidden">
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '28px 28px' }} />
@@ -302,6 +305,8 @@ export function DementiaCareKajangContent({ locale = 'en' }: { locale?: 'en' | '
       </div>
 
       <AtAGlance highlights={centreData.highlights} />
+
+      <ClearCosts path="/dementia-care-in-kajang" withSteps />
 
       {/* ── ABOUT DEMENTIA CARE ──────────────────────────────────────── */}
       <section className="py-16 sm:py-20">
@@ -440,6 +445,8 @@ export function DementiaCareKajangContent({ locale = 'en' }: { locale?: 'en' | '
       </section>
 
       <LocationContact centre={centreData} />
+
+      <TeamFaces path="/dementia-care-in-kajang" />
 
       {/* ── FAQ ────────────────────────────────────────────────────────── */}
       <section className="py-16 sm:py-20">

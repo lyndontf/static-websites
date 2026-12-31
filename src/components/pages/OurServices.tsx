@@ -7,6 +7,7 @@ import FinalCtaSection from '@/components/sections/FinalCtaSection';
 import { zhCommon } from '@/data/zhCommon';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
+import { UrgentBar } from '@/components/DecisionBlocks';
 
 /* ─── Services data ──────────────────────────────────────────────────── */
 
@@ -290,6 +291,7 @@ export function OurServicesContent({ locale = 'en' }: { locale?: 'en' | 'zh' } =
       ` }} />
 
       {/* ── HERO ──────────────────────────────────────────────────────── */}
+      <UrgentBar path="/our-services" />
       <section className="hero-dark relative overflow-hidden">
         {/* Background image */}
         <img

@@ -8,6 +8,7 @@ import Testimonials from '@/components/sections/Testimonials';
 import LocationContact from '@/components/sections/LocationContact';
 import OtherCentres from '@/components/sections/OtherCentres';
 import HeroReview from '@/components/HeroReview';
+import { ClearCosts, TeamFaces, UrgentBar } from '@/components/DecisionBlocks';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
 
@@ -237,6 +238,8 @@ export function StrokeRehabilitationPuchongContent({ locale = 'en' }: { locale?:
         .hero-dark .text-gold { color: #FAB515 !important; }
       ` }} />
 
+      <UrgentBar path="/stroke-rehabilitation-in-puchong" />
+
       {/* ── HERO ──────────────────────────────────────────────────────── */}
       <section className="hero-dark relative bg-[linear-gradient(120deg,#0e5a72_0%,#2c88a2_100%)] overflow-hidden">
         <div
@@ -328,6 +331,8 @@ export function StrokeRehabilitationPuchongContent({ locale = 'en' }: { locale?:
       </div>
 
       <AtAGlance highlights={sharedCentre.highlights} />
+
+      <ClearCosts path="/stroke-rehabilitation-in-puchong" withSteps />
 
       {/* ── ABOUT STROKE REHABILITATION ─────────────────────────────── */}
       <section className="py-16 sm:py-20">
@@ -524,6 +529,8 @@ export function StrokeRehabilitationPuchongContent({ locale = 'en' }: { locale?:
       </section>
 
       <LocationContact centre={sharedCentre} />
+
+      <TeamFaces path="/stroke-rehabilitation-in-puchong" />
 
       {/* ── FAQ ────────────────────────────────────────────────────────── */}
       <section className="py-16 sm:py-20">

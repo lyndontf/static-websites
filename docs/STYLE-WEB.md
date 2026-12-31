@@ -20,8 +20,22 @@ Colours, shadows, gradients and texture for the care home site. The tokens are C
 6. Photos: 20px corners, deep shadow, slow zoom on hover.
 7. Content rises into place on scroll, only where the browser supports it and motion is not reduced.
 
+8. Bolder accents: tinted sections fade in and out of white with a teal and a gold glow; the enquiry card, cost card, quotes
+   and team cards have a gold-to-teal edge. Keep that edge for these cards only, so they stand out.
+9. Buttons, cards and photos press in slightly when touched. Fact numbers count up once (`countUp` in `CentreContact.tsx`).
+   Both are off for visitors who prefer less motion. No other movement: many readers are older or on slow phones.
+
 New pages use the existing class patterns so they pick this up without their own CSS.
 
 ### Top banner (every page)
 
 One standard for all care home pages, English and Chinese: 720px high on desktop and 520px on phones (taller only when the content needs it), a photo under one teal wash, and the wave. Legal notices, blog posts and job adverts use a shorter version. The photo of each page is in `src/data/page-coverage.json` (`photos`); a new page needs one, and `scripts/test-page-coverage.mjs` fails without it. The Chinese page uses the same photo. No photos of recognisable residents without consent on record.
+
+### Blocks that help a family decide
+
+- `src/lib/decision-blocks.ts`: the "Need a place this week?" line above the banner, the cost card (included and billed
+  separately), and "What happens next" in the enquiry card. CMS pages get them in `CmsHtmlRenderer`, pages written in code use
+  `components/DecisionBlocks.tsx`. The words must match `/pricing` and `/admissions`.
+- `src/data/team.ts`: who leads each centre. It is the only list; update it when someone joins or leaves. Photos are 400px
+  square in `public/images/team/`; without one the card shows initials.
+- No countdowns, "only 2 left" or similar unless the number is true and kept up to date.
