@@ -127,6 +127,12 @@ ok('attribution module sets no cookie and calls nothing but the visit-code save'
   ok('...same code and no second save on the next link', A.withCampaignRef('Other (Ref: GKJG2610-WB)').includes(m?.[1] ?? '?') && sent.length === 1);
   ok('...not added twice to text that has it', A.withCampaignRef(t1) === t1);
   sent.length = 0;
+  globalThis.fetch = () => Promise.resolve({ status: 409 });
+  visit(base, { choice: 'yes' });
+  const t2 = A.withCampaignRef('Hi');
+  await new Promise((r) => setTimeout(r, 5));
+  ok('code already taken (409): forgotten, the next link draws a new one', /\(Ref: jan-kajang, [a-z2-9]{4}\)$/.test(t2) && sessionStorage.getItem('lcs_wa_token') === null);
+  sent.length = 0;
   visit(base, { choice: 'no' });
   ok('declined: no code, nothing saved', A.withCampaignRef('Hi (Ref: GKJG2610-WB)') === 'Hi (Ref: GKJG2610-WB, jan-kajang)' && sent.length === 0);
   visit(base);

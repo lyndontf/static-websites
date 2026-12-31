@@ -131,6 +131,9 @@ function registerVisitToken(token: string, gclid: string): void {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ form_type: 'wa_click', token, gclid }),
       keepalive: true,
+    }).then((r) => {
+      // 409: another visit drew the same code (LCS then uses it for neither). Forget it, so the next link gets a fresh one.
+      if (r && r.status === 409) sessionStorage.removeItem(TOKEN_KEY);
     }).catch(() => undefined);
   } catch {
     // the message simply goes without a code
