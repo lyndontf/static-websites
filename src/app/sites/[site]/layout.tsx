@@ -104,7 +104,18 @@ export async function generateMetadata({ params }: { params: Promise<SiteParams>
       template: `%s | ${siteName}`,
     },
     description,
-    icons: settings?.favicon_url
+    // Genesis: the clover fills the tab icon (the uploaded one sits small inside a white tile). A different icon
+    // chosen in the CMS still wins. Rename the files when the picture changes: browsers keep old icons by address.
+    icons: siteSlug === 'centre' && (!settings?.favicon_url || settings.favicon_url.endsWith('/centre/favicon.png'))
+      ? {
+          icon: [
+            { url: '/images/logos/glc-tab-icon-v2-48.png', sizes: '48x48', type: 'image/png' },
+            { url: '/images/logos/glc-tab-icon-v2-192.png', sizes: '192x192', type: 'image/png' },
+            { url: '/images/logos/glc-tab-icon-v2.svg', sizes: 'any', type: 'image/svg+xml' },
+          ],
+          apple: [{ url: '/images/logos/glc-apple-touch-v2-180.png', sizes: '180x180' }],
+        }
+      : settings?.favicon_url
       ? settings.favicon_url.includes('/images/maids/')
         ? { icon: [{ url: settings.favicon_url }], apple: [{ url: '/images/maids/apple-touch-icon.png', sizes: '180x180' }] }
         : [{ url: settings.favicon_url }]
