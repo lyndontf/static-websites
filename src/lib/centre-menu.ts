@@ -133,5 +133,21 @@ html:not(:lang(zh)):not(:lang(ms)) .lt-lang:not([data-cur]) [data-lang="en"]::af
  .lt-menu-list details a{display:flex;align-items:center;min-height:48px;padding:0 0 0 14px;font-size:16px;font-weight:500;color:#33424a;text-decoration:none}
  .lt-menu-list details a+a{border-top:1px solid #f0f4f6}
 }
+/* small phones and large text: the name gives way first, so the menu button is never pushed off the screen */
+@media (max-width:480px){
+ .lt-head__row{gap:8px;padding:0 16px}
+ .lt-head__logo{flex:0 1 auto;min-width:0}
+ .lt-head__logo>span{min-width:0}
+ .lt-head__logo>span>span:first-child{white-space:normal}
+ .lt-menu__burger{flex:none}
+}
+@media (max-width:374px){
+ .lt-head__row{gap:4px;padding:0 14px}
+ .lt-head__logo{gap:8px!important}
+ .lt-head__logo svg,.lt-scrolled .lt-head__logo svg{width:32px;height:32px}
+ .lt-head__logo>span>span:first-child{font-size:14px}
+ .lt-head__logo>span>span:last-child{font-size:7px}
+ .lt-lang summary{padding:0 6px;gap:4px}
+}
 @media (max-width:768px){.lt-tools .lt-menu__book{display:none}.lt-head__row{padding:0 16px}.lt-tools{gap:0}.lt-lang .lt-menu__chev{display:none}}
 `;

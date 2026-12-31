@@ -126,10 +126,19 @@ section:has(>div>form)>.lt-next,section>.lt-next{border:0;margin-top:24px;paddin
  body{padding-bottom:calc(var(--lcs-notice-height,0px) + 64px)!important}
  [data-analytics-notice]{bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
  #lt-contact-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9990;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.14)}
- #lt-contact-bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font:700 16px/1 var(--font-hanken,system-ui),sans-serif;text-decoration:none;color:#fff}
+ /* each button is as wide as its words plus an equal share of the room left; very large text goes to two lines inside it */
+ #lt-contact-bar a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 8px;border-radius:12px;text-align:center;font:700 16px/1.15 var(--font-hanken,system-ui),sans-serif;text-decoration:none;color:#fff}
  #lt-contact-bar a.call{background:#0e5a72}
  #lt-contact-bar a.wa{background:#1e9e5a}
- #lt-contact-bar a.book{flex:1.25;background:linear-gradient(180deg,#f9c04a 0%,#f5b942 55%,#eaa728 100%);color:#173039}
+ #lt-contact-bar a.book{background:linear-gradient(180deg,#f9c04a 0%,#f5b942 55%,#eaa728 100%);color:#173039}
+ /* a phone number stays on one line */
+ .glc-contact-card__value,.hp-eq-phone,main :is(a[href^="tel:"],p a[href*="wa.me"]):not(:has(*)):not([class*="btn"]){white-space:nowrap}
+}
+@media (max-width:374px){
+ #lt-contact-bar{gap:6px;padding-left:8px;padding-right:8px}
+ #lt-contact-bar a{padding:4px 6px;font-size:15px}
+ .glc-hero__grid,.glc-svc-hero__grid{padding-left:16px!important;padding-right:16px!important}
+ .glc-enquiry,.hp-enquiry{padding-left:18px!important;padding-right:18px!important}
 }
 `;
 
