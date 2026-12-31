@@ -278,9 +278,6 @@ export function OldFolksHomeKajangContent({ locale = 'en' }: { locale?: 'en' | '
                 <Bilingual en={<>Old Folks Home<br className="hidden sm:block" /> in {centre.name}</>} zh={<>加影老人院</>} />
               </h1>
               <HeroReview path="/old-folks-home-in-kajang" />
-              <p className="text-lg font-bold text-white mb-8" style={{ color: 'white' }}>
-                <Bilingual en="Fees from RM2,500 a month." zh="收费每月RM2,500起。" />
-              </p>
 
               <div className="flex flex-col sm:flex-row items-start gap-4">
                 <Link
