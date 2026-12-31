@@ -17,6 +17,7 @@ interface Props {
 
 const t = {
   en: {
+    label: 'Quick Enquiry',
     heading: 'Book a Visit',
     subheading: 'Our care advisors will get back to you within 24 hours.',
     name: 'Full Name',
@@ -37,6 +38,7 @@ const t = {
     trust2: '100% confidential',
   },
   zh: {
+    label: '快速咨询',
     heading: '预约参观',
     subheading: '我们的护理顾问将在24小时内回复您。',
     name: '姓名',
@@ -104,7 +106,9 @@ export default function HeroEnquiryForm({
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-7">
+    <div className="lt-eq bg-white rounded-2xl shadow-2xl p-6 sm:p-7">
+      {/* The dark banner forces white text on p/span; this card is white. */}
+      <style>{'.hero-dark .lt-eq .lt-eq-label{color:#1d7fa3!important}.hero-dark .lt-eq .lt-eq-muted{color:#6b7280!important}'}</style>
       {submitted ? (
         <div className="text-center py-6">
           <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -124,10 +128,11 @@ export default function HeroEnquiryForm({
       ) : (
         <>
           <div className="mb-5">
-            <h3 className="text-lg font-extrabold text-gray-900 leading-tight">
+            <span className="text-xs font-bold tracking-[.14em] uppercase mb-3 block lt-eq-label">{l.label}</span>
+            <h3 className="text-xl font-extrabold text-gray-900 leading-tight">
               {heading || l.heading}
             </h3>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs mt-1 lt-eq-muted">
               {subheading || l.subheading}
             </p>
           </div>
@@ -142,7 +147,7 @@ export default function HeroEnquiryForm({
                 type="text"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-colors"
                 placeholder={l.namePh}
               />
             </div>
@@ -156,7 +161,7 @@ export default function HeroEnquiryForm({
                 type="tel"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-colors"
                 placeholder={l.phonePh}
               />
             </div>
@@ -170,7 +175,7 @@ export default function HeroEnquiryForm({
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 rows={3}
-                className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-colors resize-none"
+                className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-colors resize-none"
                 placeholder={l.messagePh}
               />
             </div>
@@ -184,13 +189,13 @@ export default function HeroEnquiryForm({
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-primary text-white py-3 rounded-xl font-bold text-sm hover:bg-primary-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+              className="w-full bg-primary text-white py-3.5 rounded-full font-bold text-base hover:bg-primary-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
             >
               {submitting ? l.submitting : l.submit}
             </button>
           </form>
 
-          <p className="text-center text-[11px] text-gray-400 mt-3">
+          <p className="text-center text-[11px] mt-3 lt-eq-muted">
             {l.trust1} · {l.trust2}
           </p>
         </>
