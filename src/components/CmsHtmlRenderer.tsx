@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { CENTRES } from '@/components/QuickEnquiryCard';
 import { lazyLoadImages } from '@/lib/lazy-images';
 import { dropGoogleSora } from '@/lib/self-hosted-fonts';
-import { addHeroReview } from '@/lib/hero-review';
+import { addHeroReview, addHomeRating } from '@/lib/hero-review';
 import { useSitePathname } from '@/lib/useSitePathname';
 
 // Browsers never execute <script> tags that arrive via innerHTML (which is what
@@ -73,7 +73,7 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
       ref={ref}
       className="cms-html-page"
       suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: dropGoogleSora(lazyLoadImages(addHeroReview(html, pathname))) }}
+      dangerouslySetInnerHTML={{ __html: dropGoogleSora(lazyLoadImages(addHomeRating(addHeroReview(html, pathname), pathname))) }}
     />
   );
 }
