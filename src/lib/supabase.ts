@@ -1,3 +1,4 @@
+import { withCopyrightYear } from './copyright-year';
 import { cache } from 'react';
 import { missingForCandidate } from './candidateRules';
 import { problemText } from './applicantErrors';
@@ -188,7 +189,7 @@ export const getPageBySlug = cache(async function getPageBySlug(slug: string, si
     .eq('locale', locale);
   if (siteId) query = query.eq('site_id', siteId);
   const { data } = await query.limit(1).single();
-  return data as CmsPage | null;
+  return withCopyrightYear(data as CmsPage | null);
 });
 
 // ─── Locale Helpers ───
@@ -272,7 +273,7 @@ export const getSiteSettings = cache(async function getSiteSettings(siteId?: str
     .select('*');
   if (siteId) query = query.eq('site_id', siteId);
   const { data } = await query.limit(1).single();
-  return data as SiteSettings | null;
+  return withCopyrightYear(data as SiteSettings | null);
 });
 
 // ─── Draft Preview (by ID, any status) ───
