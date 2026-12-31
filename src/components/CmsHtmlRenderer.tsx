@@ -10,6 +10,7 @@ import { dropGoogleSora } from '@/lib/self-hosted-fonts';
 import { addGoogleLogos } from '@/lib/google-logo';
 import { addHeroReview, addHomeRating } from '@/lib/hero-review';
 import { addReplyPromise } from '@/lib/reply-promise';
+import { addCentreMenu } from '@/lib/centre-menu';
 import { addTeamFaces } from '@/lib/team-faces';
 import { addDecisionBlocks } from '@/lib/decision-blocks';
 import { noteWhenRun } from '@/lib/note-when-run';
@@ -106,7 +107,7 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
 
   // The replace() drops a typed "\n" left between two blocks, which showed as text above the banner.
   // One object per page: a new one on each render would rewrite the HTML and wipe the call-back row.
-  const markup = useMemo(() => ({ __html: noteWhenRun(dropGoogleSora(addGoogleLogos(smallerCardPhotos(lazyLoadImages(addDecisionBlocks(addTeamFaces(addHomeRating(addHeroReview(addReplyPromise(html).replace(/(<\/header>|-->)(?:\\n)+/g, '$1'), pathname), pathname), pathname), pathname)))))) }), [html, pathname]);
+  const markup = useMemo(() => ({ __html: noteWhenRun(dropGoogleSora(addGoogleLogos(smallerCardPhotos(lazyLoadImages(addDecisionBlocks(addTeamFaces(addHomeRating(addHeroReview(addReplyPromise(addCentreMenu(html, pathname)).replace(/(<\/header>|-->)(?:\\n)+/g, '$1'), pathname), pathname), pathname), pathname)))))) }), [html, pathname]);
 
   return (
     <>
