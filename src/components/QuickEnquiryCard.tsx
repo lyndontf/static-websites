@@ -149,7 +149,7 @@ export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', l
           </div>
         </a>}
       </div>
-      <div className="-mt-5 mb-5"><CallBack lang={lang} centre={centre.name} /></div>
+      <div className="-mt-2 mb-5"><CallBack lang={lang} centre={centre.name} /></div>
 
       {!compact && <Link
         href={l.contactLink}

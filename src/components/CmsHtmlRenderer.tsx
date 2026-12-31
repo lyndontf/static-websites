@@ -88,6 +88,16 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
     };
   }, [html]);
 
+  // The page's own language button sets <html lang>; the call-back row follows it.
+  const [chinese, setChinese] = useState(false);
+  useEffect(() => {
+    const read = () => setChinese(document.documentElement.lang.startsWith('zh'));
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    return () => observer.disconnect();
+  }, []);
+
   // One object per page: a new one on each render would rewrite the HTML and wipe the call-back row.
   const markup = useMemo(() => ({ __html: dropGoogleSora(lazyLoadImages(addHeroReview(html, pathname))) }), [html, pathname]);
 
@@ -100,7 +110,7 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
         dangerouslySetInnerHTML={markup}
       />
       {slot && createPortal(
-        <CallBack lang={pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />,
+        <CallBack lang={chinese || pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />,
         slot,
       )}
     </>
