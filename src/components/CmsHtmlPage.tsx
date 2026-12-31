@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { ContentBlock } from '@/lib/supabase';
+import { addReplyPromise } from '@/lib/reply-promise';
 
 const JobListingsEmbed = dynamic(() => import('./JobListingsEmbed'), { ssr: false });
 
@@ -34,7 +35,7 @@ export function CmsHtmlPage({ html }: CmsHtmlPageProps) {
     <div
       ref={containerRef}
       className="cms-html-page"
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{ __html: addReplyPromise(html) }}
     />
   );
 }

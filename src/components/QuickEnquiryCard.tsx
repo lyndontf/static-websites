@@ -1,5 +1,6 @@
 'use client';
 
+import { REPLY } from '@/lib/reply-promise';
 import { useState } from 'react';
 import Link from 'next/link';
 import CallBack from '@/components/CallBack';
@@ -17,7 +18,7 @@ const qT = {
   en: {
     label: 'Quick Enquiry',
     heading: 'Find the right care for your loved one',
-    subheading: 'Our care advisors will get back to you within 24 hours.',
+    subheading: REPLY.en.full,
     selectLabel: 'Select your nearest centre',
     callLabel: 'Call us directly',
     waLabel: 'WhatsApp us',
@@ -29,7 +30,7 @@ const qT = {
   zh: {
     label: '快速咨询',
     heading: '为您的亲人找到合适的护理',
-    subheading: '我们的护理顾问将在24小时内回复您。',
+    subheading: REPLY.zh.full,
     selectLabel: '选择您最近的中心',
     callLabel: '直接致电我们',
     waLabel: 'WhatsApp 联系我们',
