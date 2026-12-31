@@ -21,3 +21,7 @@ Colours, shadows, gradients and texture for the care home site. The tokens are C
 7. Content rises into place on scroll, only where the browser supports it and motion is not reduced.
 
 New pages use the existing class patterns so they pick this up without their own CSS.
+
+### Top banner (every page)
+
+One standard for all care home pages, English and Chinese: 720px high on desktop and 520px on phones (taller only when the content needs it), a photo under one teal wash, and the wave. Legal notices, blog posts and job adverts use a shorter version. The photo of each page is in `src/data/page-coverage.json` (`photos`); a new page needs one, and `scripts/test-page-coverage.mjs` fails without it. The Chinese page uses the same photo. No photos of recognisable residents without consent on record.

@@ -82,7 +82,7 @@ section.glc-section[style*="background"]:not([style*="#fff"]),section.bg-gray-50
 section.hero-dark::before,.glc-svc-hero::before,.glc-svc-cta::before,.glc-final-cta::before,.loc-hero::before,.loc-cta::before{content:"";position:absolute;inset:0;background:var(--lt-glow);pointer-events:none;z-index:1}
 section.hero-dark,.glc-svc-cta,.glc-final-cta,.loc-hero,.loc-cta{position:relative;overflow:hidden}
 section.hero-dark>div:last-child,.glc-svc-cta>div,.glc-final-cta>div,.loc-hero>div:last-child,.loc-cta>div:last-child{position:relative;z-index:2}
-section.hero-dark:first-of-type::after,.glc-svc-hero::after,.loc-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--lt-wave) center/100% 100% no-repeat;pointer-events:none;z-index:1}
+section:has(h1)::after,.glc-svc-hero::after,.loc-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--lt-wave) center/100% 100% no-repeat;pointer-events:none;z-index:1}
 /* 3. headings: a short gold rule by each small label, tighter titles */
 .glc-eyebrow::before,p[class*="uppercase"][class*="tracking-widest"][class*="text-primary"]::before{content:"";display:inline-block;vertical-align:middle;width:26px;height:3px;margin:-2px 10px 0 0;border-radius:3px;background:var(--glc-grad-gold)}
 main h2,section h2{letter-spacing:-.022em}
@@ -119,6 +119,33 @@ section div[class*="overflow-hidden"][class*="rounded-"]:hover>img,.glc-loc-card
  .glc-sec-head,.glc-card,.glc-svc-feature,.glc-step,.glc-content-step,.glc-content-tier,.glc-loc-team-card,.glc-svc-loc-card,.lt-quote,.glc-svc-2col>*,section [class*="grid"]>[class*="rounded-"]{animation:lt-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
  @keyframes lt-rise{from{opacity:.25;translate:0 26px}to{opacity:1;translate:0 0}}
 }}
+/* 8. one top banner for every page: same height and padding, a photo (lib/hero-photo.ts) under one teal wash, and the wave */
+section:has(h1),.lt-hero{position:relative;overflow:hidden;box-sizing:border-box;min-height:720px;align-content:center;
+ padding-top:40px!important;padding-bottom:48px!important;color:#fff;
+ background:linear-gradient(105deg,rgba(14,90,114,.93) 0%,rgba(26,110,137,.82) 48%,rgba(44,136,162,.55) 100%),var(--lt-photo) center/cover no-repeat #0e5a72!important}
+/* each page's own banner picture and washes are replaced by the one above */
+section:has(h1)>img,section:has(h1)>.absolute,.glc-hero__bg,.glc-hero__overlay,.glc-svc-hero__bg,.glc-svc-hero__overlay{display:none!important}
+section:has(h1)>.relative{padding-top:0!important;padding-bottom:0!important}
+.glc-legal-hero h1,.glc-legal-hero p,.glc-legal-hero div,.glc-legal-hero span,.lt-hero h1,.lt-hero p,.lt-hero span,.lt-hero div{color:#fff!important}
+.lt-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--lt-wave) center/100% 100% no-repeat;pointer-events:none}
+.lt-hero>*{position:relative;z-index:1}
+/* headers that sit inside a page column stretch to the full width */
+.lt-hero.lt-bleed{margin:-40px calc(50% - 50vw) 40px;padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+@media (min-width:640px){.lt-hero.lt-bleed{margin-top:-64px}}
+main{overflow-x:clip}
+/* reading pages (notices, a blog post, a job advert): the same banner, shorter */
+.glc-legal-hero{min-height:360px}
+.lt-job>h1,.lt-post{color:#fff!important;border-radius:20px;
+ background:linear-gradient(105deg,rgba(14,90,114,.93) 0%,rgba(26,110,137,.82) 48%,rgba(44,136,162,.55) 100%),var(--lt-photo) center/cover no-repeat #0e5a72}
+.lt-job>h1{margin:-32px -32px 24px!important;border-radius:12px 12px 0 0;min-height:240px;align-content:end;padding:32px}
+.lt-post{min-height:300px;align-content:end;padding:32px;margin-bottom:32px}
+.lt-post *{color:#fff!important}
+.lt-post>:last-child{margin-bottom:0}
+@media (max-width:767px){
+ section:has(h1),.lt-hero{min-height:520px;padding-top:44px!important;padding-bottom:56px!important}
+ .glc-legal-hero{min-height:280px}
+ .lt-post{min-height:240px;padding:24px 20px}
+}
 `;
 
 // Home page only: a shorter page on phones.

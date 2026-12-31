@@ -71,7 +71,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
         </Link>
 
         {/* Header */}
-        <div className="bg-white rounded-xl border border-gray-200 p-8 mb-8">
+        <div className="lt-job bg-white rounded-xl border border-gray-200 p-8 mb-8">
           <h1 className="text-3xl font-extrabold text-gray-900 mb-3">{job.title}</h1>
           <div className="flex flex-wrap gap-4 text-sm text-gray-500 mb-6">
             {job.department && (
