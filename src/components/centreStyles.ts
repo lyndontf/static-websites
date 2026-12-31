@@ -8,7 +8,7 @@ export const CENTRE_CSS = `
  --glc-grad-soft:linear-gradient(180deg,#f6fafb 0%,var(--glc-blue-050) 100%);
  --glc-grad-deep:linear-gradient(135deg,#0e5a72 0%,#2c88a2 100%);
  --glc-grad-gold:linear-gradient(180deg,#f9c04a 0%,#f5b942 55%,#eaa728 100%);
- --glc-texture:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%230e5a72' fill-opacity='.045'%3E%3Cpath d='M40 52c-6-6-10-10-10-13 0-3 2-5 5-5 3 0 4 1 5 3 1-2 2-3 5-3 3 0 5 2 5 5 0 3-4 7-10 13z'/%3E%3Cpath d='M120 132c-6-6-10-10-10-13 0-3 2-5 5-5 3 0 4 1 5 3 1-2 2-3 5-3 3 0 5 2 5 5 0 3-4 7-10 13z'/%3E%3C/g%3E%3C/svg%3E");
+ --glc-texture:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%230e5a72' fill-opacity='.028'%3E%3Cpath d='M40 52c-6-6-10-10-10-13 0-3 2-5 5-5 3 0 4 1 5 3 1-2 2-3 5-3 3 0 5 2 5 5 0 3-4 7-10 13z'/%3E%3Cpath d='M120 132c-6-6-10-10-10-13 0-3 2-5 5-5 3 0 4 1 5 3 1-2 2-3 5-3 3 0 5 2 5 5 0 3-4 7-10 13z'/%3E%3C/g%3E%3C/svg%3E");
 }
 /* the older pages use Tailwind's primary / secondary / gold: point them at the same palette */
 :root{--c-p:44 136 162;--c-p50:234 243 246;--c-p100:217 236 241;--c-p200:155 207 218;--c-p300:126 191 205;--c-p400:95 174 193;--c-p500:44 136 162;--c-p600:32 115 140;--c-p700:14 90 114;--c-p800:14 90 114;--c-p900:23 48 57;--c-s:44 136 162;--c-s50:234 243 246;--c-s500:44 136 162;--c-s600:14 90 114;--c-g:245 185 66;--c-g50:254 247 230;--c-g500:245 185 66;}
@@ -65,6 +65,60 @@ section[style*="background"]+#cost-calculator{padding-top:56px!important}
  #lt-contact-bar a.call{background:#0e5a72}
  #lt-contact-bar a.wa{background:#1e9e5a}
 }
+`;
+
+// The look layer: rhythm, depth, headings, icons, photos and motion for every page (docs/STYLE-WEB.md, "Look").
+export const LOOK_CSS = `
+:root{
+ --lt-card:linear-gradient(180deg,#fff 0%,#f9fcfd 100%);
+ --lt-edge:#dfecf0;
+ --lt-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 48V30c240 20 480 20 720-2s480-26 720-6v26z'/%3E%3C/svg%3E");
+ --lt-glow:radial-gradient(900px 420px at 88% -10%,rgba(155,207,218,.38),transparent 62%),radial-gradient(620px 360px at -8% 110%,rgba(245,185,66,.16),transparent 60%);
+}
+/* 1. section rhythm: tinted sections get a soft gradient and the faint bloom texture */
+section.glc-section[style*="background"]:not([style*="#fff"]),section.bg-gray-50,section[class*="bg-[#f4f8fb]"],section[class*="bg-[#edf1f3]"]{
+ background-image:var(--glc-texture),linear-gradient(180deg,#fbfdfe 0%,#eaf3f6 100%)!important;background-size:160px 160px,auto!important}
+/* 2. dark sections: two soft lights, and a gentle wave under the top banner */
+section.hero-dark::before,.glc-svc-hero::before,.glc-svc-cta::before,.glc-final-cta::before,.loc-hero::before,.loc-cta::before{content:"";position:absolute;inset:0;background:var(--lt-glow);pointer-events:none;z-index:1}
+section.hero-dark,.glc-svc-cta,.glc-final-cta,.loc-hero,.loc-cta{position:relative;overflow:hidden}
+section.hero-dark>div:last-child,.glc-svc-cta>div,.glc-final-cta>div,.loc-hero>div:last-child,.loc-cta>div:last-child{position:relative;z-index:2}
+section.hero-dark:first-of-type::after,.glc-svc-hero::after,.loc-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--lt-wave) center/100% 100% no-repeat;pointer-events:none;z-index:1}
+/* 3. headings: a short gold rule by each small label, tighter titles */
+.glc-eyebrow::before,p[class*="uppercase"][class*="tracking-widest"][class*="text-primary"]::before{content:"";display:inline-block;vertical-align:middle;width:26px;height:3px;margin:-2px 10px 0 0;border-radius:3px;background:var(--glc-grad-gold)}
+main h2,section h2{letter-spacing:-.022em}
+.text-center h2,.glc-sec-head h2{text-wrap:balance}
+/* long articles: a teal bar by each heading, pictures with depth */
+article>div h2{padding-left:14px;border-left:4px solid #2c88a2}
+article>div img{border-radius:20px;box-shadow:var(--glc-shadow-lg)}
+article>section.cms-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--lt-wave) center/100% 100% no-repeat;pointer-events:none}
+/* blog cards behave like the other cards */
+a[class*="border-bloom-line"]{box-shadow:var(--glc-shadow-md)!important;transition:transform .25s ease,box-shadow .25s ease}
+a[class*="border-bloom-line"]:hover{transform:translateY(-4px);box-shadow:var(--glc-shadow-lg)!important}
+/* 4. cards: depth, a teal edge, lift and a gold-to-teal line on hover */
+.glc-card,.glc-service-card,.glc-svc-feature,.glc-loc-card,.glc-loc-team-card,.glc-svc-loc-card,.glc-blog-card,.glc-ai-card,.glc-step,.glc-content-step,.glc-content-tier,.glc-content-leader,.glc-loc-review-card,.glc-faq-list details,
+section :is(div,a,li,article,details)[class*="border"][class*="rounded-"]:is([class*="bg-white"],[class*="bg-[#f8fafc]"]):not(.hp-enquiry):not([class*="rounded-full"]){
+ background-image:var(--lt-card);border-color:var(--lt-edge)!important;box-shadow:var(--glc-shadow-md);transition:transform .25s ease,box-shadow .25s ease}
+:is(.glc-card,.glc-service-card,.glc-svc-feature,.glc-loc-card,.glc-loc-team-card,.glc-svc-loc-card,.glc-blog-card),section :is(div,a)[class*="border"][class*="rounded-"][class*="bg-white"][class*="p-6"]{position:relative}
+:is(.glc-card,.glc-service-card,.glc-svc-feature,.glc-loc-card,.glc-loc-team-card,.glc-svc-loc-card,.glc-blog-card):hover,section :is(div,a)[class*="border"][class*="rounded-"][class*="bg-white"][class*="p-6"]:hover{transform:translateY(-4px);box-shadow:var(--glc-shadow-lg)}
+:is(.glc-card,.glc-service-card,.glc-svc-feature,.glc-loc-team-card),section :is(div,a)[class*="border"][class*="rounded-"][class*="bg-white"][class*="p-6"]{overflow:hidden}
+:is(.glc-card,.glc-service-card,.glc-svc-feature,.glc-loc-team-card)::after,section :is(div,a)[class*="border"][class*="rounded-"][class*="bg-white"][class*="p-6"]::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#f5b942,#2c88a2);opacity:0;transition:opacity .25s ease}
+:is(.glc-card,.glc-service-card,.glc-svc-feature,.glc-loc-team-card):hover::after,section :is(div,a)[class*="border"][class*="rounded-"][class*="bg-white"][class*="p-6"]:hover::after{opacity:1}
+details[open]{border-left:4px solid #2c88a2!important}
+/* 5. icons: white on a teal gradient */
+.glc-service-card__icon,.glc-svc-feature__icon,section div[class*="bg-primary/10"]:is([class*="w-10"],[class*="w-12"],[class*="w-14"]){background:var(--glc-grad-deep)!important;box-shadow:0 8px 18px -8px rgba(14,90,114,.6)}
+.glc-service-card__icon svg,.glc-svc-feature__icon svg,section div[class*="bg-primary/10"]:is([class*="w-10"],[class*="w-12"],[class*="w-14"]) svg{color:#fff!important;stroke:#fff}
+/* numbers in the fact rows */
+section.bg-gray-50 [class*="font-extrabold"][class*="text-primary"],.glc-stats b{background:linear-gradient(135deg,#0e5a72,#2c88a2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glc-hero .glc-stats b,.glc-svc-hero .glc-stats b{background:none;color:#fff}
+/* 6. photos: softer corners, depth, a slow zoom */
+.glc-svc-hero__image,.glc-why-grid img,.glc-svc-2col img,section div[class*="overflow-hidden"][class*="rounded-"]:has(>img){border-radius:20px;box-shadow:var(--glc-shadow-lg)}
+section div[class*="overflow-hidden"][class*="rounded-"]>img,.glc-loc-card img,.glc-blog-card img{transition:transform .6s ease}
+section div[class*="overflow-hidden"][class*="rounded-"]:hover>img,.glc-loc-card:hover img,.glc-blog-card:hover img{transform:scale(1.045)}
+/* 7. motion: content rises into place as it is reached; off for anyone who prefers less motion */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+ .glc-sec-head,.glc-card,.glc-svc-feature,.glc-step,.glc-content-step,.glc-content-tier,.glc-loc-team-card,.glc-svc-loc-card,.lt-quote,.glc-svc-2col>*,section [class*="grid"]>[class*="rounded-"]{animation:lt-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ @keyframes lt-rise{from{opacity:.25;translate:0 26px}to{opacity:1;translate:0 0}}
+}}
 `;
 
 // Home page only: a shorter page on phones.
