@@ -345,7 +345,7 @@ export function OurServicesContent({ locale = 'en' }: { locale?: 'en' | 'zh' } =
       </section>
 
       {/* ── AT A GLANCE ──────────────────────────────────────────────── */}
-      <section className="bg-white border-b border-gray-200 py-6 sm:py-8">
+      <section className="lt-stats bg-white border-b border-gray-200 py-6 sm:py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-6 sm:gap-8">
             {highlights.map((h, i) => (

@@ -33,7 +33,7 @@ function tr(text: string): string {
 export default function AtAGlance({ highlights }: { highlights: Highlight[] }) {
   const lang = useSiteLang();
   return (
-    <section className="bg-gray-50 border-b border-gray-100">
+    <section className="lt-stats border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
           {highlights.map((h, i) => (

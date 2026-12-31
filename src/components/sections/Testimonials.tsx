@@ -25,7 +25,7 @@ export default function Testimonials({
   const currentLang = lang ?? detected;
   const l = i18n[currentLang];
   return (
-    <section className="py-16 sm:py-20">
+    <section className="lt-reviews py-16 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2">{l.label}</p>

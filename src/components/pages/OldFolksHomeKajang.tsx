@@ -324,7 +324,7 @@ export function OldFolksHomeKajangContent({ locale = 'en' }: { locale?: 'en' | '
       </div>
 
       {/* ── STATS BAR ─────────────────────────────────────────────────── */}
-      <section className="bg-gray-50 border-b border-gray-100">
+      <section className="lt-stats border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
             {highlights.map((h, i) => (
