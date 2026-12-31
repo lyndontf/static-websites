@@ -57,19 +57,32 @@ section[style*="background"]+#cost-calculator{padding-top:56px!important}
 .lt-cost__box li{position:relative;padding-left:28px;margin:0 0 10px;font-size:15px;line-height:1.45;color:var(--glc-slate)}
 .lt-cost__box li::before{content:"\\2713";position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:#2c88a2;color:#fff;font:700 12px/19px var(--glc-font);text-align:center}
 .lt-cost__box.is-extra li::before{content:"+";background:#b97a0a}
-.lt-next{font-family:var(--glc-font);margin-top:18px;padding-top:16px;border-top:1px solid var(--glc-line);text-align:left}
-.lt-next__title{font-size:14px;font-weight:800;color:var(--glc-ink);margin-bottom:10px}
-.lt-next ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
-.lt-next li{counter-increment:s;position:relative;padding-left:36px;min-height:26px;font-size:14px;line-height:1.4}
-.lt-next li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--glc-grad-gold);color:#173039;font:800 13px/26px var(--glc-font);text-align:center}
+.lt-next{font-family:var(--glc-font);text-align:left}
+.lt-next__title{font-size:14px;font-weight:800;color:var(--glc-ink);margin-bottom:12px}
+.lt-next ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 36px}
+.lt-next li{position:relative;display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-items:center;font-size:15px;line-height:1.4}
+.lt-next li i{grid-row:1/3;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--glc-grad-gold);color:#173039;box-shadow:0 8px 16px -8px rgba(200,140,20,.8)}
+/* an arrow between one step and the next */
+.lt-next li+li::before{content:"";position:absolute;left:-26px;top:50%;width:9px;height:9px;margin-top:-5px;border:solid #2c88a2;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.lt-steps{max-width:1200px;margin:0 auto;padding:20px 24px 4px}
+/* Google's logo beside Google reviews and ratings (lib/google-logo.ts): on white, never recoloured */
+img.lt-g{display:inline-block!important;box-sizing:border-box;width:20px!important;height:20px!important;max-width:none;flex:none;padding:2px;margin:0 6px 0 0!important;vertical-align:-5px;background:#fff;border-radius:50%!important;box-shadow:none!important;transform:none!important}
+/* a review under a centred banner's words is centred too; the small print under a paragraph clears it */
+:is([style*="text-align:center"],[style*="text-align: center"],.text-center,.glc-svc-hero>.glc-container)>.lt-hero-review,[style*="align-items:center"]>.lt-hero-review{margin:28px auto 0!important;border-left:0!important;padding:0!important;text-align:center!important;max-width:600px!important}
+:is([style*="text-align:center"],[style*="text-align: center"],.text-center,.glc-svc-hero>.glc-container)>.lt-hero-review::before,[style*="align-items:center"]>.lt-hero-review::before{content:"";display:block;width:56px;height:3px;border-radius:3px;margin:0 auto 18px;background:#f5b942}
+.glc-svc-hero p+p{margin-top:12px!important}
+div.lt-hero-review span.lt-stars.lt-stars{color:#f5b942!important}
+.lt-g-whole,.flex>span.rounded-full:has(>img.lt-g),.flex>span.text-gold:has(>img.lt-g){white-space:nowrap}
+.flex:has(>span.rounded-full>img.lt-g),.flex:has(>span.text-gold>img.lt-g){flex-wrap:wrap;row-gap:8px}
+@media(max-width:767px){.glc-svc-hero__badge:has(img.lt-g){font-size:11px;letter-spacing:.03em}}
+.lt-g-pair{font-weight:inherit;font-style:normal;color:inherit}
 .lt-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1d7fa3}
-.lt-next li b{display:block}
-.lt-next__title,.lt-next li b,.hero-dark .hp-enquiry .lt-next :is(.lt-next__title,b){color:var(--glc-ink)!important}
-.lt-next li span,.hero-dark .hp-enquiry .lt-next li span{color:var(--glc-slate)!important}
+.lt-next li b{align-self:end;font-size:16px}.lt-next li span{align-self:start}
+.lt-next__title,.lt-next li b{color:var(--glc-ink)!important}
+.lt-next li span{color:var(--glc-slate)!important}
+.lt-next li span{text-wrap:balance}
 section:has(>div>form)>.lt-next,section>.lt-next{border:0;margin-top:24px;padding:22px 24px;border-radius:20px;background:#fff;box-shadow:var(--glc-shadow-md)}
-section>.lt-next ol{grid-template-columns:repeat(3,1fr);gap:20px}
-section>.lt-next li{font-size:15px}
-.hp-enquiry .lt-next{margin:0 0 16px}
+.lt-steps>.lt-next{margin-top:0}
 .lt-team{padding:64px 24px;font-family:var(--glc-font)}
 .glc-content-leader{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
 .lt-team__head{text-align:center;max-width:620px;margin:0 auto 32px}
@@ -83,7 +96,7 @@ section>.lt-next li{font-size:15px}
 .lt-face p{font-size:14px;font-weight:600;color:#1d7fa3;margin:0}
 .lt-faces.has-text>.glc-loc-team-card{flex:0 1 250px}
 @media (max-width:900px){.lt-cost__card{grid-template-columns:1fr;padding:22px 18px}.lt-cost{padding:32px 16px}.lt-cost h2{font-size:24px}.lt-cost__go a{flex:1 1 100%}
- section>.lt-next ol{grid-template-columns:1fr;gap:12px}
+ .lt-next ol{grid-template-columns:1fr;gap:16px}.lt-next li+li::before{content:none}.lt-steps{padding:16px 16px 4px}section>.lt-next{padding:18px}
  .lt-urgent small{display:block}.lt-team{padding:44px 16px}.lt-team__head h2{font-size:25px}
  .lt-faces{flex-direction:column;gap:12px}.lt-face,.lt-faces.has-text>.glc-loc-team-card{flex:none;width:100%}
  .lt-face{display:grid;grid-template-columns:72px 1fr;column-gap:16px;text-align:left;padding:16px;align-items:center}
@@ -175,7 +188,7 @@ section div[class*="overflow-hidden"][class*="rounded-"]:hover>img,.glc-loc-card
 /* 9. bolder: tinted bands that fade in and out of white, gold edges on the cards that matter, answers to a touch */
 section.glc-section[style*="background"]:not([style*="#fff"]),section.bg-gray-50,.lt-team,section[class*="bg-[#f4f8fb]"],section[class*="bg-[#edf1f3]"]{
  background-image:radial-gradient(700px 340px at 96% 18%,rgba(245,185,66,.17),transparent 65%),radial-gradient(760px 420px at 0% 82%,rgba(63,160,186,.20),transparent 65%),var(--glc-texture),linear-gradient(180deg,#fff 0%,#e3f0f4 22%,#dcecf1 78%,#fff 100%)!important;background-size:auto,auto,160px 160px,auto!important}
-.lt-cost__card,.lt-face,.lt-quote,.glc-enquiry,.hp-enquiry{border:2px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f5b942 0%,#fbe3ab 38%,#9bcfda 70%,#f5b942 100%) border-box!important}
+.lt-cost__card,.lt-steps>.lt-next,.lt-face,.lt-quote,.glc-enquiry,.hp-enquiry{border:2px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f5b942 0%,#fbe3ab 38%,#9bcfda 70%,#f5b942 100%) border-box!important}
 .lt-cost__card{box-shadow:var(--glc-shadow-lg)}
 .lt-face{transition:transform .25s ease,box-shadow .25s ease}
 .lt-face:hover{transform:translateY(-4px);box-shadow:var(--glc-shadow-lg)}

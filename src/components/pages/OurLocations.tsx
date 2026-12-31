@@ -1,4 +1,6 @@
 import { photo } from '@/lib/small-photo';
+import HeroReview from '@/components/HeroReview';
+import GoogleG from '@/components/GoogleG';
 import Link from 'next/link';
 import { zhCommon } from '@/data/zhCommon';
 import Bilingual from '@/components/Bilingual';
@@ -151,6 +153,7 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
               zh="选择离您家人最近的护理院。我们在巴生谷与新山的五间中心均提供24小时护理，欢迎您先参观再决定。"
             />
           </p>
+          <HeroReview path="/our-locations" />
         </div>
       </section>
 
@@ -202,7 +205,7 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
                       ))}
                     </div>
                     <span className="text-sm font-bold text-[#173039]">{c.rating}</span>
-                    <span className="text-sm text-[#9aa8ae]">(<Bilingual en={<>{c.reviews} Google reviews</>} zh={<>{c.reviews} 则Google评价</>} />)</span>
+                    <span className="text-sm text-[#9aa8ae]">(<GoogleG /><Bilingual en={<>{c.reviews} Google reviews</>} zh={<>{c.reviews} 则Google评价</>} />)</span>
                   </div>
 
                   <p className="text-[#5b6b73] leading-relaxed mb-5">

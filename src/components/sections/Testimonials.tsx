@@ -1,5 +1,6 @@
 'use client';
 
+import GoogleG from '@/components/GoogleG';
 import { useSiteLang } from '@/lib/useSiteLang';
 
 type Testimonial = { name: string; text: string; textZh?: string; rating: number };
@@ -33,7 +34,7 @@ export default function Testimonials({
           </h2>
           <div className="flex items-center justify-center gap-2 mt-3">
             <div className="flex text-gold text-lg">{'★★★★★'}</div>
-            <span className="text-gray-600 text-sm font-medium">{l.reviewsLabel(rating, reviews)}</span>
+            <span className="text-gray-600 text-sm font-medium"><GoogleG />{l.reviewsLabel(rating, reviews)}</span>
           </div>
         </div>
 
@@ -52,7 +53,7 @@ export default function Testimonials({
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-gray-900">{tm.name}</p>
-                  <p className="text-xs text-gray-400">{l.googleReview}</p>
+                  <p className="text-xs text-gray-400"><GoogleG />{l.googleReview}</p>
                 </div>
               </div>
             </div>

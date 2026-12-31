@@ -37,6 +37,10 @@
   }
  },
  "banner": {
+  "/": {
+   "review": "puchong",
+   "price": null
+  },
   "/nursing-home-in-klang": {
    "review": "klang",
    "price": 2500
@@ -194,8 +198,19 @@
    "price": 2500
   }
  },
+ "after": {
+  "/about-us": "husband",
+  "/our-story": "klang",
+  "/our-team": "kajang",
+  "/our-gallery": "jb",
+  "/our-facilities": "kajang",
+  "/our-locations": "pj",
+  "/our-services": "klang",
+  "/nursing-home-in-kuala-lumpur": "pj",
+  "/contact": "puchong",
+  "/booking": "husband"
+ },
  "none": {
-  "/": "home page: has its own review section; banner not approved",
   "/pricing": "the fees page itself",
   "/cost-calculator": "price tool",
   "/booking": "booking form",

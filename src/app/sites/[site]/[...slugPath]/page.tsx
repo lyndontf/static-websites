@@ -5,6 +5,7 @@ import { getLanguageAlternates } from '@/lib/seo-alternates';
 import { isNoindexSlug, titleWithBrandOnce } from '@/lib/seo';
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import ContentRenderer from '@/components/ContentRenderer';
+import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import { CmsRawBlocks } from '@/components/CmsHtmlPage';
 import { isRawBlockSequence } from '@/lib/cms-blocks';
 import JsonLd from '@/components/JsonLd';
@@ -210,7 +211,10 @@ async function renderPage({ params }: PageProps) {
     return (
       <>
         <JsonLd data={[...(jsonLd ? [jsonLd] : []), ...buildPageJsonLd({ site: siteSlug, locale: route.locale, slug: route.slug, title: page.meta_title || page.title, description: page.meta_description, baseUrl, hasTrail: !!jsonLd })]} />
-        <CmsRawBlocks blocks={blocks} />
+        {/* The care home's one-block pages get the same banner, logo and photo steps as its other pages. */}
+        {siteSlug === 'centre' && blocks.length === 1 && blocks[0].type === 'html'
+          ? <CmsHtmlRenderer html={blocks[0].content || ''} />
+          : <CmsRawBlocks blocks={blocks} />}
       </>
     );
   }

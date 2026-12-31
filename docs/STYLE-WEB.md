@@ -34,8 +34,12 @@ One standard for all care home pages, English and Chinese: 720px high on desktop
 ### Blocks that help a family decide
 
 - `src/lib/decision-blocks.ts`: the "Need a place this week?" line above the banner, the cost card (included and billed
-  separately), and "What happens next" in the enquiry card. CMS pages get them in `CmsHtmlRenderer`, pages written in code use
+  separately), and "What happens next", a slim row of three steps right below the banner on every page whose banner holds
+  the enquiry card (never inside the card: it made the card taller than the text beside it). CMS pages get them in `CmsHtmlRenderer`, pages written in code use
   `components/DecisionBlocks.tsx`. The words must match `/pricing` and `/admissions`.
+- `src/lib/google-logo.ts` / `components/GoogleG.tsx`: Google's own logo (`public/images/google-g.png`, never recoloured)
+  sits beside every Google rating and review label. Never beside a review that did not come from Google.
+- Family reviews in the banner are set per page in `src/data/page-coverage.json`, word for word from Google.
 - `src/data/team.ts`: who leads each centre. It is the only list; update it when someone joins or leaves. Photos are 400px
   square in `public/images/team/`; without one the card shows initials.
 - No countdowns, "only 2 left" or similar unless the number is true and kept up to date.

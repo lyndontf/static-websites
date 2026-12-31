@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import HeroReview from '@/components/HeroReview';
 import { submitContactForm } from '@/lib/supabase';
 import { GuardFields, useFormGuard } from '@/lib/formGuard';
 import { useSiteLang } from '@/lib/useSiteLang';
@@ -138,6 +139,7 @@ export default function ContactFormClient() {
           <p className="text-lg text-[#5b6b73]">
             {l.subtitle}
           </p>
+          <HeroReview path="/contact" />
         </div>
         </div>
 

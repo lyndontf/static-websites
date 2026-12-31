@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import BookingFormClient from '@/components/BookingFormClient';
+import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
 import { NextSteps, UrgentBar } from '@/components/DecisionBlocks';
 
@@ -51,6 +52,7 @@ export default function BookingPage() {
               zh="亲身体验我们的长者护理服务。参观院内设施，认识护理团队，了解家属为何信赖Genesis Life Care。"
             />
           </p>
+          <HeroReview path="/booking" />
         </div>
       </section>
 

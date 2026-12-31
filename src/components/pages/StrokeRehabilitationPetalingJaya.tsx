@@ -1,4 +1,5 @@
 import { photo } from '@/lib/small-photo';
+import GoogleG from '@/components/GoogleG';
 import Link from 'next/link';
 import { centres, getOtherCentres } from '@/data/centres';
 import { zhCommon } from '@/data/zhCommon';
@@ -259,7 +260,7 @@ export function StrokeRehabilitationPetalingJayaContent({ locale = 'en' }: { loc
                   <Bilingual en="Stroke Rehabilitation" zh="中风康复" />
                 </span>
                 <span className="bg-white/15 text-white text-xs font-semibold px-3 py-1 rounded-full" style={{ color: 'white' }}>
-                  <Bilingual en={<>Google rating {centre.rating} from {centre.reviews} reviews</>} zh={<>Google 评分 {centre.rating}（{centre.reviews} 条评价）</>} />
+                  <GoogleG /><Bilingual en={<>Google rating {centre.rating} from {centre.reviews} reviews</>} zh={<>Google 评分 {centre.rating}（{centre.reviews} 条评价）</>} />
                 </span>
               </div>
 
@@ -489,8 +490,7 @@ export function StrokeRehabilitationPetalingJayaContent({ locale = 'en' }: { loc
                   <span className="bg-gold text-gray-900 text-xs font-bold px-3 py-1 rounded-full">
                     <Bilingual en="Flagship Centre" zh="旗舰中心" />
                   </span>
-                  <span className="text-gold text-sm font-semibold">Google rating {centre.rating} from {centre.reviews} reviews</span>
-                  <span className="text-gray-400 text-xs">(<Bilingual en={<>{centre.reviews} reviews</>} zh={zhCommon.reviews(centre.reviews)} />)</span>
+                  <span className="text-gold text-sm font-semibold"><GoogleG /><Bilingual en={<>Google rating {centre.rating} from {centre.reviews} reviews</>} zh={<>Google 评分 {centre.rating}（{centre.reviews} 条评价）</>} /></span>
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">{centre.fullName}</h3>
                 <p className="text-sm text-gray-500 mb-4">{centre.address}</p>

@@ -1,4 +1,5 @@
 import { photo } from '@/lib/small-photo';
+import GoogleG from '@/components/GoogleG';
 import Link from 'next/link';
 import { centres, getOtherCentres } from '@/data/centres';
 import { zhCommon } from '@/data/zhCommon';
@@ -253,7 +254,7 @@ export function DementiaCareJBContent({ locale = 'en' }: { locale?: 'en' | 'zh' 
             <div>
               <div className="flex items-center gap-3 mb-5">
                 <span className="bg-gold text-gray-900 text-xs font-bold tracking-wide px-3 py-1 rounded-full uppercase"><Bilingual en="Dementia Care" zh="痴呆症护理" /></span>
-                <span className="bg-white/15 text-white text-xs font-semibold px-3 py-1 rounded-full" style={{ color: 'white' }}><Bilingual en={<>Google rating {centre.rating} from {centre.reviews} reviews</>} zh={<>Google 评分 {centre.rating}（{centre.reviews} 条评价）</>} /></span>
+                <span className="bg-white/15 text-white text-xs font-semibold px-3 py-1 rounded-full" style={{ color: 'white' }}><GoogleG /><Bilingual en={<>Google rating {centre.rating} from {centre.reviews} reviews</>} zh={<>Google 评分 {centre.rating}（{centre.reviews} 条评价）</>} /></span>
               </div>
 
               <p className="text-white text-sm font-semibold uppercase tracking-widest mb-2" style={{ color: 'white' }}><Bilingual en="Dementia Care in Johor Bahru" zh="新山痴呆症护理" /></p>
@@ -414,8 +415,7 @@ export function DementiaCareJBContent({ locale = 'en' }: { locale?: 'en' | 'zh' 
               <div className="p-8">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="bg-gold text-gray-900 text-xs font-bold px-3 py-1 rounded-full"><Bilingual en="Johor Centre" zh="柔佛中心" /></span>
-                  <span className="text-gold text-sm font-semibold">Google rating {centre.rating} from {centre.reviews} reviews</span>
-                  <span className="text-gray-400 text-xs">(<Bilingual en={<>{centre.reviews} reviews</>} zh={zhCommon.reviews(centre.reviews)} />)</span>
+                  <span className="text-gold text-sm font-semibold"><GoogleG /><Bilingual en={<>Google rating {centre.rating} from {centre.reviews} reviews</>} zh={<>Google 评分 {centre.rating}（{centre.reviews} 条评价）</>} /></span>
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">{centre.fullName}</h3>
                 <p className="text-sm text-gray-500 mb-4">{centre.address}</p>

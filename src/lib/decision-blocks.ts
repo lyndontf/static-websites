@@ -40,9 +40,15 @@ const EXTRAS: [string, string][] = [
 ];
 const STEPS: [string, string, string, string][] = [
   ['We talk', REPLY.en.step, '先聊一聊', REPLY.zh.step],
-  ['You visit', 'See the centre and meet the team. No obligation.', '参观中心', '看看环境，认识团队，无需承诺。'],
-  ['You decide', 'You get a written, itemised quote. Take your time.', '由您决定', '您会收到逐项列明的书面报价，慢慢考虑。'],
+  ['You visit', 'See the centre and meet the team', '参观中心', '看看环境，认识团队'],
+  ['You decide', 'A written, itemised quote, in your own time', '由您决定', '收到逐项列明的书面报价，慢慢考虑'],
 ];
+// One drawing per step: a chat bubble, a house, a signed page.
+const STEP_ICONS = [
+  'M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.6-4.6A8.4 8.4 0 1 1 21 11.5z',
+  'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',
+  'M7 3h8l4 4v14H5V3zM9 12h6M9 16h4',
+].map((d) => `<i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></i>`);
 
 const text = (key: keyof typeof T, lang: Lang) => T[key][lang === 'zh' ? 1 : 0];
 /** Words that keep their own text node, so the page's own language button can swap them. */
@@ -72,8 +78,11 @@ export function urgentHtml(pathname: string, lang: Lang): string {
 
 export function stepsHtml(lang: Lang): string {
   const steps = STEPS.map((s) => (lang === 'zh' ? [s[2], s[3]] : [s[0], s[1]]));
-  return `<div class="lt-next"><div class="lt-next__title">${text('next', lang)}</div><ol>${steps.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>`;
+  return `<div class="lt-next"><div class="lt-next__title">${text('next', lang)}</div><ol>${steps.map(([a, b], i) => `<li>${STEP_ICONS[i]}<b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>`;
 }
+
+/** The same steps as a slim row under the banner, on pages whose banner has the enquiry card. */
+export const stepsBandHtml = (lang: Lang) => `<section class="lt-steps">${stepsHtml(lang)}</section>`;
 
 export function costHtml(pathname: string, lang: Lang, withSteps: boolean): string {
   const price = plain(pathname) === '/' ? 2500 : heroReviewFor(pathname)?.price;
@@ -100,11 +109,9 @@ export function addDecisionBlocks(html: string, pathname: string): string {
   if (start < 0) return html;
   let out = html;
 
-  // What happens next, in the enquiry card. /referrals and /careers have a card for other people.
+  // What happens next, in a slim row under the banner. /referrals and /careers have a card for other people.
   const fine = '<div class="glc-enquiry__fine">';
   const card = !['/referrals', '/careers', '/for-investors'].includes(path) && out.includes(fine);
-  if (card) out = out.replace(fine, () => stepsHtml('en') + fine);
-
   if (showsCosts(path)) {
     out = out.replace(OLD_CALC, '').replace(/free cost calculator below/g, 'free cost calculator');
     // After the banner; on the cost guide, after its price table; on the home page, after the reviews.
@@ -112,6 +119,10 @@ export function addDecisionBlocks(html: string, pathname: string): string {
     let at = start;
     for (let i = 0; i < skip; i++) at = out.indexOf('</section>', at) + 10;
     out = out.slice(0, at) + costHtml(path, 'en', !card) + out.slice(at);
+  }
+  if (card) {
+    const end = out.indexOf('</section>', out.search(/<section (?:id="top" class="glc-hero"|class="glc-svc-hero")/)) + 10;
+    out = out.slice(0, end) + stepsBandHtml('en') + out.slice(end);
   }
   if (showsUrgent(path)) {
     out = out.replace(/<div class="lt-urgent">[\s\S]*?<\/div>/, '');
