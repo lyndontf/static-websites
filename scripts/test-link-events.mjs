@@ -111,7 +111,35 @@ ok('centre chat widget adds the campaign', /withCampaignRef\(code \? `\$\{typed\
 ok('Maids chat widget adds the campaign', /withCampaignRef\(`\$\{typed\} Ref: \$\{code\}`\)/.test(readFileSync('src/components/MaidsWhatsAppWidget.tsx', 'utf8')));
 const sb = readFileSync('src/lib/supabase.ts', 'utf8');
 ok('booking sends code / utm / landing with the form', /form_type: 'booking', \.\.\.booking,\s*code: meta\.code, utm: meta\.utm, landing: meta\.landing/.test(sb));
-ok('attribution module sets no cookie and calls nothing', !/document\.cookie|fetch\(|sendBeacon/.test(readFileSync('src/lib/attribution.ts', 'utf8')));
+const attrSrc = readFileSync('src/lib/attribution.ts', 'utf8');
+ok('attribution module sets no cookie and calls nothing but the visit-code save', !/document\.cookie|sendBeacon/.test(attrSrc) && (attrSrc.match(/fetch\(/g) || []).length === 1 && /function registerVisitToken[\s\S]*?fetch\(/.test(attrSrc));
+// ── Visit code for matching a WhatsApp chat to an ad click (Accept + gclid only) ──
+{
+  const sent = [];
+  globalThis.fetch = (u, o) => { sent.push({ u, body: JSON.parse(o.body) }); return Promise.resolve({}); };
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://x.supabase.co';
+  const base = 'https://genesiscare.com.my/?utm_source=adwords&utm_campaign=jan-kajang&gclid=TESTGCLID1234567890';
+  visit(base, { choice: 'yes' });
+  const t1 = A.withCampaignRef('Hi (Ref: GKJG2610-WB)');
+  const m = /^Hi \(Ref: GKJG2610-WB, jan-kajang, ([a-z2-9]{4})\)$/.exec(t1);
+  ok('Accept + gclid: the Ref gains a 4-character visit code', !!m);
+  ok('...saved once with the click id and nothing else', sent.length === 1 && sent[0].body.form_type === 'wa_click' && sent[0].body.gclid === 'TESTGCLID1234567890' && sent[0].body.token === m?.[1] && Object.keys(sent[0].body).length === 3);
+  ok('...same code and no second save on the next link', A.withCampaignRef('Other (Ref: GKJG2610-WB)').includes(m?.[1] ?? '?') && sent.length === 1);
+  ok('...not added twice to text that has it', A.withCampaignRef(t1) === t1);
+  sent.length = 0;
+  globalThis.fetch = () => Promise.resolve({ status: 409 });
+  visit(base, { choice: 'yes' });
+  const t2 = A.withCampaignRef('Hi');
+  await new Promise((r) => setTimeout(r, 5));
+  ok('code already taken (409): forgotten, the next link draws a new one', /\(Ref: jan-kajang, [a-z2-9]{4}\)$/.test(t2) && sessionStorage.getItem('lcs_wa_token') === null);
+  sent.length = 0;
+  visit(base, { choice: 'no' });
+  ok('declined: no code, nothing saved', A.withCampaignRef('Hi (Ref: GKJG2610-WB)') === 'Hi (Ref: GKJG2610-WB, jan-kajang)' && sent.length === 0);
+  visit(base);
+  ok('no choice yet: no code, nothing saved', A.withCampaignRef('Hi') === 'Hi (Ref: jan-kajang)' && sent.length === 0);
+  visit('https://genesiscare.com.my/?utm_source=adwords&utm_campaign=jan-kajang', { choice: 'yes' });
+  ok('Accept but no gclid: no code, nothing saved', A.withCampaignRef('Hi') === 'Hi (Ref: jan-kajang)' && sent.length === 0);
+}
 // ── Centre pages chat with the centre's own WhatsApp (Lyndon, 5 Dec 2026; src/lib/centre-whatsapp.ts) ──
 const cwJs = ts.transpileModule(readFileSync('src/lib/centre-whatsapp.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2019 } }).outputText;
 const cwm = { exports: {} }; new Function('module', 'exports', cwJs)(cwm, cwm.exports);
