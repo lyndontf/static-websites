@@ -1,4 +1,5 @@
 import { photo } from '@/lib/small-photo';
+import GoogleG from '@/components/GoogleG';
 import Link from 'next/link';
 import { centres, getOtherCentres } from '@/data/centres';
 import { zhCommon } from '@/data/zhCommon';
@@ -255,7 +256,7 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
                   <Bilingual en="Near Subang Jaya" zh="梳邦再也附近" />
                 </span>
                 <span className="bg-white/15 text-white text-xs font-semibold px-3 py-1 rounded-full" style={{ color: 'white' }}>
-                  <Bilingual en={`Google rating ${GOOGLE_RATINGS.pj.rating} from ${GOOGLE_RATINGS.pj.reviews} reviews`} zh={`Google 评分 ${GOOGLE_RATINGS.pj.rating}（${GOOGLE_RATINGS.pj.reviews} 条评价）`} />
+                  <GoogleG /><Bilingual en={`Google rating ${GOOGLE_RATINGS.pj.rating} from ${GOOGLE_RATINGS.pj.reviews} reviews`} zh={`Google 评分 ${GOOGLE_RATINGS.pj.rating}（${GOOGLE_RATINGS.pj.reviews} 条评价）`} />
                 </span>
               </div>
 
@@ -444,8 +445,7 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
                   <span className="bg-gold text-gray-900 text-xs font-bold px-3 py-1 rounded-full">
                     <Bilingual en={puchongCentre.badge} zh="最近的中心" />
                   </span>
-                  <span className="text-gold text-sm font-semibold">Google rating {puchongCentre.rating} from {puchongCentre.reviews} reviews</span>
-                  <span className="text-gray-400 text-xs">(<Bilingual en={<>{puchongCentre.reviews} reviews</>} zh={zhCommon.reviews(puchongCentre.reviews)} />)</span>
+                  <span className="text-gold text-sm font-semibold"><GoogleG /><Bilingual en={<>Google rating {puchongCentre.rating} from {puchongCentre.reviews} reviews</>} zh={<>Google 评分 {puchongCentre.rating}（{puchongCentre.reviews} 条评价）</>} /></span>
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">{puchongCentre.fullName}</h3>
                 <p className="text-sm text-gray-500 mb-4">{puchongCentre.address}</p>
@@ -495,8 +495,7 @@ export function ElderlyCareSubangJayaContent({ locale = 'en' }: { locale?: 'en' 
                   <span className="bg-gold text-gray-900 text-xs font-bold px-3 py-1 rounded-full">
                     <Bilingual en={pjCentre.badge} zh="旗舰中心" />
                   </span>
-                  <span className="text-gold text-sm font-semibold">Google rating {pjCentre.rating} from {pjCentre.reviews} reviews</span>
-                  <span className="text-gray-400 text-xs">(<Bilingual en={<>{pjCentre.reviews} reviews</>} zh={zhCommon.reviews(pjCentre.reviews)} />)</span>
+                  <span className="text-gold text-sm font-semibold"><GoogleG /><Bilingual en={<>Google rating {pjCentre.rating} from {pjCentre.reviews} reviews</>} zh={<>Google 评分 {pjCentre.rating}（{pjCentre.reviews} 条评价）</>} /></span>
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-2">{pjCentre.fullName}</h3>
                 <p className="text-sm text-gray-500 mb-4">{pjCentre.address}</p>

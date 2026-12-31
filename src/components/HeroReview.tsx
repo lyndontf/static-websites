@@ -1,16 +1,17 @@
 import Link from 'next/link';
+import GoogleG from '@/components/GoogleG';
 import Bilingual from '@/components/Bilingual';
-import { heroReviewFor, priceLabel, priceLabelZh, INCLUDED, INCLUDED_ZH } from '@/lib/hero-review';
+import { afterReviewFor, heroReviewFor, priceLabel, priceLabelZh, INCLUDED, INCLUDED_ZH } from '@/lib/hero-review';
 
 /** The same price and review banner block as the CMS pages, for pages written in code. */
 export default function HeroReview({ path }: { path: string }) {
-  const r = heroReviewFor(path);
+  const r = heroReviewFor(path) ?? afterReviewFor(path);
   if (!r) return null;
   return (
     <div className="lt-hero-review" style={{ margin: '22px 0', maxWidth: 560, borderLeft: '3px solid #f5b942', paddingLeft: 18, color: '#fff' }}>
       <div style={{ fontSize: 19, lineHeight: 1.5, color: '#fff' }}>&ldquo;{r.quote}&rdquo;</div>
       <div style={{ marginTop: 8, fontSize: 14, color: '#fff' }}>
-        <span style={{ color: '#f5b942' }}>{'★'.repeat(r.stars)}</span> {r.who} · Google Review
+        <span className="lt-stars">{'★'.repeat(r.stars)}</span> {r.who} · <span className="lt-g-whole"><GoogleG /><Bilingual en="Google Review" zh="Google 评价" /></span>
       </div>
       {r.price && (
         <div style={{ marginTop: 14, fontSize: 16, lineHeight: 1.55, color: '#fff' }}>

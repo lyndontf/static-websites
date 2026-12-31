@@ -1,4 +1,5 @@
 import { photo } from '@/lib/small-photo';
+import GoogleG from '@/components/GoogleG';
 import Link from 'next/link';
 import { centres, allCentreCards } from '@/data/centres';
 import { zhCommon } from '@/data/zhCommon';
@@ -427,7 +428,7 @@ export function ElderlyCareSelangorContent({ locale = 'en' }: { locale?: 'en' | 
                     <span className="bg-gold text-gray-900 text-xs font-bold px-2.5 py-0.5 rounded-full">
                       <Bilingual en={c.tag} zh={selangorCentresZh[i].tag} />
                     </span>
-                    <span className="text-gold text-sm font-semibold">Google rating {c.rating} from {c.reviews} reviews</span>
+                    <span className="text-gold text-sm font-semibold"><GoogleG /><Bilingual en={<>Google rating {c.rating} from {c.reviews} reviews</>} zh={<>Google 评分 {c.rating}（{c.reviews} 条评价）</>} /></span>
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors mb-1">
                     {c.fullName}

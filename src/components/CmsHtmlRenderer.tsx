@@ -7,6 +7,7 @@ import { CENTRES } from '@/components/QuickEnquiryCard';
 import { lazyLoadImages } from '@/lib/lazy-images';
 import { smallerCardPhotos } from '@/lib/small-photo';
 import { dropGoogleSora } from '@/lib/self-hosted-fonts';
+import { addGoogleLogos } from '@/lib/google-logo';
 import { addHeroReview, addHomeRating } from '@/lib/hero-review';
 import { addReplyPromise } from '@/lib/reply-promise';
 import { addTeamFaces } from '@/lib/team-faces';
@@ -102,8 +103,9 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
     return () => observer.disconnect();
   }, []);
 
+  // The replace() drops a typed "\n" left between two blocks, which showed as text above the banner.
   // One object per page: a new one on each render would rewrite the HTML and wipe the call-back row.
-  const markup = useMemo(() => ({ __html: dropGoogleSora(smallerCardPhotos(lazyLoadImages(addDecisionBlocks(addTeamFaces(addHomeRating(addHeroReview(addReplyPromise(html), pathname), pathname), pathname), pathname)))) }), [html, pathname]);
+  const markup = useMemo(() => ({ __html: dropGoogleSora(addGoogleLogos(smallerCardPhotos(lazyLoadImages(addDecisionBlocks(addTeamFaces(addHomeRating(addHeroReview(addReplyPromise(html).replace(/(<\/header>|-->)(?:\\n)+/g, '$1'), pathname), pathname), pathname), pathname))))) }), [html, pathname]);
 
   return (
     <>

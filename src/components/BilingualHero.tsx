@@ -12,7 +12,7 @@ interface HeroText {
 // variant when the visitor has toggled the site language and this page has
 // one available. `zh` is null for pages with no translation yet, in which
 // case this always renders `en` regardless of the toggle state.
-export default function BilingualHero({ en, zh }: { en: HeroText; zh: HeroText | null }) {
+export default function BilingualHero({ en, zh, children }: { en: HeroText; zh: HeroText | null; children?: React.ReactNode }) {
   const lang = useSiteLang();
   const text = lang === 'zh' && zh ? zh : en;
 
@@ -31,6 +31,7 @@ export default function BilingualHero({ en, zh }: { en: HeroText; zh: HeroText |
           {text.subtitle}
         </p>
       )}
+      {children}
     </div>
   );
 }

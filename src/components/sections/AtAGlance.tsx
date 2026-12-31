@@ -1,5 +1,6 @@
 'use client';
 
+import GoogleG from '@/components/GoogleG';
 import { useSiteLang } from '@/lib/useSiteLang';
 
 type Highlight = { label: string; value: string; sub: string };
@@ -38,7 +39,7 @@ export default function AtAGlance({ highlights }: { highlights: Highlight[] }) {
           {highlights.map((h, i) => (
             <div key={i} className="text-center">
               <p className="text-2xl sm:text-3xl font-extrabold text-primary">{h.value}</p>
-              <p className="text-sm font-semibold text-gray-700 mt-1">{lang === 'zh' ? tr(h.label) : h.label}</p>
+              <p className="text-sm font-semibold text-gray-700 mt-1">{h.label === 'Google Rating' && <GoogleG />}{lang === 'zh' ? tr(h.label) : h.label}</p>
               <p className="text-xs text-gray-400">{lang === 'zh' ? tr(h.sub) : h.sub}</p>
             </div>
           ))}

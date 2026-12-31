@@ -1,4 +1,6 @@
 import { photo } from '@/lib/small-photo';
+import HeroReview from '@/components/HeroReview';
+import GoogleG from '@/components/GoogleG';
 import { Fragment } from 'react';
 import Link from 'next/link';
 import GlcHireSection from '@/components/sections/GlcHireSection';
@@ -338,6 +340,7 @@ export function OurServicesContent({ locale = 'en' }: { locale?: 'en' | 'zh' } =
               <Bilingual en="Call" zh={zhCommon.call} /> +6019-325-0457
             </a>
           </div>
+          <HeroReview path="/our-services" />
         </div>
       </section>
 
@@ -350,7 +353,7 @@ export function OurServicesContent({ locale = 'en' }: { locale?: 'en' | 'zh' } =
                 {i > 0 && <div className="hidden sm:block w-px h-12 bg-gray-200" />}
                 <div className="text-center flex-1 min-w-[100px]">
                   <span className="block text-4xl sm:text-5xl font-extrabold text-gray-700 leading-none">{h.value}</span>
-                  <span className="text-xs text-gray-500 mt-1 font-medium"><Bilingual en={h.label} zh={highlightsZh[i].label} /></span>
+                  <span className="text-xs text-gray-500 mt-1 font-medium">{h.label === 'Google Rating' && <GoogleG />}<Bilingual en={h.label} zh={highlightsZh[i].label} /></span>
                 </div>
               </Fragment>
             ))}
@@ -545,7 +548,7 @@ export function OurServicesContent({ locale = 'en' }: { locale?: 'en' | 'zh' } =
                     <Bilingual en={c.name} zh={CENTRE_NAME_ZH[c.name] || c.name} />
                   </p>
                   <div className="flex items-center justify-center gap-1 mt-1 text-gold text-xs">
-                    Google rating {c.rating} from {c.reviews} reviews
+                    <GoogleG /><Bilingual en={<>Google rating {c.rating} from {c.reviews} reviews</>} zh={<>Google 评分 {c.rating}（{c.reviews} 条评价）</>} />
                   </div>
                   <span className="inline-block mt-1 bg-primary/8 text-primary text-[10px] font-semibold px-2 py-0.5 rounded-full">
                     <Bilingual en={c.tag} zh={CENTRE_TAG_ZH[c.tag] || c.tag} />

@@ -17,6 +17,7 @@ export const getFullHtmlSlugs = cache(async function getFullHtmlSlugs(siteId: st
     .eq('status', 'published')
     .eq('locale', 'en')
     .eq('content->0->>type', 'html')
-    .is('content->1', null);
+    // One HTML block, or several (the careers page has the job list in the middle) whose first carries the header.
+    .or('content->1.is.null,content->0->>content.like.*glc-header*');
   return (data || []).map((r: { slug: string }) => r.slug).sort();
 });

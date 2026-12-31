@@ -1,6 +1,7 @@
 'use client';
 
 import { photo } from '@/lib/small-photo';
+import GoogleG from '@/components/GoogleG';
 import Link from 'next/link';
 import { useSiteLang } from '@/lib/useSiteLang';
 
@@ -86,7 +87,7 @@ export default function OtherCentres({
                   {resolvedLang === 'zh' ? (CENTRE_NAME_ZH[c.name] || c.name) : c.name}
                 </p>
                 <div className="flex items-center justify-center gap-1 mt-1 text-gold text-sm">
-                  Google rating {c.rating} from {c.reviews} reviews
+                  <GoogleG />{resolvedLang === 'zh' ? `Google 评分 ${c.rating}（${c.reviews} 条评价）` : `Google rating ${c.rating} from ${c.reviews} reviews`}
                 </div>
                 <span className="inline-block mt-2 bg-primary/8 text-primary text-xs font-semibold px-3 py-1 rounded-full">
                   {c.tag}

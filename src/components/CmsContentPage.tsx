@@ -1,4 +1,5 @@
 import BilingualHero from '@/components/BilingualHero';
+import HeroReview from '@/components/HeroReview';
 import ContentRenderer from '@/components/ContentRenderer';
 import { UrgentBar } from '@/components/DecisionBlocks';
 
@@ -79,7 +80,9 @@ export default function CmsContentPage({ page, plainHero = false }: { page: any;
           en={{ label: heroLabel, title: heroTitle, subtitle: heroSubtitle }}
           // The Chinese label is the Chinese title (the first Chinese H1, also the page's Chinese <title>), not the English one.
           zh={heroTitleZh ? { label: heroTitleZh, title: heroTitleZh, subtitle: heroSubtitleZh } : null}
-        />
+        >
+          {!plainHero && <HeroReview path={`/${page.slug}`} />}
+        </BilingualHero>
       </section>
 
       {/* ─── CONTENT ─── */}
