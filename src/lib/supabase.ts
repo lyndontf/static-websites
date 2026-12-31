@@ -552,6 +552,8 @@ export async function submitContactForm(formData: {
   household?: string;
   nationality?: string;
   marketing_consent?: boolean;
+  /** "Ask us to call you back": logged in LCS as a call-back request, not an enquiry, until staff have called */
+  callback?: boolean;
 }, guard: GuardFields | null): Promise<boolean> {
   if (isVisitorRegionBlocked()) return false;
   // No bot-check token (the Cloudflare script was blocked or timed out): the form shows its normal error.
@@ -561,14 +563,14 @@ export async function submitContactForm(formData: {
   // origin, a hidden trap field, the rate, the fields and Cloudflare Turnstile, then writes the row. The host and site stored with
   // the row come from the verified request origin there, so they are not sent. LCS turns Genesis website forms into enquiries
   // from that row (lyndontf/lcs#974).
-  const { lang, centre, service, area, household, nationality, marketing_consent, ...row } = formData;
+  const { lang, centre, service, area, household, nationality, marketing_consent, callback, ...row } = formData;
   const meta = formMetadata({ lang, centre, service, area, household, nationality, marketing_consent });
   try {
     const res = await fetch(`${supabaseUrl}/functions/v1/submit-website-form`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        form_type: 'contact',
+        form_type: callback ? 'callback' : 'contact',
         ...row,
         lang, centre, service, area, household, nationality, marketing_consent,
         code: meta.code, utm: meta.utm, landing: meta.landing, referrer: meta.referrer, path: meta.path,
@@ -578,7 +580,7 @@ export async function submitContactForm(formData: {
     if (!res.ok) return false;
     const out = await res.json().catch(() => null);
     if (out?.ok === true) {
-      trackLead('contact');
+      if (!callback) trackLead('contact'); // a call-back request is not a lead until staff have called
       return true;
     }
     return false;

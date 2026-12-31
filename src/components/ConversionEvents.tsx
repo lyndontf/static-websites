@@ -59,6 +59,8 @@ export default function ConversionEvents({ ads }: { ads?: AdsConversions }) {
         if (response.ok && isPost && url.includes(FORM_ENDPOINT) && typeof init?.body === 'string') {
           const formType = JSON.parse(init.body)?.form_type;
           const leadType = typeof formType === 'string' ? LEAD_TYPE[formType] : undefined;
+          // A call-back request is not a lead or a conversion until staff have called: its own event, never a key event.
+          if (formType === 'callback') send('callback_request', {});
           if (leadType) {
             send('generate_lead', { lead_type: leadType, form_type: formType });
             const sendTo = ads?.forms[formType];

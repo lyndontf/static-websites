@@ -1,7 +1,7 @@
 'use client';
 
 // "Ask us to call you back" row inside the quick enquiry card (React cards and CMS cards alike).
-// Sends a contact form; LCS turns it into an enquiry.
+// Sends a call-back request (form_type 'callback'). LCS logs it for staff to ring within 24 hours and makes it an enquiry only after the call.
 
 import { useState } from 'react';
 import { submitContactForm } from '@/lib/supabase';
@@ -54,6 +54,7 @@ export default function CallBack({ lang = 'en', centre }: { lang?: 'en' | 'zh'; 
       page_url: window.location.href,
       lang,
       centre: centre?.toLowerCase().replace(/ /g, '-'),
+      callback: true,
     }, checked);
     guard.reset();
     setState(ok ? 'done' : 'idle');
