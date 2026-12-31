@@ -14,6 +14,9 @@ export const CENTRE_CSS = `
 :root{--c-p:44 136 162;--c-p50:234 243 246;--c-p100:217 236 241;--c-p200:155 207 218;--c-p300:126 191 205;--c-p400:95 174 193;--c-p500:44 136 162;--c-p600:32 115 140;--c-p700:14 90 114;--c-p800:14 90 114;--c-p900:23 48 57;--c-s:44 136 162;--c-s50:234 243 246;--c-s500:44 136 162;--c-s600:14 90 114;--c-g:245 185 66;--c-g50:254 247 230;--c-g500:245 185 66;}
 /* every button is a pill, as on the main pages */
 :is(a,button)[class*="rounded-"][class*="px-"][class*="py-"]:is([class*="font-bold"],[class*="font-semibold"]){border-radius:999px}
+/* one width for the enquiry card, wherever it appears */
+.glc-enquiry,.hp-enquiry{width:100%;max-width:460px;margin-left:auto!important;margin-right:auto!important;justify-self:center}
+@media(min-width:1024px){.glc-enquiry,.hp-enquiry{margin-right:0!important;justify-self:end}}
 /* cards: soft layered shadow, gentle lift */
 .glc-card,.glc-service-card,.glc-loc-card,.glc-blog-card,.glc-ai-card,.glc-step,.glc-faq-list details,.glc-enquiry{box-shadow:var(--glc-shadow-sm);transition:transform .25s ease,box-shadow .25s ease}
 .glc-card:hover,.glc-loc-card:hover,.glc-blog-card:hover{box-shadow:var(--glc-shadow-lg)}
