@@ -10,6 +10,10 @@ export const CENTRE_CSS = `
  --glc-grad-gold:linear-gradient(180deg,#f9c04a 0%,#f5b942 55%,#eaa728 100%);
  --glc-texture:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%230e5a72' fill-opacity='.045'%3E%3Cpath d='M40 52c-6-6-10-10-10-13 0-3 2-5 5-5 3 0 4 1 5 3 1-2 2-3 5-3 3 0 5 2 5 5 0 3-4 7-10 13z'/%3E%3Cpath d='M120 132c-6-6-10-10-10-13 0-3 2-5 5-5 3 0 4 1 5 3 1-2 2-3 5-3 3 0 5 2 5 5 0 3-4 7-10 13z'/%3E%3C/g%3E%3C/svg%3E");
 }
+/* the older pages use Tailwind's primary / secondary / gold: point them at the same palette */
+:root{--c-p:44 136 162;--c-p50:234 243 246;--c-p100:217 236 241;--c-p200:155 207 218;--c-p300:126 191 205;--c-p400:95 174 193;--c-p500:44 136 162;--c-p600:32 115 140;--c-p700:14 90 114;--c-p800:14 90 114;--c-p900:23 48 57;--c-s:44 136 162;--c-s50:234 243 246;--c-s500:44 136 162;--c-s600:14 90 114;--c-g:245 185 66;--c-g50:254 247 230;--c-g500:245 185 66;}
+/* every button is a pill, as on the main pages */
+:is(a,button)[class*="rounded-"][class*="px-"][class*="py-"]:is([class*="font-bold"],[class*="font-semibold"]){border-radius:999px}
 /* cards: soft layered shadow, gentle lift */
 .glc-card,.glc-service-card,.glc-loc-card,.glc-blog-card,.glc-ai-card,.glc-step,.glc-faq-list details,.glc-enquiry{box-shadow:var(--glc-shadow-sm);transition:transform .25s ease,box-shadow .25s ease}
 .glc-card:hover,.glc-loc-card:hover,.glc-blog-card:hover{box-shadow:var(--glc-shadow-lg)}

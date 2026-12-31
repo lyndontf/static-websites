@@ -65,7 +65,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
     <div className="py-10 sm:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back link */}
-        <Link href="/careers" className="inline-flex items-center text-sm text-blue-600 hover:text-blue-800 mb-6">
+        <Link href="/careers" className="inline-flex items-center text-sm text-primary hover:text-primary-700 mb-6">
           <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
           Back to All Jobs
         </Link>
@@ -84,7 +84,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
                 {job.location}
               </span>
             )}
-            <span className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 px-3 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1.5 bg-primary-50 text-primary-700 px-3 py-1 rounded-full">
               {typeLabel(job.employment_type)}
             </span>
             {job.salary_range && (
@@ -126,7 +126,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
           </p>
           <a
             href={`${APPLY_FORM_BASE}?job=${job.id}`}
-            className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3.5 rounded-lg transition-colors"
+            className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-700 text-white font-semibold px-8 py-3.5 rounded-lg transition-colors"
           >
             Apply Now
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
