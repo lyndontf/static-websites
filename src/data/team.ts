@@ -21,4 +21,32 @@ export const CENTRE_NAMES: Record<CentreKey, [string, string]> = {
   'johor-bahru': ['Johor Bahru', '新山'],
 };
 
-export const TEAM: Record<CentreKey, Person[]> = { klang: [], 'petaling-jaya': [], puchong: [], kajang: [], 'johor-bahru': [] };
+const drSueLing: Person = { name: 'Dr. Phang Sue Ling', role: 'Chief of Operations', img: '/images/team/wa-avatar-dr-phang.jpg' };
+
+export const TEAM: Record<CentreKey, Person[]> = {
+  klang: [
+    { name: 'Dr. Vinoshvin Sukumaran', role: 'Doctor' },
+    { name: 'Seow Zhi Heng', role: 'Centre Manager', img: '/images/team/seow-zhi-heng.jpg' },
+    drSueLing,
+  ],
+  'petaling-jaya': [
+    drSueLing,
+    { name: 'Jenifar', role: 'Assistant Manager' },
+    { name: 'Nadirah Kamarudin', role: 'Assistant Manager' },
+  ],
+  puchong: [
+    { name: 'Dr. Nicholas Ravindrasingam', role: 'Doctor', img: '/images/team/dr-nicholas.jpg' },
+    { name: 'Sim Mong Yi', role: 'Centre Manager', img: '/images/team/sim-mong-yi.jpg' },
+    { name: 'Care Rolyne', role: 'Assistant Manager', img: '/images/team/care-rolyne.jpg' },
+  ],
+  kajang: [
+    drSueLing,
+    { name: 'Mukhlisah Thien', role: 'Assistant Manager', img: '/images/team/mukhlisah.jpg' },
+    { name: 'Nur Hidayah', role: 'Assistant Manager', img: '/images/team/hidayah.jpg' },
+  ],
+  'johor-bahru': [
+    { name: 'Dr. Rajiv Loganathan', role: 'Doctor' },
+    { name: 'Angeline Lee', role: 'Operations Manager', img: '/images/team/angeline-lee.jpg' },
+    { name: 'Nur Adriana Batrisyia', role: 'Assistant Manager' },
+  ],
+};
