@@ -71,6 +71,7 @@ section>.lt-next ol{grid-template-columns:repeat(3,1fr);gap:20px}
 section>.lt-next li{font-size:15px}
 .hp-enquiry .lt-next{margin:0 0 16px}
 .lt-team{padding:64px 24px;font-family:var(--glc-font)}
+.glc-content-leader{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
 .lt-team__head{text-align:center;max-width:620px;margin:0 auto 32px}
 .lt-team__head h2{font-size:32px;line-height:1.2;font-weight:800;color:var(--glc-ink);margin:10px 0}
 .lt-team__head p{font-size:16px;color:var(--glc-slate);margin:0}

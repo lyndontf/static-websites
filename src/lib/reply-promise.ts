@@ -3,11 +3,13 @@
 export const REPLY = {
   en: {
     full: 'We reply within 2 hours, 9 am to 6 pm. Messages at other times get a reply the next morning.',
+    step: 'We answer your questions and reply within 2 hours, 9 am to 6 pm.',
     short: 'Reply within 2 hours, 9 am to 6 pm',
     call: 'Thank you. We will call you within 2 hours, 9 am to 6 pm. At other times, we will call the next morning.',
   },
   zh: {
     full: '上午9点至下午6点，2小时内回复；其他时间的信息，我们会在次日早上回复。',
+    step: '我们解答您的疑问，上午9点至下午6点，2小时内回复。',
     short: '2小时内回复（上午9点至下午6点）',
     call: '谢谢您。上午9点至下午6点，我们会在2小时内致电给您；其他时间则在次日早上致电。',
   },

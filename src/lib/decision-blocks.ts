@@ -39,7 +39,7 @@ const EXTRAS: [string, string][] = [
   ['Physiotherapy and therapy sessions', '物理治疗及其他治疗'],
 ];
 const STEPS: [string, string, string, string][] = [
-  ['We talk', 'We answer your questions. ' + REPLY.en.full, '先聊一聊', '我们解答您的疑问。' + REPLY.zh.full],
+  ['We talk', REPLY.en.step, '先聊一聊', REPLY.zh.step],
   ['You visit', 'See the centre and meet the team. No obligation.', '参观中心', '看看环境，认识团队，无需承诺。'],
   ['You decide', 'You get a written, itemised quote. Take your time.', '由您决定', '您会收到逐项列明的书面报价，慢慢考虑。'],
 ];
