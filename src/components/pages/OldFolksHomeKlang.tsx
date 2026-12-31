@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import HeroEnquiryForm from '@/components/HeroEnquiryForm';
+import QuickEnquiryCard from '@/components/QuickEnquiryCard';
 import TownWhatsAppButton from '@/components/TownWhatsAppButton';
 import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
@@ -247,6 +247,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
         .hero-dark .text-3xl, .hero-dark .text-lg, .hero-dark .text-sm,
         .hero-dark .text-white { color: #ffffff !important; }
         .hero-dark .text-gray-900 { color: rgb(17 24 39) !important; }
+        .hero-dark .bg-white .text-gray-500 { color: rgb(107 114 128) !important; }
         .hero-dark .text-gray-800 { color: rgb(31 41 55) !important; }
         .hero-dark .text-gold { color: #FAB515 !important; }
       ` }} />
@@ -304,7 +305,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
             </div>
 
             <div>
-              <HeroEnquiryForm centreName="Klang" pageUrl="/old-folks-home-in-klang" lang={locale} />
+              <QuickEnquiryCard compact centre="Klang" lang={locale} />
             </div>
           </div>
         </div>

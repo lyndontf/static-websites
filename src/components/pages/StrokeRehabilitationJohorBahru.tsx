@@ -232,6 +232,7 @@ export function StrokeRehabilitationJohorBahruContent({ locale = 'en' }: { local
         .hero-dark .text-3xl, .hero-dark .text-lg, .hero-dark .text-sm,
         .hero-dark .text-white { color: #ffffff !important; }
         .hero-dark .text-gray-900 { color: rgb(17 24 39) !important; }
+        .hero-dark .bg-white .text-gray-500 { color: rgb(107 114 128) !important; }
         .hero-dark .text-gray-800 { color: rgb(31 41 55) !important; }
         .hero-dark .text-gold { color: #FAB515 !important; }
       ` }} />
@@ -429,7 +430,7 @@ export function StrokeRehabilitationJohorBahruContent({ locale = 'en' }: { local
                     ? 'border-2 shadow-md'
                     : 'border-gray-100 hover:border-primary/20'
                 }`}
-                style={svc.highlight ? { borderColor: '#229CD0' } : undefined}>
+                style={svc.highlight ? { borderColor: '#2c88a2' } : undefined}>
                 <div className="bg-primary/10 rounded-lg w-12 h-12 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={svc.icon} />

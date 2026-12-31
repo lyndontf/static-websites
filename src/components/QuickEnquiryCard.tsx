@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
-const CENTRES = [
+export const CENTRES = [
   { name: 'Klang', phone: '+6012 321 0457', phoneCTA: '+6012-321-0457', wa: '60123210457' },
   { name: 'Petaling Jaya', phone: '+6019 295 0457', phoneCTA: '+6019-295-0457', wa: '60192950457' },
   { name: 'Kajang', phone: '+6019 334 0457', phoneCTA: '+6019-334-0457', wa: '60193340457' },
@@ -14,7 +14,7 @@ const CENTRES = [
 const qT = {
   en: {
     label: 'Quick Enquiry',
-    heading: 'Find the Right Care for Your Loved One',
+    heading: 'Find the right care for your loved one',
     subheading: 'Our care advisors will get back to you within 24 hours.',
     selectLabel: 'Select your nearest centre',
     callLabel: 'Call us directly',
@@ -41,15 +41,21 @@ const qT = {
 interface Props {
   email?: string;
   lang?: 'en' | 'zh';
+  /** Centre preselected in the picker (a name from CENTRES). */
+  centre?: string;
+  /** The banner card used on care pages: Call and WhatsApp only. */
+  compact?: boolean;
 }
 
-export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', lang = 'en' }: Props) {
-  const [selectedIdx, setSelectedIdx] = useState(0);
+export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', lang = 'en', centre: initial, compact }: Props) {
+  const [selectedIdx, setSelectedIdx] = useState(() => Math.max(0, CENTRES.findIndex((c) => c.name === initial)));
   const centre = CENTRES[selectedIdx];
   const l = qT[lang];
 
   return (
     <div className="hp-enquiry bg-white rounded-2xl p-6 sm:p-8 shadow-2xl">
+      {/* A dark banner forces white text on its contents; this card is white. */}
+      <style>{'.hero-dark .hp-enquiry .hp-eq-label{color:#1d7fa3!important}.hero-dark .hp-enquiry h3,.hero-dark .hp-enquiry .hp-eq-phone{color:#111827!important}.hero-dark .hp-enquiry .hp-eq-sub,.hero-dark .hp-enquiry .hp-eq-muted{color:#6b7280!important}'}</style>
       <span className="hp-eq-label text-xs font-bold tracking-[.14em] uppercase text-primary mb-3 block">
         {l.label}
       </span>
@@ -62,7 +68,7 @@ export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', l
 
       {/* Centre selector */}
       <div className="mb-4">
-        <label className="block text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1.5">
+        <label className="hp-eq-muted block text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1.5">
           {l.selectLabel}
         </label>
         <div className="relative">
@@ -125,7 +131,7 @@ export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', l
         </a>
 
         {/* Email */}
-        <a
+        {!compact && <a
           href={`mailto:${email}`}
           className="flex items-center gap-3 p-3 rounded-xl bg-primary-50 hover:bg-primary-100 transition-colors group"
         >
@@ -140,16 +146,16 @@ export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', l
               {email}
             </span>
           </div>
-        </a>
+        </a>}
       </div>
 
-      <Link
+      {!compact && <Link
         href={l.contactLink}
         className="block w-full text-center bg-primary text-white py-3.5 rounded-full text-base font-bold shadow-md hover:bg-primary-600 transition-all"
       >
         {l.ctaBtn}
-      </Link>
-      <p className="text-center text-xs text-gray-400 mt-3">{l.trust}</p>
+      </Link>}
+      <p className="hp-eq-muted text-center text-xs text-gray-400 mt-3">{l.trust}</p>
     </div>
   );
 }

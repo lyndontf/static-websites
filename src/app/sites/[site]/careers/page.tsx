@@ -150,7 +150,7 @@ export default async function CareersPage({ params }: { params: Promise<SitePara
                 <Link
                   key={job.id}
                   href={`/careers/${job.id}`}
-                  className="block rounded-xl border border-blue-100 shadow-sm hover:shadow-md transition-shadow p-6"
+                  className="block rounded-xl border border-primary-100 shadow-sm hover:shadow-md transition-shadow p-6"
                   style={{ backgroundColor: '#F0F7FF' }}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -158,7 +158,7 @@ export default async function CareersPage({ params }: { params: Promise<SitePara
                       <h3 className="text-lg font-bold text-gray-900">{job.title}</h3>
                       <div className="flex flex-wrap gap-2 mt-2">
                         {job.department && (
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-primary-50 text-primary-700">
                             {job.department}
                           </span>
                         )}

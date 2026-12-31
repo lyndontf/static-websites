@@ -194,6 +194,7 @@ export function ElderlyCareJohorContent({ locale = 'en' }: { locale?: 'en' | 'zh
         .hero-dark .text-3xl, .hero-dark .text-lg, .hero-dark .text-sm,
         .hero-dark .text-white { color: #ffffff !important; }
         .hero-dark .text-gray-900 { color: rgb(17 24 39) !important; }
+        .hero-dark .bg-white .text-gray-500 { color: rgb(107 114 128) !important; }
         .hero-dark .text-gray-800 { color: rgb(31 41 55) !important; }
         .hero-dark .text-gold { color: #FAB515 !important; }
       ` }} />

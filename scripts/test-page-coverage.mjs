@@ -47,6 +47,15 @@ if (process.argv.includes('--live')) {
   console.log(`live: ${paths.length} sitemap addresses, ${Object.keys(cover.banner).length} banner pages (${skipped} blocked, not checked)`);
 }
 
+// Page code never carries its own blue: colours come from the palette (docs/STYLE-WEB.md).
+for (const dir of ['src/components/pages', 'src/app/sites/[site]']) {
+  for (const file of fs.readdirSync(dir, { recursive: true })) {
+    if (!/\.tsx$/.test(file)) continue;
+    const hit = fs.readFileSync(`${dir}/${file}`, 'utf8').match(/#229CD0|#09B7D3|\b(?:bg|text|border|from|via|to)-blue-\d+/i);
+    if (hit) problems.push(`${dir}/${file}: off-palette colour ${hit[0]}, use primary / secondary`);
+  }
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

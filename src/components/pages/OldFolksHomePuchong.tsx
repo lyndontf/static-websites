@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import HeroEnquiryForm from '@/components/HeroEnquiryForm';
+import QuickEnquiryCard from '@/components/QuickEnquiryCard';
 import TownWhatsAppButton from '@/components/TownWhatsAppButton';
 import HeroReview from '@/components/HeroReview';
 import Bilingual from '@/components/Bilingual';
@@ -241,6 +241,7 @@ export function OldFolksHomePuchongContent({ locale = 'en' }: { locale?: 'en' | 
         .hero-dark .text-3xl, .hero-dark .text-lg, .hero-dark .text-sm,
         .hero-dark .text-white { color: #ffffff !important; }
         .hero-dark .text-gray-900 { color: rgb(17 24 39) !important; }
+        .hero-dark .bg-white .text-gray-500 { color: rgb(107 114 128) !important; }
         .hero-dark .text-gray-800 { color: rgb(31 41 55) !important; }
         .hero-dark .text-gold { color: #FAB515 !important; }
       ` }} />
@@ -298,7 +299,7 @@ export function OldFolksHomePuchongContent({ locale = 'en' }: { locale?: 'en' | 
             </div>
 
             <div>
-              <HeroEnquiryForm centreName="Puchong" pageUrl="/old-folks-home-in-puchong" lang={locale} />
+              <QuickEnquiryCard compact centre="Puchong" lang={locale} />
             </div>
           </div>
         </div>

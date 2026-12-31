@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { CENTRES } from '@/components/QuickEnquiryCard';
 import { lazyLoadImages } from '@/lib/lazy-images';
 import { dropGoogleSora } from '@/lib/self-hosted-fonts';
 import { addHeroReview } from '@/lib/hero-review';
@@ -36,6 +37,21 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
       });
     }
 
+    // The enquiry card in CMS pages: picking a centre changes the Call and WhatsApp rows.
+    function pickCentre(e: Event) {
+      const select = e.target as HTMLSelectElement;
+      if (select.id !== 'glc-enquiry-centre') return;
+      const centre = CENTRES.find((c) => c.name === select.value);
+      if (!centre) return;
+      container!.querySelector('#glc-cc-call')?.setAttribute('href', `tel:+${centre.wa}`);
+      container!.querySelector('#glc-cc-whatsapp')?.setAttribute('href', `https://wa.me/${centre.wa}`);
+      for (const id of ['#glc-cc-call-value', '#glc-cc-whatsapp-value']) {
+        const el = container!.querySelector(id);
+        if (el) el.textContent = centre.phoneCTA;
+      }
+    }
+    container.addEventListener('change', pickCentre);
+
     runScripts();
 
     // If a hydration mismatch fires elsewhere on the page, React "repairs" this
@@ -46,7 +62,10 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
     const observer = new MutationObserver(() => runScripts());
     observer.observe(container, { childList: true, subtree: true });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      container.removeEventListener('change', pickCentre);
+    };
   }, [html]);
 
   return (
