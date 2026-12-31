@@ -79,6 +79,7 @@ export default function ConversionEvents({ ads }: { ads?: AdsConversions }) {
       if (eventName) send(eventName, { page_path: location.pathname });
       if (ads?.contactClick && (eventName === 'whatsapp_click' || eventName === 'click_to_call')) send('conversion', { send_to: ads.contactClick });
       if (ads?.whatsappClick && eventName === 'whatsapp_click') send('conversion', { send_to: ads.whatsappClick });
+      if (ads?.phoneClick && eventName === 'click_to_call') send('conversion', { send_to: ads.phoneClick });
     };
     document.addEventListener('click', onClick, true);
   }, [ads]);

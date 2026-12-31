@@ -8,9 +8,17 @@ export type AdsConversions = {
   contactClick?: string;
   /** send_to for a tap on a WhatsApp link only (phone taps are not counted) */
   whatsappClick?: string;
+  /** send_to for a tap on a phone link only (WhatsApp taps are counted elsewhere) */
+  phoneClick?: string;
 };
 
 export const ADS_CONVERSIONS: Record<string, AdsConversions> = {
+  // Care home site: "Website phone tap" in the Genesis Life Care Google Ads account (765-562-0199), a secondary action
+  // (reported, not used for bidding). Its WhatsApp taps are sent by the script in the site layout, so only phone taps are listed here.
+  centre: {
+    forms: {},
+    phoneClick: 'AW-837607499/-6_8CLD6htkdEMvAs48D',
+  },
   // Life Care Systems: actions in the Genesis Flex Google Ads account (977-204-8143).
   lcs: {
     forms: {
