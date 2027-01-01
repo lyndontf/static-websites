@@ -4,6 +4,8 @@ import { getPageBySlug } from '@/lib/supabase';
 import { getSiteBaseUrlBySlug, getSiteIdBySlug, type SiteParams } from '@/lib/site-context';
 import { parseSiteParam } from '@/lib/zh-urls';
 import { MS_PAGE_SLUGS, msEnabled, toMsPath } from '@/lib/ms-urls';
+import { isHtmlLangSite } from '@/lib/html-lang';
+import { HtmlLangPage, htmlLangMetadata } from '@/lib/html-lang-page';
 import { MS_META } from '@/data/ms/meta';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import JsonLd from '@/components/JsonLd';
@@ -21,11 +23,15 @@ type Params = SiteParams & { rest?: string[] };
 
 export const revalidate = 60;
 
-const isCentreBm = (siteParam: string) => parseSiteParam(siteParam).lang === 'ms';
+const isCentreBm = (siteParam: string) => { const p = parseSiteParam(siteParam); return p.lang === 'ms' && p.site === 'centre'; };
+// strokerehab.my and dementia.my: /ms is their English page with its words swapped (src/lib/html-lang.ts); there is no /ms/<slug>.
+const htmlLangSite = (siteParam: string, rest?: string[]) => { const p = parseSiteParam(siteParam); return p.lang === 'ms' && isHtmlLangSite(p.site) && !(rest && rest.length) ? p.site : null; };
 const slugOf = (rest?: string[]) => (rest && rest.length ? rest.join('/') : 'home');
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { site: siteParam, rest } = await params;
+  const hl = htmlLangSite(siteParam, rest);
+  if (hl) return htmlLangMetadata(hl, 'ms');
   if (!isCentreBm(siteParam)) {
     return catchAllMetadata({ params: Promise.resolve({ site: siteParam, slugPath: ['ms', ...(rest ?? [])] }) });
   }
@@ -62,6 +68,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 
 export default async function MsPage({ params }: { params: Promise<Params> }) {
   const { site: siteParam, rest } = await params;
+  const hl = htmlLangSite(siteParam, rest);
+  if (hl) return HtmlLangPage({ site: hl, lang: 'ms' });
   if (!isCentreBm(siteParam)) return CatchAllPage({ params: Promise.resolve({ site: siteParam, slugPath: ['ms', ...(rest ?? [])] }) });
 
   const slug = slugOf(rest);

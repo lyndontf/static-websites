@@ -12,6 +12,9 @@ import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import { getLanguageAlternates } from '@/lib/seo-alternates';
 import { hasContentZhUrls } from '@/lib/zh-urls';
 import { msAddressOf } from '@/lib/ms-urls';
+import { isHtmlLangSite } from '@/lib/html-lang';
+import { htmlLangAlternates } from '@/lib/html-lang-page';
+import { addLangSwitch } from '@/lib/html-i18n';
 import { AgencyCandidates, AgencyEligibility } from '@/components/AgencyHomeSections';
 import { GOOGLE_RATINGS, GOOGLE_GROUP } from '@/data/centres';
 import JsonLd from '@/components/JsonLd';
@@ -91,7 +94,8 @@ export async function generateMetadata({ params }: { params: Promise<SiteParams>
   return {
     title,
     description,
-    alternates: { canonical: baseUrl, languages: await getLanguageAlternates(siteId || undefined, baseUrl, 'home', zhFromContent ? ['zh'] : []) },
+    // strokerehab.my and dementia.my: /ms and /zh are this page in two more languages (src/lib/html-lang.ts).
+    alternates: { canonical: baseUrl, languages: isHtmlLangSite(siteSlug) ? htmlLangAlternates(baseUrl) : await getLanguageAlternates(siteId || undefined, baseUrl, 'home', zhFromContent ? ['zh'] : []) },
     openGraph: {
       title,
       description,
@@ -156,7 +160,7 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
               siteSlug === 'glc-hire' ? await agencyHome(page.content[0].content || '') : (
                 <>
                   <JsonLd data={buildPageJsonLd({ site: siteSlug, locale: 'en', slug: 'home', title: page.meta_title || page.title, description: page.meta_description, baseUrl: await getSiteBaseUrlBySlug(siteSlug) })} />
-                  <CmsHtmlRenderer html={page.content[0].content || ''} />
+                  <CmsHtmlRenderer html={isHtmlLangSite(siteSlug) ? addLangSwitch(page.content[0].content || '', siteSlug, 'en') : page.content[0].content || ''} />
                 </>
               )
             ) : (

@@ -5,6 +5,8 @@ import { buildLanguageMap, isNoindexSlug, isRedirectedSlug, pageUrl } from '@/li
 import { MS_PAGE_SLUGS, msEnabled } from '@/lib/ms-urls';
 import { CENTRE_EXTRA_SITEMAP_PATHS } from '@/lib/centre-sitemap';
 import { hasContentZhUrls, isCentreZhCmsSlug } from '@/lib/zh-urls';
+import { isHtmlLangSite } from '@/lib/html-lang';
+import { htmlLangAlternates } from '@/lib/html-lang-page';
 
 // Domain-aware sitemap: only the URLs of the site being asked about (from the [site] route param), so each
 // domain's sitemap can be submitted to its own Search Console property without "URL not allowed" errors.
@@ -143,6 +145,13 @@ export async function GET(_req: Request, { params }: { params: Promise<SiteParam
           alternates: {},
         });
       }
+    }
+    // strokerehab.my and dementia.my: the home page in Bahasa Malaysia and Chinese (src/lib/html-lang.ts), linked both ways.
+    if (isHtmlLangSite(siteSlug) && entries.has(baseUrl)) {
+      const home = entries.get(baseUrl)!;
+      const alternates = htmlLangAlternates(baseUrl);
+      home.alternates = alternates;
+      for (const l of ['ms', 'zh']) entries.set(`${baseUrl}/${l}`, { url: `${baseUrl}/${l}`, lastModified: home.lastModified, changeFrequency: 'weekly', priority: 0.8, alternates });
     }
     for (const post of posts || []) {
       const url = `${baseUrl}/blog/${post.slug}`;

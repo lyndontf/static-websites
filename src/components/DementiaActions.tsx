@@ -6,7 +6,13 @@
 
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
-const WA_TEXT = 'Hello, I would like to talk to a care advisor about dementia care.';
+type Lang = 'en' | 'ms' | 'zh';
+// The bar speaks the page's language: dementia.my/ms and /zh have their own CMS rows (src/lib/ms-urls.ts, zh-urls.ts).
+const TEXT: Record<Lang, { call: string; wa: string; free: string; nav: string; msg: string }> = {
+  en: { call: 'Call', wa: 'WhatsApp', free: 'Free consultation', nav: 'Contact us', msg: 'Hello, I would like to talk to a care advisor about dementia care.' },
+  ms: { call: 'Telefon', wa: 'WhatsApp', free: 'Perundingan percuma', nav: 'Hubungi kami', msg: 'Helo, saya ingin berbual dengan penasihat penjagaan tentang penjagaan demensia.' },
+  zh: { call: '致电', wa: 'WhatsApp', free: '免费咨询', nav: '联系我们', msg: '您好，我想向照护顾问咨询失智症照护的事宜。' },
+};
 
 const CONTACT = 'https://genesiscare.com.my/contact?utm_source=dementia.my&utm_medium=website&utm_campaign=dementia-guide';
 const CSS = `
@@ -31,18 +37,19 @@ const CSS = `
 .dm-row .dm-wa{background:#25D366;color:#073b1d}
 `;
 
-export default function DementiaActions({ phone }: { phone: string }) {
+export default function DementiaActions({ phone, lang = 'en' }: { phone: string; lang?: Lang }) {
+  const t = TEXT[lang];
   const digits = phone.replace(/[^\d]/g, '');
-  const wa = `https://wa.me/${digits}?text=${encodeURIComponent(WA_TEXT)}`;
+  const wa = `https://wa.me/${digits}?text=${encodeURIComponent(t.msg)}`;
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <div className="dm-bar glc-wa-fab-wrap" role="navigation" aria-label="Contact us">
-        <a className="dm-call" href={`tel:+${digits}`}>Call</a>
-        <a className="dm-wa" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a className="dm-free" href={CONTACT}>Free consultation</a>
+      <div className="dm-bar glc-wa-fab-wrap" role="navigation" aria-label={t.nav}>
+        <a className="dm-call" href={`tel:+${digits}`}>{t.call}</a>
+        <a className="dm-wa" href={wa} target="_blank" rel="noopener noreferrer">{t.wa}</a>
+        <a className="dm-free" href={CONTACT}>{t.free}</a>
       </div>
-      <FloatingWhatsApp phone={digits} message={WA_TEXT} />
+      <FloatingWhatsApp phone={digits} message={t.msg} />
     </>
   );
 }
