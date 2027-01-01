@@ -28,7 +28,6 @@ export const ZH: Record<string, string> = {
   'Your name': '您的姓名',
   'Your phone number': '您的电话号码',
   'Where would the helper come from?': '女佣来自哪个国家？',
-  'Philippines': '菲律宾',
   'Another country': '其他国家',
   'Not sure yet': '尚未确定',
   'Who needs help at home?': '家里谁需要帮助？',
