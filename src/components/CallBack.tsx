@@ -38,10 +38,10 @@ const CSS = `.lt-cb{margin-top:12px;text-align:left}
 .lt-cb .lt-cb-note{margin:8px 0 0;font-size:12px;line-height:1.5;color:#5d6f76!important;text-align:center}
 .lt-cb .lt-cb-note a{color:#0e5a72!important;text-decoration:underline}`;
 
-export default function CallBack({ lang = 'en', centre }: { lang?: 'en' | 'zh' | 'ms'; centre?: string }) {
+export default function CallBack({ lang = 'en', centre, startOpen = false, topic }: { lang?: 'en' | 'zh' | 'ms'; centre?: string; startOpen?: boolean; topic?: string }) {
   const l = t[lang];
   const guard = useFormGuard();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(startOpen);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle');
@@ -57,7 +57,7 @@ export default function CallBack({ lang = 'en', centre }: { lang?: 'en' | 'zh' |
       name: name.trim(),
       email: '',
       phone: phone.trim(),
-      message: `Please call me back${centre ? ` about the ${centre} centre` : ''}.`,
+      message: `Please call me back${centre ? ` about the ${centre} centre` : ''}${topic ? ` about ${topic}` : ''}.`,
       page_url: window.location.href,
       lang,
       centre: centre?.toLowerCase().replace(/ /g, '-'),
