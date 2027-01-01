@@ -87,7 +87,7 @@ export default function MaidsHelpersCarousel({ helpers, variant, code, phone, ag
   };
   const heading = elder ? 'Caregivers available for hire' : 'Helpers available for hire';
   return (
-    <aside aria-label={`Our service: ${heading}`} className="helpers my-8 rounded-xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-5 sm:p-6">
+    <aside id={elder ? 'caregivers-available' : 'helpers-available'} aria-label={`Our service: ${heading}`} className="helpers my-8 rounded-xl border border-[color:var(--color-line)] bg-[color:var(--color-surface)] p-5 sm:p-6">
       <div className="helpers__head">
         <div>
           <span className="inline-block rounded-full bg-[color:var(--color-ink)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">

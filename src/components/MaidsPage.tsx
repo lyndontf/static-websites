@@ -254,6 +254,11 @@ export async function MaidsHome({
               >
                 <T>Speak to a consultant</T>
               </a>
+              {heroFaces.length === 3 ? (
+                <a className="btn btn--ghost" href="#helpers-available">
+                  <T>See helpers available now</T>
+                </a>
+              ) : null}
             </div>
           </div>
           <div className="split__half">

@@ -8,6 +8,8 @@ import { useSiteLang } from '@/lib/useSiteLang';
 import MaidsPlugBox from '@/components/MaidsPlugs';
 import MaidsHelpersCarousel from '@/components/MaidsHelpersCarousel';
 import MaidsEligibility from '@/components/MaidsEligibility';
+import MaidsEnquiry from '@/components/MaidsEnquiry';
+import MaidsCostSummary from '@/components/MaidsCostSummary';
 import MaidsFlow from '@/components/MaidsFlow';
 import MaidsCards from '@/components/MaidsCards';
 import MaidsCosts from '@/components/MaidsCosts';
@@ -160,6 +162,12 @@ export default function ContentRenderer({
 
           case 'maids_costs':
             return <MaidsCosts key={i} whatsapp={`https://api.whatsapp.com/send?phone=60192240457&text=${encodeURIComponent(`Hi, I'd like to speak to a consultant about the cost of hiring a maid. Ref: ${block.code || ''}`)}`} />;
+
+          case 'maids_enquiry':
+            return <MaidsEnquiry key={i} code={block.code || ''} />;
+
+          case 'maids_cost_summary':
+            return <MaidsCostSummary key={i} />;
 
           case 'maids_docs':
             return <MaidsDocs key={i} />;
