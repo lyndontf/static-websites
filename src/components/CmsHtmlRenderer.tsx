@@ -37,6 +37,8 @@ export default function CmsHtmlRenderer({ html, lang = 'en', msHref = null }: { 
   // Where the call-back row goes in a CMS enquiry card, and the centre picked there.
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const [picked, setPicked] = useState<string>();
+  // The welcome-voucher ribbon goes across the top of the homepage hero (the centre hero ends in #top).
+  const [ribbonSlot, setRibbonSlot] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     const container = ref.current;
@@ -54,6 +56,19 @@ export default function CmsHtmlRenderer({ html, lang = 'en', msHref = null }: { 
         newScript.textContent = oldScript.textContent;
         oldScript.parentNode?.replaceChild(newScript, oldScript);
       });
+    }
+
+    function addRibbonSlot() {
+      if (!container || !(pathname === '/' || pathname === '/zh')) return;
+      const hero = container.querySelector<HTMLElement>('section.glc-hero');
+      if (!hero) return;
+      let el = hero.querySelector<HTMLElement>(':scope > .lt-rib-slot');
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'lt-rib-slot';
+        hero.prepend(el);
+      }
+      setRibbonSlot(el);
     }
 
     function addCallBackSlot() {
@@ -87,20 +102,21 @@ export default function CmsHtmlRenderer({ html, lang = 'en', msHref = null }: { 
 
     runScripts();
     addCallBackSlot();
+    addRibbonSlot();
 
     // If a hydration mismatch fires elsewhere on the page, React "repairs" this
     // subtree by wholesale-replacing its innerHTML with the original (unexecuted)
     // server HTML — silently killing every listener the scripts above attached.
     // Since the effect's [html] dependency never changes, it won't re-fire on its
     // own, so watch the subtree directly and re-run against any fresh script tags.
-    const observer = new MutationObserver(() => { runScripts(); addCallBackSlot(); });
+    const observer = new MutationObserver(() => { runScripts(); addCallBackSlot(); addRibbonSlot(); });
     observer.observe(container, { childList: true, subtree: true });
 
     return () => {
       observer.disconnect();
       container.removeEventListener('change', pickCentre);
     };
-  }, [html]);
+  }, [html, pathname]);
 
   // The page's own language button sets <html lang>; the call-back row follows it.
   const [chinese, setChinese] = useState(false);
@@ -133,6 +149,10 @@ export default function CmsHtmlRenderer({ html, lang = 'en', msHref = null }: { 
           <WelcomeVoucher lang={chinese || pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />
         </>,
         slot,
+      )}
+      {ribbonSlot && createPortal(
+        <WelcomeVoucher variant="ribbon" lang={chinese || pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />,
+        ribbonSlot,
       )}
     </>
   );
