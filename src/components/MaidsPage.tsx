@@ -218,7 +218,11 @@ export async function MaidsHome({
 }) {
   const zh = await prepareZh(page, 'home', blocksZh);
   const only = zhOnly && zh ? zh : null;
-  const { title, body } = only || prepare(page, await withMaidsExtras('home', blocks));
+  const extras = await withMaidsExtras('home', blocks);
+  const { title, body } = only || prepare(page, extras);
+  // Hero pictures: the first three helpers from the published list below (photo only: no names or details), else the care photo.
+  const hb: any = (extras as any[]).find((b) => b.type === 'maids_helpers' && b.variant === 'maid');
+  const heroFaces: string[] = ((hb?.helpers as any[]) || []).map((h) => h.photo).filter((u) => typeof u === 'string' && u.startsWith('http')).slice(0, 3);
   const href = only ? zhHref(zhSlugs) : same;
   const lead: string = page.meta_description || '';
   const photo = page.featured_image_url ? { src: page.featured_image_url as string, alt: '', pos: undefined as string | undefined } : MAIDS_PHOTOS.care;
@@ -253,8 +257,18 @@ export async function MaidsHome({
             </div>
           </div>
           <div className="split__half">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="photo photo--4x3" src={photo.src} alt={photo.alt} width={1400} height={1050} fetchPriority="high" style={{ objectPosition: photo.pos }} />
+            {heroFaces.length === 3 ? (
+              <div className="hero-faces">
+                {heroFaces.map((u, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={i} src={u} alt="" width={240} height={300} loading={i === 0 ? 'eager' : 'lazy'} />
+                ))}
+                <p className="hero-faces__note"><T>Helpers on our books, available now</T></p>
+              </div>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="photo photo--4x3" src={photo.src} alt={photo.alt} width={1400} height={1050} fetchPriority="high" style={{ objectPosition: photo.pos }} />
+            )}
           </div>
         </div>
       </section>

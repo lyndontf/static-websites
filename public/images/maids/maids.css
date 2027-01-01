@@ -1234,3 +1234,8 @@ body.mim { --font-sans: var(--font-hanken), "Hanken Grotesk", system-ui, -apple-
 .nav--desktop .nav__link[aria-current="page"] { box-shadow: none; background: transparent; }
 .nav--desktop .nav__link::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 6px; height: 3px; border-radius: 0; background: var(--color-primary); transform: scaleX(0); transform-origin: left; transition: transform 0.18s var(--ease); }
 .nav--desktop .nav__link[aria-current="page"]::after, .nav--desktop .nav__link:hover::after, .nav--desktop .nav__link:focus-visible::after { transform: scaleX(1); }
+
+/* Home hero: three helper photos */
+.hero-faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hero-faces img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 16px; background: #e7f0f2; }
+.hero-faces__note { grid-column: 1 / -1; margin: 2px 0 0; font-size: 14px; font-weight: 700; color: #0e5a52; }

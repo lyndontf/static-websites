@@ -19,6 +19,7 @@ export const ZH: Record<string, string> = {
   'Official links': '官方链接',
   'Our services': '我们的服务',
   Menu: '菜单',
+  'Helpers on our books, available now': '我们名册上的待聘女佣',
   'Ask us on WhatsApp': 'WhatsApp 咨询',
   'WhatsApp now': '立即 WhatsApp',
   Learn: '了解',
