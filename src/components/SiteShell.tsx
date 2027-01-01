@@ -14,6 +14,7 @@ import { fromMsPath, isMsPath, msSlugOfPath } from '@/lib/ms-urls';
 import type { SiteSettings } from '@/lib/supabase';
 import { PRIVACY_PATH } from '@/lib/privacy-path';
 import { centreForPath } from '@/lib/centre-whatsapp';
+import GtaContactBar from '@/components/GtaContactBar';
 
 interface SiteShellProps {
   siteSlug: string;
@@ -95,6 +96,8 @@ export default function SiteShell({
         {isCmsSite && siteSlug !== 'maids' && settings?.seo_defaults?.whatsapp_fab_phone && (
           <FloatingWhatsApp phone={settings.seo_defaults.whatsapp_fab_phone} message={settings.seo_defaults.whatsapp_fab_message} />
         )}
+        {/* Genesis Training Academy: call / WhatsApp / apply bar and tap-to-call links (no reply time is promised). */}
+        {siteSlug === 'gta' && <GtaContactBar phone={settings?.contact_phone || '+60 19-726 0457'} />}
         {/* Not on the agency-branded pages: their WhatsApp is for workers, not families. */}
         {!isCmsSite && !isAgencyPage && <CentreContact pathname={pathname} />}
       </LangProvider>
