@@ -46,6 +46,11 @@ export default function MaidsWhatsAppWidget({ phone }: { phone: string }) {
   const accum = useRef(0);
   const last = useRef(0);
 
+  // On a phone the open chat card sat over the two buttons in the hero, so there it starts as the small green button.
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 560px)').matches) setDismissed(true);
+  }, []);
+
   useEffect(() => {
     last.current = window.scrollY;
     const onScroll = () => {
