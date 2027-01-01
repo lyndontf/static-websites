@@ -41,6 +41,7 @@ export const ZH: Record<string, string> = {
   'Speak to a consultant': '联系顾问',
   'Licensed agency': '持牌机构',
   'PEA Licence B No. 1681': 'PEA 执照 B 号 1681',
+  'Agensi Pekerjaan Genesis Life Care Sdn Bhd, PEA Licence B No. 1681, valid to 14 Sep 2027': 'Agensi Pekerjaan Genesis Life Care Sdn Bhd，PEA 执照 B 号 1681，有效期至 2027 年 9 月 14 日',
   'Official sources': '官方来源',
   'Rules checked against the official pages, last checked 5 November 2026': '规则已对照官方页面核对，最近核对日期：2026年11月5日',
   'Your family is the employer': '您的家庭是雇主',
