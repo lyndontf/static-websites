@@ -8,6 +8,7 @@ import { getPageBySlug, getSiteSettings, getPublishedPosts } from '@/lib/supabas
 import { getSiteIdBySlug, getSiteBaseUrlBySlug, type SiteParams } from '@/lib/site-context';
 import ContentRenderer from '@/components/ContentRenderer';
 import QuickEnquiryCard from '@/components/QuickEnquiryCard';
+import WelcomeVoucher from '@/components/WelcomeVoucher';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import { getLanguageAlternates } from '@/lib/seo-alternates';
 import { hasContentZhUrls } from '@/lib/zh-urls';
@@ -318,6 +319,7 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
       />
       {/* ─── HERO ─── */}
       <section className="hp-hero relative overflow-hidden">
+        <div className="relative z-20"><WelcomeVoucher variant="ribbon" /></div>
         {/* Background image */}
         <img
           {...photo('/images/general/hero-main.jpeg')}

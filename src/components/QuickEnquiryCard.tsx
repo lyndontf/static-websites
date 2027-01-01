@@ -1,10 +1,9 @@
 'use client';
 
 import { REPLY } from '@/lib/reply-promise';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import CallBack from '@/components/CallBack';
-import WelcomeVoucher from '@/components/WelcomeVoucher';
 
 export const CENTRES = [
   { name: 'Klang', phone: '+6012 321 0457', phoneCTA: '+6012-321-0457', wa: '60123210457' },
@@ -54,6 +53,11 @@ export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', l
   const [selectedIdx, setSelectedIdx] = useState(() => Math.max(0, CENTRES.findIndex((c) => c.name === initial)));
   const centre = CENTRES[selectedIdx];
   const l = qT[lang];
+  // tells the voucher ribbon at the top of the hero which centre is chosen
+  useEffect(() => {
+    (window as unknown as { __ltCentre?: string }).__ltCentre = centre.name;
+    window.dispatchEvent(new CustomEvent('lt-centre', { detail: centre.name }));
+  }, [centre.name]);
 
   return (
     <div className="hp-enquiry bg-white rounded-2xl p-6 sm:p-8 shadow-2xl">
@@ -152,7 +156,6 @@ export default function QuickEnquiryCard({ email = 'hello@genesiscare.com.my', l
         </a>}
       </div>
       <div className="-mt-2 mb-5"><CallBack lang={lang} centre={centre.name} /></div>
-      <WelcomeVoucher lang={lang} centre={centre.name} />
 
       {!compact && <Link
         href={l.contactLink}

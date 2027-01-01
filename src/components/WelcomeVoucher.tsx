@@ -35,6 +35,13 @@ const CSS = `.lt-wv{margin:0 0 16px}
 .lt-wv .lt-wv-bar b{flex:1;font-size:14px;line-height:1.25;color:#173039!important}
 .lt-wv .lt-wv-bar small{display:block;font-weight:400;font-size:11px;color:#5d6f76!important}
 .lt-wv .lt-wv-bar span{flex:none;padding:6px 12px;border-radius:999px;background:#2c88a2;color:#fff!important;font-weight:700;font-size:13px}
+.lt-wv-rib{margin:0}
+.lt-wv-ribbon{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#f5b93a,#ffd56b,#f5b93a);color:#1f2a30}
+.lt-wv-ribmain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;width:100%;padding:9px 44px 9px 14px;border:0;background:none;cursor:pointer;color:#1f2a30!important;font-size:14px}
+.lt-wv-ribmain b{font-size:15px;font-weight:800;color:#1f2a30!important}
+.lt-wv-ribmain em{font-style:normal;font-size:13px;color:#3b3014!important}
+.lt-wv-ribmain span{padding:4px 14px;border-radius:999px;background:#173039;color:#fff!important;font-weight:700;font-size:13px}
+.lt-wv-ribx{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:rgba(0,0,0,.08);font-size:18px;line-height:1;cursor:pointer;color:#1f2a30}
 .lt-wv-back{position:fixed;inset:0;z-index:2147483000;background:rgba(10,30,40,.6);display:flex;align-items:center;justify-content:center;padding:16px}
 .lt-wv-dlg{width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:18px;background:#fff;padding:20px;text-align:left;color:#173039}
 .lt-wv-dlg h4{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0e5a72!important}
@@ -48,7 +55,20 @@ const CSS = `.lt-wv{margin:0 0 16px}
 .lt-wv-dlg .lt-wv-close{float:right;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#5d6f76}`;
 
 /** `centre` is the name as in CENTRES ('Kajang', 'Johor Bahru'). */
-export default function WelcomeVoucher({ lang = 'en', centre }: { lang?: 'en' | 'zh'; centre?: string }) {
+export default function WelcomeVoucher({ lang = 'en', centre: centreProp, variant = 'card' }: { lang?: 'en' | 'zh'; centre?: string; variant?: 'card' | 'ribbon' }) {
+  // The ribbon sits across the top of the hero and follows the centre chosen in the enquiry card (it announces it as 'lt-centre').
+  const [picked, setPicked] = useState<string | undefined>(() => (typeof window !== 'undefined' ? (window as unknown as { __ltCentre?: string }).__ltCentre : undefined));
+  useEffect(() => {
+    if (variant !== 'ribbon') return;
+    const on = (e: Event) => setPicked((e as CustomEvent<string>).detail);
+    window.addEventListener('lt-centre', on);
+    return () => window.removeEventListener('lt-centre', on);
+  }, [variant]);
+  const centre = variant === 'ribbon' ? picked : centreProp;
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    try { const at = Number(localStorage.getItem('lt-wv-ribbon-closed') || 0); if (at && Date.now() - at < 30 * 864e5) setHidden(true); } catch { /* no storage */ }
+  }, []);
   const l = t[lang];
   const slug = centre?.toLowerCase().replace(/ /g, '-') ?? '';
   const centreId = VOUCHER_CENTRES[slug];
@@ -73,7 +93,7 @@ export default function WelcomeVoucher({ lang = 'en', centre }: { lang?: 'en' | 
     return () => { live = false; };
   }, [centreId]);
 
-  if (!centreId || !offer) return null;
+  if (!centreId || !offer || (variant === 'ribbon' && hidden && !open)) return null;
   const rm = Number(offer.amount).toLocaleString('en-MY', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
   async function send(e: React.FormEvent) {
@@ -124,12 +144,23 @@ export default function WelcomeVoucher({ lang = 'en', centre }: { lang?: 'en' | 
   );
 
   return (
-    <div className="lt-wv" data-testid="welcome-voucher">
+    <div className={variant === 'ribbon' ? 'lt-wv lt-wv-rib' : 'lt-wv'} data-testid="welcome-voucher">
       <style>{CSS}</style>
+      {variant === 'ribbon' ? (
+        <div className="lt-wv-ribbon">
+          <button type="button" className="lt-wv-ribmain" onClick={() => setOpen(true)}>
+            <b>{state === 'done' ? message : l.off(rm)}</b>
+            <em>{state === 'done' ? l.title : l.sub}</em>
+            {state !== 'done' && <span>{l.claim}</span>}
+          </button>
+          <button type="button" className="lt-wv-ribx" aria-label="Close" onClick={() => { setHidden(true); try { localStorage.setItem('lt-wv-ribbon-closed', String(Date.now())); } catch { /* no storage */ } }}>×</button>
+        </div>
+      ) : (
       <button type="button" className="lt-wv-bar" onClick={() => setOpen(true)}>
         <b>{state === 'done' ? message : l.off(rm)}<small>{state === 'done' ? l.title : l.sub}</small></b>
         {state !== 'done' && <span>{l.claim}</span>}
       </button>
+      )}
       {open && typeof document !== 'undefined' && createPortal(<><style>{CSS}</style>{form}</>, document.body)}
     </div>
   );
