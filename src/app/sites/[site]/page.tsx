@@ -318,7 +318,7 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
       {/* ─── HERO ─── */}
-      <section className="hp-hero relative overflow-hidden">
+      <section className="hp-hero relative overflow-hidden [&:has(.lt-wv-ribbon)]:!pt-0">
         <div className="relative z-20"><WelcomeVoucher variant="ribbon" /></div>
         {/* Background image */}
         <img
