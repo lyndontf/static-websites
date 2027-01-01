@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppWidget from '@/components/WhatsAppWidget';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import AgencyPhoneBar from '@/components/AgencyPhoneBar';
 import CentreContact from '@/components/CentreContact';
 import LayoutWrapper from '@/components/LayoutWrapper';
 import { centreNavEN } from '@/lib/nav';
@@ -97,6 +98,7 @@ export default function SiteShell({
           <FloatingWhatsApp phone={settings.seo_defaults.whatsapp_fab_phone} message={settings.seo_defaults.whatsapp_fab_message} />
         )}
         {siteSlug === 'dementia' && <DementiaActions phone={settings?.contact_phone || '+60193250457'} />}
+        {siteSlug === 'glc-hire' && <AgencyPhoneBar />}
         {/* Not on the agency-branded pages: their WhatsApp is for workers, not families. */}
         {!isCmsSite && !isAgencyPage && <CentreContact pathname={pathname} />}
       </LangProvider>
