@@ -36,6 +36,14 @@ section:has(> .glc-hero-grid){
   .glc-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -28px rgba(18,48,58,.4)}
 }
 
+/* Phones, every page: card rows of four (and rows of six) sit two across instead of one under another. Below 360px they stay single. */
+@media (min-width:360px) and (max-width:767px){
+  .glc-grid-4,.glc-grid-3:has(>:nth-child(6)){grid-template-columns:1fr 1fr!important;gap:10px!important}
+  :is(.glc-grid-4,.glc-grid-3:has(>:nth-child(6)))>.glc-card,:is(.glc-grid-4,.glc-grid-3:has(>:nth-child(6)))>.glc-feature{padding:14px!important}
+  :is(.glc-grid-4,.glc-grid-3:has(>:nth-child(6)))>*  h3{font-size:15px!important;line-height:1.25!important}
+  :is(.glc-grid-4,.glc-grid-3:has(>:nth-child(6)))>*  p{font-size:13px!important;line-height:1.45!important}
+}
+
 /* Phones: a shorter home page. Cards sit two across or swipe sideways instead of stacking one under another. */
 @media (max-width:767px){
   .glc-section{padding-top:40px!important;padding-bottom:40px!important}
