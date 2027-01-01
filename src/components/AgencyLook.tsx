@@ -11,7 +11,7 @@ section:has(> .glc-hero-grid){
 }
 .glc-hero-grid>img{box-shadow:0 26px 60px -30px rgba(18,48,58,.45)!important}
 @media (min-width:768px){.glc-hero-grid>img{box-shadow:0 26px 60px -30px rgba(18,48,58,.45),12px 12px 0 0 #F5B72E!important}}
-.glc-hero-stats{background-image:linear-gradient(135deg,#2E6478 0%,#3B7A90 100%)!important}
+.glc-hero-stats{background-image:linear-gradient(135deg,#2E6478 0%,#357085 100%)!important}
 
 /* Tinted sections fade in and out of white and carry the faint texture. */
 .glc-section--tint{
@@ -20,12 +20,14 @@ section:has(> .glc-hero-grid){
 }
 /* Statistics band: the site's own teal (#2E6478, a little lighter to the right) with a gold top line. Not near-black. */
 .glc-section--dark{
-  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px),linear-gradient(135deg,#2E6478 0%,#3B7A90 100%)!important;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px),linear-gradient(135deg,#2E6478 0%,#357085 100%)!important;
   background-size:22px 22px,auto!important;border-top:4px solid #F5B72E;
 }
+/* Labels on the teal bands: pale enough for 4.5:1 or better on #2E6478 to #357085. */
+.glc-section--dark .glc-stat-row__label,.glc-hero-stats .glc-stat-row__label{color:#e6f4f8!important}
 /* Closing call to action: teal to gold, the gold kept to the far corner away from the words. */
 .glc-cta{
-  background-image:radial-gradient(520px 260px at 12% 0%,rgba(255,255,255,.12),transparent 70%),linear-gradient(118deg,#2E6478 0%,#3B7A90 62%,#B8860F 135%)!important;
+  background-image:radial-gradient(520px 260px at 12% 0%,rgba(255,255,255,.12),transparent 70%),linear-gradient(118deg,#2E6478 0%,#357085 62%,#B8860F 135%)!important;
   box-shadow:0 30px 60px -36px rgba(18,48,58,.55);
 }
 .glc-cta h2,.glc-cta p{color:#fff!important}
