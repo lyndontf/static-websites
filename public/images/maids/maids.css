@@ -1288,3 +1288,18 @@ aside.plug--centres { background: linear-gradient(180deg, var(--color-surface) 0
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .flow__step:hover, .helper-card:hover, .doc-card:hover, .centre-card:hover { transform: translateY(-3px); box-shadow: 0 20px 34px -20px rgba(14, 90, 114, 0.7); }
 }
+
+/* Bolder look, 1 Jan 2027 (CSS only; no structure or words changed): deep teal hero with white text, framed photos, floating trust bar,
+   a short gold rule above every prose heading. Text sits on the deep teal only, with contrast above 7:1. */
+.hero { background: radial-gradient(800px 420px at 90% -10%, rgba(44, 136, 162, 0.55), transparent 62%), radial-gradient(600px 360px at 0% 110%, rgba(250, 181, 21, 0.14), transparent 60%), linear-gradient(135deg, #0a3f51 0%, #0e5a72 60%, #1b7590 100%); }
+.hero, .hero .display, .hero h1, .hero p { color: #fff; }
+.hero .eyebrow { color: var(--color-accent); }
+.hero .btn--primary { background: #fff; border-color: #fff; color: var(--color-primary); box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.6); }
+.hero .btn--primary:hover { background: var(--color-primary-tint); color: var(--color-primary-hover); }
+.hero .btn--ghost { border-color: rgba(255, 255, 255, 0.85); color: #fff; }
+.hero .btn--ghost:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.hero-faces__note { color: #fff; }
+.hero-faces img { border: 3px solid rgba(255, 255, 255, 0.9); box-shadow: 0 22px 38px -16px rgba(0, 0, 0, 0.65); }
+.hero .photo { box-shadow: 0 26px 48px -18px rgba(0, 0, 0, 0.6); }
+.trustbar { position: relative; z-index: 1; box-shadow: 0 20px 36px -28px rgba(14, 90, 114, 0.8); }
+.mim-prose h2::before { content: ""; display: block; width: 44px; height: 4px; margin-bottom: 12px; border-radius: 2px; background: var(--color-accent); }

@@ -55,10 +55,22 @@ const CSS = `
 .gta-card{box-shadow:0 1px 2px rgba(14,74,82,.06),0 8px 22px -12px rgba(14,74,82,.22)}
 .gta-card--raised{box-shadow:0 2px 4px rgba(14,74,82,.08),0 18px 40px -16px rgba(14,74,82,.35);border-top:3px solid #16B3B8}
 .gta-btn--primary{background-image:linear-gradient(135deg,#1cc3c8,#16B3B8 55%,#0f9aa0);box-shadow:0 6px 16px -6px rgba(22,179,184,.65)}
-.gta-section--dark,.gta-stats,.gta-cta{background-image:radial-gradient(70% 90% at 15% 0,rgba(95,211,214,.16),transparent 65%),radial-gradient(60% 80% at 100% 100%,rgba(22,179,184,.18),transparent 60%)}
+.gta-section--dark,.gta-cta{background-image:radial-gradient(70% 90% at 15% 0,rgba(95,211,214,.16),transparent 65%),radial-gradient(60% 80% at 100% 100%,rgba(22,179,184,.18),transparent 60%)}
 .gta-hero:not(.gta-hero--photo){background-image:radial-gradient(55% 70% at 8% 10%,rgba(95,211,214,.22),transparent 65%),linear-gradient(180deg,#f4fbfb,#fff)}
 /* Below 1080px the site's stylesheet drops the hero portrait; show it as a small picture under the text (same 67 KB file). */
 @media (max-width:1080px){.gta-hero--photo{padding-bottom:0;flex-direction:column;align-items:stretch;justify-content:center}.gta-hero--photo::after{content:"";display:block;width:100%;flex:none;height:clamp(200px,52vw,320px);margin-top:20px;background:url(https://hztfeqfnvwzkaeiwldmd.supabase.co/storage/v1/object/public/sites/gta/hero/hero-caregiver.webp) no-repeat right bottom/contain}}
+/* 1 Jan 2027: the stats row had its own copy of the band light (a visible box inside the band) and sat at the left with two figures;
+   it is centred now. Five programme cards: the last row is centred instead of leaving a gap at the right. */
+.gta-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:24px clamp(40px,9vw,140px);text-align:center}
+@media (min-width:900px){.gta-grid-3:has(.gta-programme){display:flex;flex-wrap:wrap;justify-content:center}.gta-grid-3:has(.gta-programme)>.gta-programme{flex:0 1 calc((100% - 48px)/3)}}
+/* Bolder home page (1 Jan 2027), scoped to the page that has the photo hero. Photos are GTA's own published ones. Study / work-and-study cards get a
+   photo on top; the closing section sits on a deep teal band over the facility photo. */
+.cms-html-page:has(.gta-hero--photo) .gta-grid-2:has(.gta-card--raised)>.gta-card{overflow:hidden}
+.cms-html-page:has(.gta-hero--photo) .gta-grid-2:has(.gta-card--raised)>.gta-card::before{content:"";display:block;height:190px;margin:-24px -24px 20px;background:center/cover no-repeat}
+.cms-html-page:has(.gta-hero--photo) .gta-grid-2:has(.gta-card--raised)>.gta-card:nth-child(1)::before{background-image:url(https://hztfeqfnvwzkaeiwldmd.supabase.co/storage/v1/object/public/sites/gta/photos/programme-caregiver.jpg)}
+.cms-html-page:has(.gta-hero--photo) .gta-grid-2:has(.gta-card--raised)>.gta-card:nth-child(2)::before{background-image:url(https://hztfeqfnvwzkaeiwldmd.supabase.co/storage/v1/object/public/sites/gta/photos/work-study.jpg)}
+.cms-html-page:has(.gta-hero--photo)>section:last-of-type{background:linear-gradient(100deg,rgba(9,58,65,.95),rgba(14,74,82,.80)),url(https://hztfeqfnvwzkaeiwldmd.supabase.co/storage/v1/object/public/sites/gta/photos/about-facility.jpg) center/cover}
+.cms-html-page:has(.gta-hero--photo)>section:last-of-type :is(h2,p,h3){color:#fff!important}
 @media (prefers-reduced-motion:no-preference){
   .gta-card--hover,.gta-btn{transition:transform .18s ease,box-shadow .18s ease}
   .gta-card--hover:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(14,74,82,.08),0 20px 36px -14px rgba(14,74,82,.38)}
