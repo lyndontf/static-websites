@@ -1,0 +1,57 @@
+// Agensi (glc-hire) look: stronger top banner, section backgrounds and closing call to action, and a shorter phone home page.
+// CSS only: no scripts, no images, so nothing extra to download. Colours are the site's own (--glc-teal #2E6478, ink #1F3A42, gold #F5B72E).
+// Gold sits on edges and lines only, never behind words. Movement is a small lift on hover, off for visitors who prefer less motion.
+// The classes (glc-*) come from the CMS pages; see docs/STYLE-WEB.md ("Agensi look").
+
+const CSS = `
+/* Top banner: soft gold light top right, teal top left, a faint dot texture. */
+section:has(> .glc-hero-grid){
+  background-image:radial-gradient(900px 420px at 88% -8%,rgba(245,183,46,.22),transparent 60%),radial-gradient(1000px 520px at 0% 0%,rgba(46,100,120,.14),transparent 62%),radial-gradient(rgba(46,100,120,.10) 1px,transparent 1.3px)!important;
+  background-size:auto,auto,22px 22px!important;
+}
+.glc-hero-grid>img{box-shadow:0 26px 60px -30px rgba(18,48,58,.45)!important}
+@media (min-width:768px){.glc-hero-grid>img{box-shadow:0 26px 60px -30px rgba(18,48,58,.45),12px 12px 0 0 #F5B72E!important}}
+.glc-hero-stats{background-image:linear-gradient(135deg,#1A3640 0%,#2E6478 100%)!important}
+
+/* Tinted sections fade in and out of white and carry the faint texture. */
+.glc-section--tint{
+  background-image:radial-gradient(rgba(46,100,120,.08) 1px,transparent 1.3px),linear-gradient(180deg,#fff 0,#EDF3F5 80px,#EDF3F5 calc(100% - 80px),#fff 100%);
+  background-size:22px 22px,auto;
+}
+/* Statistics band: deep teal with a gold top line. */
+.glc-section--dark{
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px),linear-gradient(135deg,#1A3640 0%,#2E6478 100%)!important;
+  background-size:22px 22px,auto!important;border-top:4px solid #F5B72E;
+}
+/* Closing call to action: teal to gold, the gold kept to the far corner away from the words. */
+.glc-cta{
+  background-image:radial-gradient(520px 260px at 12% 0%,rgba(255,255,255,.12),transparent 70%),linear-gradient(118deg,#1A3640 0%,#2E6478 62%,#B8860F 135%)!important;
+  box-shadow:0 30px 60px -36px rgba(18,48,58,.55);
+}
+.glc-cta h2,.glc-cta p{color:#fff!important}
+/* Small gold rule before each section label. */
+.glc-eyebrow::before{content:"";display:inline-block;width:22px;height:3px;margin-right:8px;vertical-align:middle;border-radius:2px;background:#F5B72E}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .glc-card{transition:transform .2s ease,box-shadow .2s ease}
+  .glc-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -28px rgba(18,48,58,.4)}
+}
+
+/* Phones: a shorter home page. Cards sit two across or swipe sideways instead of stacking one under another. */
+@media (max-width:767px){
+  .glc-section{padding-top:40px!important;padding-bottom:40px!important}
+  #why .glc-grid-3,#process .glc-grid-4{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  #why .glc-card,#process .glc-card{padding:14px!important}
+  #why .glc-feature h3,#process .glc-card h3{font-size:15px!important;line-height:1.25!important}
+  #why .glc-feature p,#process .glc-card p{font-size:13px!important;line-height:1.45!important}
+  #why .glc-feature__icon{width:36px!important;height:36px!important;margin-bottom:8px!important}
+  #services .glc-grid-3,#more-ways .glc-grid-3,#stories .glc-grid-4{
+    display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin-inline:-20px;padding:4px 20px 14px;scrollbar-width:none}
+  #services .glc-grid-3::-webkit-scrollbar,#more-ways .glc-grid-3::-webkit-scrollbar,#stories .glc-grid-4::-webkit-scrollbar{display:none}
+  #services .glc-grid-3>*,#more-ways .glc-grid-3>*,#stories .glc-grid-4>*{flex:0 0 82%;scroll-snap-align:start}
+}
+`;
+
+export default function AgencyLook() {
+  return <style dangerouslySetInnerHTML={{ __html: CSS }} />;
+}
