@@ -95,7 +95,7 @@ export async function generateMetadata({ params }: { params: Promise<SiteParams>
     title,
     description,
     // strokerehab.my and dementia.my: /ms and /zh are this page in two more languages (src/lib/html-lang.ts).
-    alternates: { canonical: baseUrl, languages: isHtmlLangSite(siteSlug) ? htmlLangAlternates(baseUrl) : await getLanguageAlternates(siteId || undefined, baseUrl, 'home', zhFromContent ? ['zh'] : []) },
+    alternates: { canonical: baseUrl, languages: isHtmlLangSite(siteSlug) ? htmlLangAlternates(baseUrl) : await getLanguageAlternates(siteId || undefined, baseUrl, 'home', [...(zhFromContent ? ['zh'] : []), ...(siteSlug === 'maids' ? ['ms'] : [])]) },
     openGraph: {
       title,
       description,

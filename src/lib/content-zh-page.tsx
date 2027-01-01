@@ -7,6 +7,7 @@ import { localizeBlockLinks, pathOfSlug, plainText, zhDescription } from '@/lib/
 import { transformMaidsBlocks } from '@/lib/maids-blocks';
 import MaidsPage, { MaidsHome } from '@/components/MaidsPage';
 import { MaidsPageSchema } from '@/components/MaidsSchema';
+import { hasMaidsMs } from '@/lib/maids-ms-urls';
 
 // The Chinese address of a CMS page whose Chinese text is its content_zh (sites in CONTENT_ZH_SITES, src/lib/zh-urls.ts):
 // /zh (home) and /zh/<slug>, rendered in Chinese on the server. Used by src/app/sites/[site]/zh/page.tsx and
@@ -51,7 +52,7 @@ export async function contentZhMetadata(site: string, slug: string): Promise<Met
   const title = page.meta_title_zh?.trim() || h1 || page.title;
   const description = page.meta_description_zh?.trim() || (lead ? zhDescription(lead) : undefined);
   const url = `${baseUrl}${pathOfSlug(slug, 'zh')}`;
-  const languages = await getLanguageAlternates(siteId, baseUrl, slug, ['zh']);
+  const languages = await getLanguageAlternates(siteId, baseUrl, slug, hasMaidsMs(slug) ? ['zh', 'ms'] : ['zh']);
   const shareImageUrl = page.featured_image_url || settings?.og_image_url || settings?.logo_url || undefined;
 
   return {

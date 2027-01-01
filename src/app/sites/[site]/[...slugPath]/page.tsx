@@ -16,6 +16,7 @@ import MaidsPage from '@/components/MaidsPage';
 import { transformMaidsBlocks } from '@/lib/maids-blocks';
 import { MaidsPageSchema } from '@/components/MaidsSchema';
 import { zhExtraLocales } from '@/lib/zh-urls';
+import { hasMaidsMs } from '@/lib/maids-ms-urls';
 import { MS_PAGE_SLUGS, msAddressOf, msEnabled } from '@/lib/ms-urls';
 
 // This REQUIRED catch-all (note: [...slugPath], not the optional [[...slugPath]]) merges
@@ -139,7 +140,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // A page whose Chinese is its content_zh also has a /zh/<slug> address (maids, and genesiscare.com.my's CMS pages,
   // src/lib/zh-urls.ts): link both ways, as the Chinese page already does.
   // The same goes for the Bahasa Malaysia page of the care home's pages that have one (src/lib/ms-urls.ts): only when those pages are on.
-  const msExtra = siteSlug === 'centre' && route.locale === 'en' && msEnabled() && MS_PAGE_SLUGS.includes(route.slug) ? ['ms'] : [];
+  const msExtra = (siteSlug === 'centre' && route.locale === 'en' && msEnabled() && MS_PAGE_SLUGS.includes(route.slug)) || (siteSlug === 'maids' && route.locale === 'en' && hasMaidsMs(route.slug)) ? ['ms'] : [];
   const zhExtra = route.locale === 'en' ? [...zhExtraLocales(siteSlug, route.slug, page.content_zh), ...msExtra] : [];
   const languages = await getLanguageAlternates(siteId || undefined, baseUrl, route.slug, zhExtra);
 

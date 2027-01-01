@@ -10,7 +10,7 @@
 // layout write <html lang="ms"> and the Malay header and footer (same idea as /zh).
 
 /** CMS slugs that have a Malay page ("home" is /ms). */
-export const MAIDS_MS_SLUGS: readonly string[] = ["home", "hire-a-maid", "rules-and-fees", "contact", "licence", "replacement-guarantee", "transfer-a-maid", "elderly-caregiver", "official-links"];
+export const MAIDS_MS_SLUGS: readonly string[] = ["home", "hire-a-maid", "rules-and-fees", "contact", "licence", "replacement-guarantee", "transfer-a-maid", "elderly-caregiver", "official-links", "guides/how-to-hire-a-maid-malaysia", "guides/does-my-family-qualify-to-hire-a-maid", "guides/maid-faq", "guides/vdr-fomema-special-pass-explained", "guides/which-countries-can-maids-come-from-malaysia", "guides/when-is-maid-salary-due", "guides/maid-age-limit-malaysia", "guides/can-i-hire-more-than-one-maid", "guides/can-a-bankrupt-hire-a-maid", "guides/can-muslim-family-hire-non-muslim-maid", "faq/process", "faq/eligibility-and-rules", "faq/scams-and-pitfalls"];
 
 export const hasMaidsMs = (slug: string) => MAIDS_MS_SLUGS.includes(slug);
 
