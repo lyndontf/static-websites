@@ -6,6 +6,7 @@ import { MS_PAGE_SLUGS, msEnabled } from '@/lib/ms-urls';
 import { CENTRE_EXTRA_SITEMAP_PATHS } from '@/lib/centre-sitemap';
 import { hasContentZhUrls, isCentreZhCmsSlug } from '@/lib/zh-urls';
 import { isHtmlLangSite } from '@/lib/html-lang';
+import { MAIDS_MS_SLUGS } from '@/lib/maids-ms-urls';
 import { htmlLangAlternates } from '@/lib/html-lang-page';
 
 // Domain-aware sitemap: only the URLs of the site being asked about (from the [site] route param), so each
@@ -70,6 +71,8 @@ export async function GET(_req: Request, { params }: { params: Promise<SiteParam
         ? (await getContentZhSlugs(siteId)).filter(isCentreZhCmsSlug)
         : [];
     for (const slug of contentZhSlugs) localesBySlug.get(slug)?.add('zh');
+    // maidsinmalaysia.com's Malay pages (src/lib/maids-ms-urls.ts)
+    if (siteSlug === 'maids') for (const slug of MAIDS_MS_SLUGS) localesBySlug.get(slug)?.add('ms');
     // the centre site's hardcoded Chinese twins (not in cms_pages)
     if (siteSlug === 'centre') {
       for (const slug of ZH_TWIN_SLUGS) {
@@ -94,7 +97,9 @@ export async function GET(_req: Request, { params }: { params: Promise<SiteParam
       const locale = page.locale || 'en';
       const isHome = page.slug === 'home';
       // the page itself, and its Chinese address when its Chinese is its content_zh (same row, same date)
-      for (const l of locale === 'en' && zhFromContent.has(page.slug) ? ['en', 'zh'] : [locale]) {
+      const langs = locale === 'en' && zhFromContent.has(page.slug) ? ['en', 'zh'] : [locale];
+      if (siteSlug === 'maids' && locale === 'en' && MAIDS_MS_SLUGS.includes(page.slug)) langs.push('ms');
+      for (const l of langs) {
         const url = urlFor(l, page.slug);
         entries.set(url, {
           url,

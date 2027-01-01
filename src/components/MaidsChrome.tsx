@@ -2,6 +2,7 @@ import Link from 'next/link';
 import NavLinks from '@/components/MaidsNavLinks';
 import { LangToggle, T } from '@/components/MaidsLang';
 import { localizeHref } from '@/lib/zh-urls';
+import { localizeMsHref } from '@/lib/maids-ms-urls';
 
 // Header and footer for maidsinmalaysia.com (site slug `maids`), built on the Teal and Sand site template
 // (public/images/maids/maids.css). CMS sites hide the shared Header/Footer (LayoutWrapper), and the Maids pages carry no
@@ -68,10 +69,11 @@ function BrandName({ name }: { name: string }) {
   return <span className="brand__name">{m ? <>{m[1]}<span className="brand__accent">{m[2]}</span></> : name}</span>;
 }
 
-type Lang = 'en' | 'zh';
+type Lang = 'en' | 'zh' | 'ms';
 
 /** The menu/footer links in the page's language: the /zh/ address of every page that has Chinese text. */
 function linksFor<T extends { href: string }>(items: T[], lang: Lang, zh: ReadonlySet<string>): T[] {
+  if (lang === 'ms') return items.map((n) => ({ ...n, href: localizeMsHref(n.href) }));
   return lang === 'zh' ? items.map((n) => ({ ...n, href: localizeHref(n.href, zh) })) : items;
 }
 
@@ -84,9 +86,11 @@ export function MaidsHeader({ siteName, lang = 'en', zhSlugs = [] }: { siteName?
       <a className="skip-link" href="#main">
         <T>Skip to content</T>
       </a>
+      {/* Three language links (EN, BM, 中文) and the WhatsApp button do not fit one row on a phone: there the button sits in the menu (it has its own copy) and in the floating WhatsApp button. */}
+      <style>{`@media (max-width:380px){.site-header .header-actions>.lang-toggle{display:none}.site-header .menu-lang{display:flex}}.site-header .menu-lang{display:none;gap:8px;padding:4px 0 8px}@media (max-width:480px){.site-header .header-actions>.btn--sm{display:none}.site-header .header-actions{gap:6px}.site-header .brand__name{font-size:16px}.site-header .brand{gap:6px}.site-header .menu-mobile summary{padding-left:12px;padding-right:12px}.site-header .lang-toggle svg{display:none}.site-header .lang-toggle{padding-left:12px;padding-right:12px}}`}</style>
       <header className="site-header">
         <div className="container site-header__inner">
-          <Link className="brand" href={lang === 'zh' ? localizeHref('/', zh) : '/'} aria-label={`${name} home`}>
+          <Link className="brand" href={lang === 'zh' ? localizeHref('/', zh) : lang === 'ms' ? localizeMsHref('/') : '/'} aria-label={`${name} home`}>
             <LogoMark />
             <BrandName name={name} />
           </Link>
@@ -102,6 +106,9 @@ export function MaidsHeader({ siteName, lang = 'en', zhSlugs = [] }: { siteName?
               </summary>
               <nav className="menu-mobile__panel" aria-label="Menu">
                 <NavLinks items={nav} variant="mobile" />
+                <div className="menu-lang">
+                  <LangToggle zhSlugs={zhSlugs} />
+                </div>
                 <a className="btn btn--primary btn--sm" href={WHATSAPP}>
                   <T>WhatsApp now</T>
                 </a>

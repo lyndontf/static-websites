@@ -4,6 +4,9 @@ import { useEffect } from 'react';
 import { useLangToggle, useSiteLang } from '@/lib/useSiteLang';
 import { useSitePathname } from '@/lib/useSitePathname';
 import { isZhPath, slugOfPath, toEnPath, toZhPath } from '@/lib/zh-urls';
+import { MS } from '@/lib/maids-ms-ui';
+import { hasMaidsMs } from '@/lib/maids-ms-urls';
+import { isMsPath, fromMsPath, toMsPath } from '@/lib/ms-urls';
 
 // English / Mandarin toggle for Maids in Malaysia, the same system as the agency site (shared 'glc-lang' choice, saved in the
 // browser). The site's own labels (menu, buttons, footer, trust bar, WhatsApp callout, helper cards) have Chinese below.
@@ -259,29 +262,58 @@ export const ZH: Record<string, string> = {
   'Official figures: Immigration Department (JIM) and PERKESO, last checked 5 November 2026.': '官方数据：移民局（JIM）和 PERKESO，最近核对日期：2026年11月5日。',
 };
 
-/** Shows the Chinese for a label when the visitor chose Chinese and the label has a translation. */
+/** True on a Bahasa Malaysia address (/ms, /ms/<slug>): the site's own labels are then Malay, whatever language the visitor saved. */
+export function useIsMs() {
+  const path = useSitePathname() || '/';
+  return isMsPath(path.replace(/^\/maids(?=\/|$)/, '') || '/');
+}
+
+/** Shows the Malay or Chinese for a label when the page or the visitor's choice is that language and the label has a translation. */
 export function T({ children }: { children: string }) {
   const lang = useSiteLang();
+  const ms = useIsMs();
+  if (ms) return <>{MS[children] ?? children}</>;
   return <>{lang === 'zh' && ZH[children] ? ZH[children] : children}</>;
 }
 
-/** The Chinese text for use in attributes (placeholders): returns the English when there is none. */
+/** The Malay or Chinese text for use in attributes (placeholders): returns the English when there is none. */
 export function useT() {
   const lang = useSiteLang();
-  return (en: string) => (lang === 'zh' && ZH[en] ? ZH[en] : en);
+  const ms = useIsMs();
+  return (en: string) => (ms ? MS[en] ?? en : lang === 'zh' && ZH[en] ? ZH[en] : en);
 }
 
 export function useIsZh() {
-  return useSiteLang() === 'zh';
+  const ms = useIsMs();
+  return useSiteLang() === 'zh' && !ms;
 }
 
 export function LangToggle({ className = '', zhSlugs = [] }: { className?: string; zhSlugs?: string[] }) {
   const [lang, setLang] = useLangToggle();
   // The local path-prefix preview (/maids/...) is not part of the page address.
   const path = (useSitePathname() || '/').replace(/^\/maids(?=\/|$)/, '') || '/';
+  const onMs = isMsPath(path);
   useEffect(() => {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-  }, [lang]);
+    // A Malay address (/ms/...) keeps the <html lang="ms"> the server wrote.
+    document.documentElement.lang = onMs ? 'ms' : lang === 'zh' ? 'zh-Hans' : 'en';
+  }, [lang, onMs]);
+  const slug = slugOfPath(onMs ? fromMsPath(path) : isZhPath(path) ? toEnPath(path) : path);
+  if (onMs) {
+    // Malay page: links to the English page and, when it has one, the Chinese page.
+    const enHref = fromMsPath(path);
+    return (
+      <>
+        <a className={`lang-toggle ${className}`.trim()} href={enHref} hrefLang="en" lang="en" aria-label="Switch to English" onClick={() => { try { localStorage.setItem('glc-lang', 'en'); } catch { /* the address alone decides */ } }}>
+          <span>EN</span>
+        </a>
+        {zhSlugs.includes(slug) ? (
+          <a className={`lang-toggle ${className}`.trim()} href={toZhPath(enHref)} hrefLang="zh-Hans" lang="zh-Hans" aria-label="切换到中文" onClick={() => { try { localStorage.setItem('glc-lang', 'zh'); } catch { /* the address alone decides */ } }}>
+            <span>中文</span>
+          </a>
+        ) : null}
+      </>
+    );
+  }
   // Each page with Chinese text has its own Chinese address (/zh/<slug>, src/lib/zh-urls.ts): the toggle is a real link
   // between the two, so the language a visitor sees always matches the address (and search engines can follow it).
   // A page without Chinese text keeps the in-page switch, which changes only the site's own labels.
@@ -293,9 +325,15 @@ export function LangToggle({ className = '', zhSlugs = [] }: { className?: strin
       <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
     </svg>
   );
+  const bm = hasMaidsMs(slug) ? (
+    <a className={`lang-toggle ${className}`.trim()} href={toMsPath(toEnPath(path))} hrefLang="ms" lang="ms" aria-label="Tukar ke Bahasa Malaysia">
+      <span>BM</span>
+    </a>
+  ) : null;
   if (href) {
     const next = onZh ? 'en' : 'zh';
     return (
+      <>
       <a
         className={`lang-toggle ${className}`.trim()}
         href={href}
@@ -314,9 +352,12 @@ export function LangToggle({ className = '', zhSlugs = [] }: { className?: strin
         {icon}
         <span>{next === 'en' ? 'EN' : '中文'}</span>
       </a>
+      {bm}
+      </>
     );
   }
   return (
+    <>
     <button
       type="button"
       className={`lang-toggle ${className}`.trim()}
@@ -330,5 +371,7 @@ export function LangToggle({ className = '', zhSlugs = [] }: { className?: strin
       {icon}
       <span>{lang === 'zh' ? 'EN' : '中文'}</span>
     </button>
+    {bm}
+    </>
   );
 }

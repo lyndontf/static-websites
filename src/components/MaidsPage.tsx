@@ -6,6 +6,8 @@ import { T } from '@/components/MaidsLang';
 import MaidsLangSwitch from '@/components/MaidsLangSwitch';
 import MaidsTitle from '@/components/MaidsTitle';
 import { localizeHref } from '@/lib/zh-urls';
+import { localizeMsHref, localizeMsBlockLinks } from '@/lib/maids-ms-urls';
+import { translateMaidsBlocks } from '@/lib/maids-ms';
 
 // Page layouts for maidsinmalaysia.com, from the Teal and Sand site template (public/images/maids/maids.css):
 // MaidsPage = the article layout (breadcrumb, hero with photo, contents list, reading column);
@@ -36,7 +38,7 @@ function prepare(page: any, blocks: Block[]) {
     .filter((b) => b !== h1)
     // The closing "Maids in Malaysia is a trading name of ... PEA Licence B No. 1681 (valid ...)" line is not shown (Lyndon,
     // 6 Nov 2026). The licence stays in the header, the labelled boxes and the Our licence page.
-    .filter((b) => !(b.type === 'paragraph' && /^\s*Maids in Malaysia is a trading name of/i.test(String(b.content ?? b.text ?? ''))))
+    .filter((b) => !(b.type === 'paragraph' && /^\s*(Maids in Malaysia is a trading name of|Maids in Malaysia ialah nama dagangan)/i.test(String(b.content ?? b.text ?? ''))))
     .map((b) => {
       if (b.type === 'heading' && Number(b.level || 2) === 2) {
         const label = textOf(b);
@@ -136,6 +138,7 @@ export default async function MaidsPage({
   blocksZh,
   zhOnly = false,
   zhSlugs,
+  ms = false,
 }: {
   page: any;
   blocks: Block[];
@@ -144,12 +147,14 @@ export default async function MaidsPage({
   zhOnly?: boolean;
   /** Slugs of the pages with Chinese text, for the links on a Chinese page. */
   zhSlugs?: string[];
+  /** The page's Malay address (/ms/<slug>): the English blocks, swapped for their Malay wording (src/lib/maids-ms.ts). */
+  ms?: boolean;
 }) {
   const slug: string = page.slug || '';
-  const zh = await prepareZh(page, slug, blocksZh);
+  const zh = ms ? null : await prepareZh(page, slug, blocksZh);
   const only = zhOnly && zh ? zh : null;
-  const { title, body, toc, words } = only || prepare(page, await withMaidsExtras(slug, blocks));
-  const href = only ? zhHref(zhSlugs) : same;
+  const { title, body, toc, words } = only || prepare(page, ms ? localizeMsBlockLinks(translateMaidsBlocks(await withMaidsExtras(slug, blocks))) : await withMaidsExtras(slug, blocks));
+  const href = ms ? localizeMsHref : only ? zhHref(zhSlugs) : same;
   const section = sectionFor(slug);
   const photo = page.featured_image_url
     ? { src: page.featured_image_url as string, alt: '', pos: undefined as string | undefined }
@@ -157,13 +162,14 @@ export default async function MaidsPage({
   const lead: string = page.meta_description || '';
   const showToc = toc.length >= 5 && words >= 700;
   const zhBody = zh ? <PageBody toc={zh.toc} body={zh.body} showToc={zh.toc.length >= 5 && zh.words >= 300} /> : null;
+  const fixed = !!only || ms; // one language on the page, no in-page switch
 
   return (
     <article>
-      {only ? null : <MaidsTitle zh={zh?.title} />}
+      {fixed ? null : <MaidsTitle zh={zh?.title} />}
       <section className="page-hero">
         <div className="container page-hero__inner">
-          <Breadcrumb slug={slug} title={title} titleZh={zh?.title} href={href} zhOnly={!!only} />
+          <Breadcrumb slug={slug} title={title} titleZh={zh?.title} href={href} zhOnly={fixed} />
           <div className="page-hero__body split split--center">
             <div className="split__main page-hero__copy">
               {section ? (
@@ -173,6 +179,8 @@ export default async function MaidsPage({
               ) : null}
               {only ? (
                 <HeroCopy title={only.title} lead={only.lead} cls="h1" />
+              ) : ms ? (
+                <HeroCopy title={title} lead={lead} cls="h1" />
               ) : (
                 <MaidsLangSwitch
                   en={<HeroCopy title={title} lead={lead} cls="h1" />}
@@ -188,7 +196,7 @@ export default async function MaidsPage({
         </div>
       </section>
 
-      {only ? zhBody : <MaidsLangSwitch en={<PageBody toc={toc} body={body} showToc={showToc} />} zh={zhBody} />}
+      {only ? zhBody : ms ? <PageBody toc={toc} body={body} showToc={showToc} /> : <MaidsLangSwitch en={<PageBody toc={toc} body={body} showToc={showToc} />} zh={zhBody} />}
     </article>
   );
 }
@@ -208,6 +216,7 @@ export async function MaidsHome({
   blocksZh,
   zhOnly = false,
   zhSlugs,
+  ms = false,
 }: {
   page: any;
   blocks: Block[];
@@ -215,21 +224,24 @@ export async function MaidsHome({
   /** The Chinese home page (/zh): render the Chinese only (blocksZh is required). */
   zhOnly?: boolean;
   zhSlugs?: string[];
+  /** The Malay home page (/ms): the English blocks with their Malay wording. */
+  ms?: boolean;
 }) {
-  const zh = await prepareZh(page, 'home', blocksZh);
+  const zh = ms ? null : await prepareZh(page, 'home', blocksZh);
   const only = zhOnly && zh ? zh : null;
-  const extras = await withMaidsExtras('home', blocks);
+  const extras0 = await withMaidsExtras('home', blocks);
+  const extras = ms ? localizeMsBlockLinks(translateMaidsBlocks(extras0)) : extras0;
   const { title, body } = only || prepare(page, extras);
   // Hero pictures: the first three helpers from the published list below (photo only: no names or details), else the care photo.
   const hb: any = (extras as any[]).find((b) => b.type === 'maids_helpers' && b.variant === 'maid');
   const heroFaces: string[] = ((hb?.helpers as any[]) || []).map((h) => h.photo).filter((u) => typeof u === 'string' && u.startsWith('http')).slice(0, 3);
-  const href = only ? zhHref(zhSlugs) : same;
+  const href = ms ? localizeMsHref : only ? zhHref(zhSlugs) : same;
   const lead: string = page.meta_description || '';
   const photo = page.featured_image_url ? { src: page.featured_image_url as string, alt: '', pos: undefined as string | undefined } : MAIDS_PHOTOS.care;
 
   return (
     <article>
-      {only ? null : <MaidsTitle zh={zh?.title} />}
+      {only || ms ? null : <MaidsTitle zh={zh?.title} />}
       <section className="hero">
         <div className="container hero__inner split split--center">
           <div className="split__half hero__copy">
@@ -238,6 +250,8 @@ export async function MaidsHome({
             </span>
             {only ? (
               <HeroCopy title={only.title} lead={only.lead} cls="display" />
+            ) : ms ? (
+              <HeroCopy title={title} lead={lead} cls="display" />
             ) : (
               <MaidsLangSwitch
                 en={<HeroCopy title={title} lead={lead} cls="display" />}
@@ -302,10 +316,10 @@ export async function MaidsHome({
         </div>
       </section>
 
-      {only ? (
+      {only || ms ? (
         <div className="container page-body page-body--single">
           <div className="mim-prose">
-            <ContentRenderer blocks={only.body as any} />
+            <ContentRenderer blocks={(only ? only.body : body) as any} />
           </div>
         </div>
       ) : (
