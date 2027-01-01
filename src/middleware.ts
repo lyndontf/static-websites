@@ -4,6 +4,7 @@ import { CONTACT_BLOCKED_COUNTRIES } from '@/lib/blocked-countries';
 import siteDomains from '@/generated/site-domains.json';
 import { hasContentZhUrls, hasZhPaths, isZhPath, toEnPath, toZhPath, zhSiteParam } from '@/lib/zh-urls';
 import { ZH_TWIN_SLUGS } from '@/lib/zh-twins';
+import { htmlLangOfPath, isHtmlLangSite } from '@/lib/html-lang';
 import { MS_PAGE_SLUGS, MS_SITE_PARAM_SUFFIX, fromMsPath, isMsPath, msEnabled, msSlugOfPath } from '@/lib/ms-urls';
 
 // Which host serves which site comes from the CMS (cms_sites + cms_site_settings.website_url), written into
@@ -159,6 +160,12 @@ export function middleware(request: NextRequest) {
       return new NextResponse('Not Found', { status: 404 });
     }
     routeSite = effectiveSlug + MS_SITE_PARAM_SUFFIX;
+  }
+  // strokerehab.my and dementia.my (src/lib/html-lang.ts): only /ms and /zh exist; the ".ms" / ".zh" on the site param sets <html lang>.
+  if (isHtmlLangSite(effectiveSlug) && (isMsPath(sitePath) || isZhPath(sitePath))) {
+    const hl = htmlLangOfPath(sitePath);
+    if (!hl) return new NextResponse('Not Found', { status: 404 });
+    routeSite = hl === 'ms' ? effectiveSlug + MS_SITE_PARAM_SUFFIX : zhSiteParam(effectiveSlug);
   }
   // Chinese addresses (/zh, /zh/...) of the sites in ZH_PATH_SITES: the ".zh" on the site param is what lets the root
   // layout write <html lang="zh-Hans">. English addresses keep the plain slug, and lang="en".
