@@ -43,7 +43,21 @@ interface WhatsAppWidgetProps {
 export default function WhatsAppWidget({ phone: centralPhone, centre }: WhatsAppWidgetProps) {
   const own = centre ? CENTRE_WHATSAPP[centre] : undefined;
   const phone = own ? own.digits : centralPhone;
-  const [dismissed, setDismissed] = useState(false);
+  const [closed, setDismissed] = useState(false);
+  // Agency and GTA (1 Jan 2027): while the cookie bar shows, the card stays folded to its green button so the first screen is not crowded.
+  // The care-centre ad pages keep the open card. The button is always there, and the card opens once the visitor has answered the bar.
+  const [noticeUp, setNoticeUp] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const dismissed = closed || (noticeUp && !opened);
+  useEffect(() => {
+    if (!/^(agency\.genesiscare\.com\.my|gtacademy\.com\.my)$/.test(location.hostname)) return;
+    const root = document.documentElement;
+    const check = () => setNoticeUp(!!root.style.getPropertyValue('--lcs-notice-height'));
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(root, { attributes: true, attributeFilter: ['style'] });
+    return () => observer.disconnect();
+  }, []);
   const [msgIndex, setMsgIndex] = useState(0);
   const [input, setInput] = useState('');
   // Shared with Header/Bilingual/ContentRenderer — reads the forced locale on
@@ -161,7 +175,7 @@ export default function WhatsAppWidget({ phone: centralPhone, centre }: WhatsApp
       </div>
 
       <button
-        onClick={() => setDismissed(false)}
+        onClick={() => { setOpened(true); setDismissed(false); }}
         aria-label="Open WhatsApp chat"
         type="button"
         className={`relative flex items-center justify-center [filter:drop-shadow(0_6px_14px_rgba(0,0,0,0.3))] transition-all duration-200 border-0 bg-transparent p-0 cursor-pointer overflow-hidden hover:scale-105 ${
