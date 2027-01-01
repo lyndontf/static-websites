@@ -1279,3 +1279,12 @@ aside.plug--centres { background: linear-gradient(180deg, var(--color-surface) 0
 .maids-enq__error { margin: 0; color: #9b1c1c; font-weight: 600; }
 .maids-enq__note { margin: 0; font-size: 0.8rem; color: var(--color-ink-soft); }
 .maids-enq__done { margin: 0; font-weight: 700; color: var(--color-primary); }
+
+/* Look, 1 Jan 2027: step cards with a soft fill and shadow, helper and document cards that lift on hover. No movement for visitors who prefer less. */
+.flow__step { border-width: 1.5px; background: linear-gradient(180deg, #fff 0%, var(--color-surface) 140%); box-shadow: 0 14px 28px -22px rgba(14, 90, 114, 0.7); transition: box-shadow 0.2s, transform 0.2s; }
+.flow__step--alt { background: var(--color-surface); box-shadow: none; }
+.flow__num { box-shadow: 0 6px 12px -6px rgba(250, 181, 21, 0.9); }
+.helper-card, .doc-card, .centre-card { box-shadow: 0 12px 26px -22px rgba(14, 90, 114, 0.6); transition: box-shadow 0.2s, transform 0.2s; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .flow__step:hover, .helper-card:hover, .doc-card:hover, .centre-card:hover { transform: translateY(-3px); box-shadow: 0 20px 34px -20px rgba(14, 90, 114, 0.7); }
+}

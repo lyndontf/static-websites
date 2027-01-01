@@ -98,7 +98,14 @@ const PHONE_CSS =
   '[data-analytics-notice] button{flex:1 1 0 !important;padding:6px 8px !important;font-size:13px !important}' +
   '.glc-wa-preview{display:none !important}' +
   '}';
-const ROOM_CSS = `body{padding-bottom:var(${HEIGHT_VAR},0px)}.glc-wa-fab-wrap{bottom:calc(var(${HEIGHT_VAR},0px) + 12px) !important}${PHONE_CSS}`;
+// Wider screens (1 Jan 2027): a slim bar. The text runs nearly the full width so it sits on one or two short lines; the choices are unchanged.
+const DESKTOP_CSS =
+  '@media(min-width:641px){' +
+  '[data-analytics-notice]{padding:7px 20px calc(7px + env(safe-area-inset-bottom,0px)) !important;font-size:13px !important;line-height:1.35 !important}' +
+  '[data-analytics-notice]>div{max-width:1480px !important;gap:6px 20px !important}' +
+  '[data-analytics-notice] button{padding:6px 16px !important;font-size:13px !important}' +
+  '}';
+const ROOM_CSS = `body{padding-bottom:var(${HEIGHT_VAR},0px)}.glc-wa-fab-wrap{bottom:calc(var(${HEIGHT_VAR},0px) + 12px) !important}${PHONE_CSS}${DESKTOP_CSS}`;
 
 type Choice = 'yes' | 'no';
 type Gtag = (...args: unknown[]) => void;

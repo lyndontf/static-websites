@@ -40,11 +40,23 @@ export default function MaidsWhatsAppWidget({ phone }: { phone: string }) {
   const path = (useSitePathname() || '/').replace(/^\/maids(?=\/|$)/, '').replace(/^\//, '') || 'home';
   const code = MAIDS_PAGE_CODES[path] || MAIDS_DEFAULT_PAGE_CODE;
   const tr = useT();
-  const [dismissed, setDismissed] = useState(false);
+  const [closed, setDismissed] = useState(false);
   const [idx, setIdx] = useState(0);
   const [input, setInput] = useState('');
   const accum = useRef(0);
   const last = useRef(0);
+  // While the cookie bar is showing the card stays folded to its button, so the first screen is not crowded; the button is always there.
+  const [noticeUp, setNoticeUp] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const dismissed = closed || (noticeUp && !opened);
+  useEffect(() => {
+    const root = document.documentElement;
+    const check = () => setNoticeUp(!!root.style.getPropertyValue('--lcs-notice-height'));
+    check();
+    const observer = new MutationObserver(check);
+    observer.observe(root, { attributes: true, attributeFilter: ['style'] });
+    return () => observer.disconnect();
+  }, []);
 
   // On a phone the open chat card sat over the two buttons in the hero, so there it starts as the small green button.
   useEffect(() => {
@@ -115,7 +127,7 @@ export default function MaidsWhatsAppWidget({ phone }: { phone: string }) {
           </button>
         </div>
       </div>
-      <button type="button" className="mwa__fab" aria-label="Open WhatsApp chat" onClick={() => setDismissed(false)} hidden={!dismissed}>
+      <button type="button" className="mwa__fab" aria-label="Open WhatsApp chat" onClick={() => { setOpened(true); setDismissed(false); }} hidden={!dismissed}>
         <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true">
           <path d={WA_ICON} />
         </svg>
