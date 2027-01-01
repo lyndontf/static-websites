@@ -4,6 +4,7 @@ import Link from 'next/link';
 import QuickEnquiryCard from '@/components/QuickEnquiryCard';
 import TownWhatsAppButton from '@/components/TownWhatsAppButton';
 import HeroReview from '@/components/HeroReview';
+import { GoogleCheck } from '@/components/Trust';
 import { ClearCosts, TeamFaces, UrgentBar, NextStepsBand } from '@/components/DecisionBlocks';
 import Bilingual from '@/components/Bilingual';
 import { zhCommon } from '@/data/zhCommon';
@@ -517,6 +518,7 @@ export function OldFolksHomeKlangContent({ locale = 'en' }: { locale?: 'en' | 'z
       </section>
 
       <TeamFaces path="/old-folks-home-in-klang" />
+      <section className="px-4 pb-16"><GoogleCheck path="/old-folks-home-in-klang" /></section>
 
       {/* ── FAQS ──────────────────────────────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-[#f4f8fb]">

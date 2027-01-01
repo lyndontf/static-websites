@@ -11,7 +11,12 @@
 // "rumah jagaan" because that is what families search for. JKM: only Klang and Kajang are registered, the other three have
 // applications pending, so no BM text says all five are registered.
 
+import { GOOGLE_DATE_MS } from '@/lib/trust';
+
 export const COMMON: Record<string, string> = {
+  ...GOOGLE_DATE_MS,
+  'Check it for yourself': 'Semak sendiri',
+  'Read every review on Google': 'Baca setiap ulasan di Google',
   // Header, menus, footer
   'GENESIS LIFE CARE': 'GENESIS LIFE CARE',
   'Home': 'Utama',
@@ -334,7 +339,7 @@ export const HOME: Record<string, string> = {
   'Ongoing supervision and a replacement guarantee from our team.': 'Penyeliaan berterusan dan jaminan penggantian daripada pasukan kami.',
   'Freelance Caregivers': 'Penjaga Bebas',
   'Independent, registered caregivers': 'Penjaga bebas yang berdaftar',
-  'From the caregivermalaysia.com directory.': 'Daripada direktori caregivermalaysia.com.',
+  'From the caregiversmalaysia.com directory.': 'Daripada direktori caregiversmalaysia.com.',
   'Enquire Now': 'Bertanya Sekarang',
   'Load More →': 'Muat Lagi →',
   'Domestic Helpers': 'Pembantu Rumah',

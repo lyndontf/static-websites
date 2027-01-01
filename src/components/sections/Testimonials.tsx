@@ -1,6 +1,8 @@
 'use client';
 
 import GoogleG from '@/components/GoogleG';
+import { GoogleCheck } from '@/components/Trust';
+import { useSitePathname } from '@/lib/useSitePathname';
 import { useSiteLang } from '@/lib/useSiteLang';
 
 type Testimonial = { name: string; text: string; textZh?: string; rating: number };
@@ -22,6 +24,7 @@ export default function Testimonials({
   lang?: 'en' | 'zh';
 }) {
   const detected = useSiteLang();
+  const path = useSitePathname();
   const currentLang = lang ?? detected;
   const l = i18n[currentLang];
   return (
@@ -59,6 +62,7 @@ export default function Testimonials({
             </div>
           ))}
         </div>
+        <GoogleCheck path={path} />
       </div>
     </section>
   );

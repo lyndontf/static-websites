@@ -6,6 +6,7 @@ import { zhCommon } from '@/data/zhCommon';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
 import { OurLocationsGuide } from '@/components/pages/OurLocationsGuide';
+import { GoogleCheck } from '@/components/Trust';
 import { UrgentBar } from '@/components/DecisionBlocks';
 
 const centres = [
@@ -302,6 +303,8 @@ export function OurLocationsContent({ locale = 'en' }: { locale?: 'en' | 'zh' } 
           </p>
         </div>
       </section>
+
+      <section className="px-4 pb-16"><GoogleCheck path="/our-locations" /></section>
 
       {/* ─── CTA ─── */}
       <section className="loc-cta relative bg-gradient-to-br from-[#0e5a72] to-[#2c88a2] py-14 sm:py-20">

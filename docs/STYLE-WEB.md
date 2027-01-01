@@ -67,3 +67,12 @@ One standard for all care home pages, English and Chinese: 720px high on desktop
 - Two cards or columns next to each other start and end together: let the grid stretch them, never a fixed height on one side. A photo beside text fills the
   height of the text (`object-fit: cover`). Short text beside a taller card or photo is centred on it.
 - A heading with a long list of cards goes above the list, not beside it.
+
+## Trust
+
+- Every Google rating must be checkable: a reviews section ends with "Check it for yourself", which opens the centre's own Google page (all five on a page that
+  is not one centre's). The date comes from `GOOGLE_RATINGS_AS_OF`; change it only after reading the figures again.
+- Reviews are quoted word for word, with the month where we have it. Four-star reviews are shown as four stars.
+- Sister sites: at most one "From our group" card on a page, just above the closing "Book a visit", and only where that site answers the visitor's next question
+  (`CARDS` in `src/lib/trust.ts`). It always says the site belongs to the same group. `/our-ecosystem` lists them all. No blocks of links on every page.
+- The footer shows the company's legal name and registration number.

@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { ContentBlock } from '@/lib/supabase';
 import { noteWhenRun } from '@/lib/note-when-run';
 import { addCentreMenu } from '@/lib/centre-menu';
+import { fixAddresses } from '@/lib/trust';
 import { useSitePathname } from '@/lib/useSitePathname';
 import { addReplyPromise } from '@/lib/reply-promise';
 import { addFamilyLinks } from '@/lib/family-links';
@@ -40,7 +41,7 @@ export function CmsHtmlPage({ html }: CmsHtmlPageProps) {
     <div
       ref={containerRef}
       className="cms-html-page"
-      dangerouslySetInnerHTML={{ __html: noteWhenRun(addFamilyLinks(addReplyPromise(addCentreMenu(html, pathname)), pathname)) }}
+      dangerouslySetInnerHTML={{ __html: noteWhenRun(addFamilyLinks(addReplyPromise(addCentreMenu(fixAddresses(html), pathname)), pathname)) }}
     />
   );
 }

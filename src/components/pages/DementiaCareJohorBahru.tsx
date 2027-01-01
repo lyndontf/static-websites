@@ -9,6 +9,7 @@ import Testimonials from '@/components/sections/Testimonials';
 import LocationContact from '@/components/sections/LocationContact';
 import OtherCentres from '@/components/sections/OtherCentres';
 import HeroReview from '@/components/HeroReview';
+import { GroupCard } from '@/components/Trust';
 import { ClearCosts, TeamFaces, UrgentBar } from '@/components/DecisionBlocks';
 import Bilingual from '@/components/Bilingual';
 import { GOOGLE_RATINGS } from '@/data/centres';
@@ -473,6 +474,8 @@ export function DementiaCareJBContent({ locale = 'en' }: { locale?: 'en' | 'zh' 
       </section>
 
       <OtherCentres centres={otherCentres} currentCentreName={centreData.name} />
+
+      <GroupCard path="/dementia-care-in-johor-bahru" />
 
       {/* ── BOTTOM CTA ────────────────────────────────────────────────── */}
       <section className="hero-dark relative bg-[linear-gradient(120deg,#0e5a72_0%,#2c88a2_100%)] overflow-hidden">
