@@ -1239,3 +1239,13 @@ body.mim { --font-sans: var(--font-hanken), "Hanken Grotesk", system-ui, -apple-
 .hero-faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .hero-faces img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 16px; background: #e7f0f2; }
 .hero-faces__note { grid-column: 1 / -1; margin: 2px 0 0; font-size: 14px; font-weight: 700; color: #0e5a52; }
+
+/* Look and feel (1 Jan 2027): a soft gradient and shadows, motion only for visitors who allow it. Colours stay on the site's tokens. */
+.hero { background: linear-gradient(180deg, var(--color-surface) 0%, #f7fafb 100%); }
+.hero-faces img { box-shadow: 0 10px 24px -14px rgba(23, 48, 57, 0.55); }
+.hero .btn--outline { box-shadow: 0 8px 18px -10px rgba(250, 181, 21, 0.9); }
+.hero .btn--primary { box-shadow: 0 8px 18px -10px rgba(14, 90, 114, 0.8); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .btn { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .hero .btn:hover { transform: translateY(-2px); }
+}
