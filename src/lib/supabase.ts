@@ -589,6 +589,72 @@ export async function submitContactForm(formData: {
   }
 }
 
+// ─── Welcome voucher (lyndontf/lcs#4071) ───
+// A centre's one-time RM voucher for first-time families. The offer exists only while a super admin has published it in LCS, so a centre with
+// none gets null here and the page shows nothing.
+
+/** Centres with a voucher pilot (their LCS ids). Others never ask the server. */
+export const VOUCHER_CENTRES: Record<string, string> = {
+  kajang: 'b0000000-0000-0000-0000-000000000003',
+  'johor-bahru': 'b0000000-0000-0000-0000-000000000004',
+};
+
+export interface VoucherOffer {
+  offer_id: string;
+  name: string;
+  amount: number;
+  claim_valid_days: number;
+  terms_version: string;
+  terms: string;
+}
+
+export async function getVoucherOffer(centreId: string): Promise<VoucherOffer | null> {
+  if (isVisitorRegionBlocked()) return null;
+  try {
+    const res = await fetch(`${supabaseUrl}/functions/v1/submit-website-form`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ form_type: 'voucher_offer', centre_id: centreId }),
+    });
+    if (!res.ok) return null;
+    const out = await res.json().catch(() => null);
+    return out?.ok === true && out.offer ? (out.offer as VoucherOffer) : null;
+  } catch {
+    return null;
+  }
+}
+
+export type VoucherClaimResult =
+  | { ok: true; code: string; amount: number; valid_until: string }
+  | { ok: false; reason: 'already_claimed' | 'offer_unavailable' | 'invalid' | 'failed' };
+
+export async function claimVoucher(claim: {
+  centre_id: string; offer_id: string; terms_version: string; name: string; phone: string; email?: string; resident_name?: string;
+}, guard: GuardFields | null): Promise<VoucherClaimResult> {
+  if (isVisitorRegionBlocked() || !guard) return { ok: false, reason: 'failed' };
+  const meta = formMetadata({});
+  try {
+    const res = await fetch(`${supabaseUrl}/functions/v1/submit-website-form`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        form_type: 'voucher_claim', ...claim, accepted_terms: true, page_url: typeof window !== 'undefined' ? window.location.href : '',
+        code: meta.code, utm: meta.utm, landing: meta.landing, referrer: meta.referrer, path: meta.path, ...guard,
+      }),
+    });
+    const out = await res.json().catch(() => null);
+    if (res.ok && out?.ok === true) {
+      trackLead('contact');
+      return { ok: true, code: String(out.code), amount: Number(out.amount), valid_until: String(out.valid_until) };
+    }
+    if (res.status === 409) return { ok: false, reason: out?.error === 'offer_unavailable' ? 'offer_unavailable' : 'already_claimed' };
+    if (res.status === 400) return { ok: false, reason: 'invalid' };
+    return { ok: false, reason: 'failed' };
+  } catch {
+    return { ok: false, reason: 'failed' };
+  }
+}
+
 // ─── Booking ───
 
 export interface BookingCentre {

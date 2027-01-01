@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import WelcomeVoucher from '@/components/WelcomeVoucher';
 import CallBack from '@/components/CallBack';
 import { CENTRES } from '@/components/QuickEnquiryCard';
 import { lazyLoadImages } from '@/lib/lazy-images';
@@ -127,7 +128,10 @@ export default function CmsHtmlRenderer({ html, lang = 'en', msHref = null }: { 
         dangerouslySetInnerHTML={markup}
       />
       {slot && createPortal(
-        <CallBack lang={lang === 'ms' ? 'ms' : chinese || pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />,
+        <>
+          <CallBack lang={lang === 'ms' ? 'ms' : chinese || pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />
+          <WelcomeVoucher lang={chinese || pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />
+        </>,
         slot,
       )}
     </>
