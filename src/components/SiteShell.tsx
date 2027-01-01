@@ -1,5 +1,6 @@
 'use client';
 
+import DementiaActions from '@/components/DementiaActions';
 import { ReactNode } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -96,6 +97,7 @@ export default function SiteShell({
         {isCmsSite && siteSlug !== 'maids' && settings?.seo_defaults?.whatsapp_fab_phone && (
           <FloatingWhatsApp phone={settings.seo_defaults.whatsapp_fab_phone} message={settings.seo_defaults.whatsapp_fab_message} />
         )}
+        {siteSlug === 'dementia' && <DementiaActions phone={settings?.contact_phone || '+60193250457'} />}
         {siteSlug === 'glc-hire' && <AgencyPhoneBar />}
         {/* Not on the agency-branded pages: their WhatsApp is for workers, not families. */}
         {!isCmsSite && !isAgencyPage && <CentreContact pathname={pathname} />}
