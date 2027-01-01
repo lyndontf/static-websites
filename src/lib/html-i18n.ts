@@ -180,3 +180,36 @@ export function addLangSwitch(html: string, site: string, cur: 'en' | 'ms' | 'zh
   const withBlock = html.replace(c.anchor, c.anchor + block);
   return i < 0 ? withBlock : withBlock.replace('</style>', `${css}</style>`);
 }
+
+// ── CMS blocks (heading / paragraph / list / html, and the blocks a site builds from them): maidsinmalaysia.com's Malay pages ──
+type CmsBlock = { type: string; content?: string; items?: string[]; [k: string]: any };
+
+function fragmentOf(s: string, dict: HtmlLangDict, missed?: Set<string>): string {
+  if (!/[A-Za-z]{2}/.test(s)) return s;
+  const out = translateHtml(`<div>${s}</div>`, dict, missed);
+  return out.startsWith('<div>') && out.endsWith('</div>') ? out.slice(5, -6) : s;
+}
+
+// Fields of a block built by the site that carry no wording (addresses, codes, pictures, data rows).
+const NO_WORDS = new Set(['type', 'key', 'code', 'href', 'url', 'src', 'photo', 'id', 'anchor', 'variant', 'level', 'ordered', 'phone', 'helpers']);
+
+function deepTranslate(v: any, dict: HtmlLangDict, missed?: Set<string>): any {
+  if (typeof v === 'string') return /^(https?:|\/|#|mailto:|tel:)/.test(v) ? v : fragmentOf(v, dict, missed);
+  if (Array.isArray(v)) return v.map((x) => deepTranslate(x, dict, missed));
+  if (v && typeof v === 'object') {
+    const out: Record<string, any> = {};
+    for (const [k, x] of Object.entries(v)) out[k] = NO_WORDS.has(k) ? x : deepTranslate(x, dict, missed);
+    return out;
+  }
+  return v;
+}
+
+/** CMS blocks in the dictionary's language. Text the dictionary does not know stays as it is (and is added to `missed`). */
+export function translateBlocks<T extends CmsBlock>(blocks: T[], dict: HtmlLangDict, missed?: Set<string>): T[] {
+  return blocks.map((b) => {
+    if (b.type === 'heading' || b.type === 'paragraph' || b.type === 'html') return { ...b, content: fragmentOf(String(b.content ?? ''), dict, missed) };
+    if (b.type === 'list') return { ...b, items: (b.items || []).map((x) => fragmentOf(String(x), dict, missed)) };
+    if (b.type === 'divider' || b.type === 'image') return b;
+    return deepTranslate(b, dict, missed);
+  });
+}

@@ -5,6 +5,7 @@ import siteDomains from '@/generated/site-domains.json';
 import { hasContentZhUrls, hasZhPaths, isZhPath, toEnPath, toZhPath, zhSiteParam } from '@/lib/zh-urls';
 import { ZH_TWIN_SLUGS } from '@/lib/zh-twins';
 import { htmlLangOfPath, isHtmlLangSite } from '@/lib/html-lang';
+import { hasMaidsMs } from '@/lib/maids-ms-urls';
 import { MS_PAGE_SLUGS, MS_SITE_PARAM_SUFFIX, fromMsPath, isMsPath, msEnabled, msSlugOfPath } from '@/lib/ms-urls';
 
 // Which host serves which site comes from the CMS (cms_sites + cms_site_settings.website_url), written into
@@ -158,6 +159,17 @@ export function middleware(request: NextRequest) {
     const rest = fromMsPath(sitePath).replace(/\/+$/, '') || '/';
     if (!msEnabled() || rest.split('/').length > 2 || !MS_PAGE_SLUGS.includes(msSlugOfPath(rest))) {
       return new NextResponse('Not Found', { status: 404 });
+    }
+    routeSite = effectiveSlug + MS_SITE_PARAM_SUFFIX;
+  }
+  // maidsinmalaysia.com's Malay pages (src/lib/maids-ms-urls.ts): /ms and /ms/<slug> for the pages that have Malay wording; any other /ms/... goes
+  // (temporarily: the list grows) to the English page. The ".ms" on the site param lets the layout write <html lang="ms"> and the Malay menu.
+  if (effectiveSlug === 'maids' && isMsPath(sitePath)) {
+    const rest = fromMsPath(sitePath).replace(/\/+$/, '') || '/';
+    if (!hasMaidsMs(msSlugOfPath(rest))) {
+      const target = request.nextUrl.clone();
+      target.pathname = pathPrefix ? (rest === '/' ? pathPrefix : pathPrefix + rest) : rest;
+      return NextResponse.redirect(target, 307);
     }
     routeSite = effectiveSlug + MS_SITE_PARAM_SUFFIX;
   }

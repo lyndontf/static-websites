@@ -146,8 +146,8 @@ export default async function RootLayout({
 }) {
   // A Chinese address (/zh/... on a site in CONTENT_ZH_SITES) arrives as "<slug>.zh": see src/lib/zh-urls.ts.
   const { site: siteSlug, lang: pageLang } = parseSiteParam((await params).site);
-  // Maids never has a Bahasa Malaysia address; the centre site's BM pages read the language from the address themselves.
-  const lang = pageLang === 'ms' ? 'en' : pageLang;
+  // Maids has Malay pages (/ms, src/lib/maids-ms-urls.ts): its header and footer follow the address. The centre site's BM pages read the language from the address themselves.
+  const lang = pageLang === 'ms' && siteSlug !== 'maids' ? 'en' : pageLang;
   const siteId = await getSiteIdBySlug(siteSlug);
   const sid = siteId || undefined;
   const [settings, fullHtmlSlugs, zhSlugs] = await Promise.all([

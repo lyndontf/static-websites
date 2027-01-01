@@ -25,7 +25,7 @@ function BodyText({ text }: { text: string }) {
       out.push(
         <ul key={`u${out.length}`} className="list-disc pl-5 my-2 space-y-1">
           {list.map((x, i) => (
-            <li key={i}>{x}</li>
+            <li key={i}><T>{x}</T></li>
           ))}
         </ul>,
       );
@@ -38,7 +38,7 @@ function BodyText({ text }: { text: string }) {
       flush();
       out.push(
         <p key={`p${out.length}`} className="my-1.5">
-          {l}
+          <T>{l}</T>
         </p>,
       );
     }
@@ -82,7 +82,7 @@ export default function MaidsPlugBox({ plugKey, code }: { plugKey: string; code:
         <h2 className="text-base font-extrabold text-[color:var(--color-ink)] mb-1">
           <T>{p.heading}</T>
         </h2>
-        <p>{p.body}</p>
+        <p><T>{p.body}</T></p>
         <p className="mt-2">
           <Link href={siteHref(p.ctaHref)} className="font-bold text-[color:var(--color-primary)] underline">
             <T>{p.ctaLabel}</T>
