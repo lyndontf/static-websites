@@ -11,6 +11,7 @@ import QuickEnquiryCard from '@/components/QuickEnquiryCard';
 import CmsHtmlRenderer from '@/components/CmsHtmlRenderer';
 import { getLanguageAlternates } from '@/lib/seo-alternates';
 import { hasContentZhUrls } from '@/lib/zh-urls';
+import { msAddressOf } from '@/lib/ms-urls';
 import { AgencyCandidates, AgencyEligibility } from '@/components/AgencyHomeSections';
 import { GOOGLE_RATINGS, GOOGLE_GROUP } from '@/data/centres';
 import JsonLd from '@/components/JsonLd';
@@ -28,6 +29,10 @@ export async function generateMetadata({ params }: { params: Promise<SiteParams>
         '5 JKM-registered nursing homes and elderly care centres in PJ, Klang, Kajang, Puchong & Johor Bahru. 24/7 nursing, dementia and stroke care. Book a visit.',
       alternates: {
         canonical: 'https://genesiscare.com.my/',
+        // The Bahasa Malaysia home page (/ms), only while those pages are on (src/lib/ms-urls.ts).
+        ...(msAddressOf('/')
+          ? { languages: { en: 'https://genesiscare.com.my/', ms: 'https://genesiscare.com.my/ms', 'x-default': 'https://genesiscare.com.my/' } }
+          : {}),
       },
       openGraph: {
         title: 'Genesis Life Care — Nursing Home & Elderly Care in Malaysia',
@@ -301,7 +306,7 @@ export default async function HomePage({ params }: { params: Promise<SiteParams>
   // CMS override: if 'home' has been rebuilt as a single self-contained HTML
   // block (full rebrand), render it instead of the hardcoded layout below.
   if (page && page.content?.length === 1 && page.content[0].type === 'html') {
-    return <CmsHtmlRenderer html={page.content[0].content || ''} />;
+    return <CmsHtmlRenderer html={page.content[0].content || ''} msHref={msAddressOf('/')} />;
   }
 
   return (

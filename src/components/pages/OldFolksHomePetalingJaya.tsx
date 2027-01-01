@@ -447,8 +447,8 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
       {/* ── CHOOSING THE RIGHT HOME ───────────────────────────────────── */}
       <section className="py-16 sm:py-20 bg-[#f4f8fb]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div>
+          <div>
+            <div className="text-center max-w-3xl mx-auto">
               <p className="text-primary text-sm font-bold uppercase tracking-widest mb-2"><Bilingual en="Helpful Guide" zh="实用指南" /></p>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">
                 <Bilingual en="How to Choose the Right Old Folks Home" zh="如何选择合适的老人院" />
@@ -460,9 +460,9 @@ export function OldFolksHomePetalingJayaContent({ locale = 'en' }: { locale?: 'e
                 />
               </p>
             </div>
-            <div className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-4">
               {checklist.map((item, i) => (
-                <div key={i} className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+                <div key={i} className="md:last:odd:col-span-2 bg-white rounded-xl p-5 shadow-sm border border-gray-100">
                   <div className="flex items-start gap-3">
                     <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                       <svg className="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>

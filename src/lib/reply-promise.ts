@@ -13,6 +13,13 @@ export const REPLY = {
     short: '2小时内回复（上午9点至下午6点）',
     call: '谢谢您。上午9点至下午6点，我们会在2小时内致电给您；其他时间则在次日早上致电。',
   },
+  // Bahasa Malaysia (draft, to be checked by a native speaker, src/data/ms/strings.ts)
+  ms: {
+    full: 'Kami membalas dalam masa 2 jam, 9 pagi hingga 6 petang. Mesej pada waktu lain akan dibalas pada keesokan paginya.',
+    step: 'Kami membalas dalam masa 2 jam, 9 pagi hingga 6 petang',
+    short: 'Balasan dalam masa 2 jam, 9 pagi hingga 6 petang',
+    call: 'Terima kasih. Kami akan menghubungi anda dalam masa 2 jam, 9 pagi hingga 6 petang. Pada waktu lain, kami akan menelefon pada keesokan paginya.',
+  },
 } as const;
 
 // The wording stored in the CMS pages, in the text and in each page's own Chinese dictionary.

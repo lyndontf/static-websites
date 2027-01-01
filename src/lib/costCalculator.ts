@@ -12,13 +12,17 @@ export interface CostOptions {
   dementia: CostOption[]; rehab: CostOption[];
 }
 export interface CostLine { key: string; label: string; monthly: number; sst: number }
-export interface CostQuote { centre: string; lines: CostLine[]; price: number; sst: number; total: number; days: number; error?: string }
+/** `elderly`: the 2027 elderly care SST rule was applied (resident 60 or over) and whether the centre's Act 506 / 802 registration is in date. */
+export interface CostQuote {
+  centre: string; lines: CostLine[]; price: number; sst: number; total: number; days: number; error?: string;
+  elderly?: { applied: boolean; registered: boolean };
+}
 
 /** The pick sent to the database: option ids, sessions a month, and the stay type. */
 export type CostPick = Partial<Record<
   'room' | 'bed' | 'ac' | 'laundry' | 'meal' | 'feeding' | 'grooming' | 'mobility' | 'toileting' | 'wound' | 'dementia' | 'rehab', string>>
   & Partial<Record<'doctor_n' | 'dietician_n' | 'activity_n' | 'physio_n', number>>
-  & { stay?: 'short' };
+  & { stay?: 'short'; age60?: boolean };
 
 /** The enquiry form's "Which centre?" slugs (#974), by centre name. */
 export function centreSlugFor(name: string): string | undefined {
@@ -52,6 +56,12 @@ export async function getCostOptions(centreId: string): Promise<CostOptions | nu
   const { data, error } = await supabase.rpc('public_cost_options', { p_centre: centreId });
   if (error || !data || (data as { error?: string }).error) return null;
   return data as CostOptions;
+}
+
+/** Whether the 2027 elderly care SST rule is switched on. Off or unreachable: the page does not ask about age. */
+export async function getElderlySstEnabled(): Promise<boolean> {
+  const { data, error } = await supabase.rpc('public_elderly_sst_info');
+  return !error && !!data && (data as { enabled?: boolean }).enabled === true;
 }
 
 export async function getCostQuote(centreId: string, pick: CostPick): Promise<CostQuote | null> {

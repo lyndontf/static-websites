@@ -11,9 +11,14 @@ import { dropGoogleSora } from '@/lib/self-hosted-fonts';
 import { addGoogleLogos } from '@/lib/google-logo';
 import { addHeroReview, addHomeRating } from '@/lib/hero-review';
 import { addReplyPromise } from '@/lib/reply-promise';
+import { addFamilyLinks } from '@/lib/family-links';
+import { addCentreMenu } from '@/lib/centre-menu';
 import { addTeamFaces } from '@/lib/team-faces';
 import { addDecisionBlocks } from '@/lib/decision-blocks';
+import { noteWhenRun } from '@/lib/note-when-run';
 import { useSitePathname } from '@/lib/useSitePathname';
+import { fromMsPath, msSlugOfPath } from '@/lib/ms-urls';
+import { addMsSwitch, translateToMs } from '@/lib/ms-translate';
 
 // Browsers never execute <script> tags that arrive via innerHTML (which is what
 // dangerouslySetInnerHTML does under the hood) — only tags parsed directly by
@@ -23,9 +28,12 @@ import { useSitePathname } from '@/lib/useSitePathname';
 // tab switches, the WhatsApp widget, tour modals, the cost calculator, etc.)
 // can silently stop working. Re-creating and re-appending each <script> node
 // after mount forces it to execute, regardless of how hydration went.
-export default function CmsHtmlRenderer({ html }: { html: string }) {
+// lang "ms": the Bahasa Malaysia page (/ms/<slug>, src/lib/ms-translate.ts); msHref: on an English page, the address of its BM version (null: none).
+export default function CmsHtmlRenderer({ html, lang = 'en', msHref = null }: { html: string; lang?: 'en' | 'ms'; msHref?: string | null }) {
   const ref = useRef<HTMLDivElement>(null);
-  const pathname = useSitePathname();
+  // The page's own address without /ms: the blocks added below look at which page this is.
+  const sitePath = useSitePathname();
+  const pathname = lang === 'ms' ? fromMsPath(sitePath) : sitePath;
   // Where the call-back row goes in a CMS enquiry card, and the centre picked there.
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const [picked, setPicked] = useState<string>();
@@ -106,7 +114,10 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
 
   // The replace() drops a typed "\n" left between two blocks, which showed as text above the banner.
   // One object per page: a new one on each render would rewrite the HTML and wipe the call-back row.
-  const markup = useMemo(() => ({ __html: dropGoogleSora(addGoogleLogos(smallerCardPhotos(lazyLoadImages(addDecisionBlocks(addTeamFaces(addHomeRating(addHeroReview(addReplyPromise(html).replace(/(<\/header>|-->)(?:\\n)+/g, '$1'), pathname), pathname), pathname), pathname))))) }), [html, pathname]);
+  const markup = useMemo(() => {
+    const page = dropGoogleSora(addGoogleLogos(smallerCardPhotos(lazyLoadImages(addDecisionBlocks(addTeamFaces(addHomeRating(addHeroReview(addReplyPromise(addCentreMenu(html, pathname)).replace(/(<\/header>|-->)(?:\\n)+/g, '$1'), pathname), pathname), pathname), pathname)))));
+    return { __html: noteWhenRun(addFamilyLinks(lang === 'ms' ? translateToMs(page, msSlugOfPath(pathname), pathname) : addMsSwitch(page, msHref), pathname)) };
+  }, [html, pathname, lang, msHref]);
 
   return (
     <>
@@ -118,7 +129,7 @@ export default function CmsHtmlRenderer({ html }: { html: string }) {
       />
       {slot && createPortal(
         <>
-          <CallBack lang={chinese || pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />
+          <CallBack lang={lang === 'ms' ? 'ms' : chinese || pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />
           <WelcomeVoucher lang={chinese || pathname.startsWith('/zh') ? 'zh' : 'en'} centre={CENTRES.find((c) => c.name === picked)?.name} />
         </>,
         slot,

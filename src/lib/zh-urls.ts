@@ -66,7 +66,9 @@ export function zhSiteParam(site: string): string {
 }
 
 /** The site slug and page language carried by the [site] route param ("maids.zh" -> maids, zh). */
-export function parseSiteParam(param: string): { site: string; lang: 'en' | 'zh' } {
+export function parseSiteParam(param: string): { site: string; lang: 'en' | 'zh' | 'ms' } {
+  // Bahasa Malaysia (src/lib/ms-urls.ts): "centre.ms"
+  if (param.endsWith('.ms') && param.length > 3) return { site: param.slice(0, -3), lang: 'ms' };
   if (param.endsWith(ZH_PARAM_SUFFIX) && param.length > ZH_PARAM_SUFFIX.length) {
     return { site: param.slice(0, -ZH_PARAM_SUFFIX.length), lang: 'zh' };
   }

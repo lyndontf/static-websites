@@ -482,7 +482,7 @@ export function StrokeRehabilitationKlangContent({ locale = 'en' }: { locale?: '
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="p-8">
+              <div className="p-8 md:self-center">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="bg-gold text-gray-900 text-xs font-bold px-3 py-1 rounded-full">
                     <Bilingual en="Original Centre" zh="首间中心" />

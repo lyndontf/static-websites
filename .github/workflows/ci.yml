@@ -26,6 +26,7 @@ jobs:
       # The public key may read only some CMS columns: a wildcard select on pages or posts would take every site down.
       - run: node scripts/test-cms-columns.mjs
       - run: node scripts/test-lazy-images.mjs
+      - run: node scripts/test-family-links.mjs
       - run: node scripts/test-safe-url.mjs
       - run: node scripts/test-link-events.mjs
       - run: node scripts/test-track.mjs

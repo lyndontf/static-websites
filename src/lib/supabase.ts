@@ -544,7 +544,7 @@ export async function submitContactForm(formData: {
   page_url?: string;
   centre_id?: string;
   /** #974: the form's language and "Which centre?" slug (kajang, klang, petaling-jaya, puchong, johor-bahru) */
-  lang?: 'en' | 'zh';
+  lang?: 'en' | 'zh' | 'ms';
   centre?: string;
   /** Maids in Malaysia (lcs#1836): stored in metadata, not as columns */
   service?: string;

@@ -411,7 +411,7 @@ export function DementiaCareKajangContent({ locale = 'en' }: { locale?: 'en' | '
               <div className="h-64 md:h-auto">
                 <img {...photo(centre.img)} alt={centre.fullName} className="w-full h-full object-cover" />
               </div>
-              <div className="p-8">
+              <div className="p-8 md:self-center">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="bg-gold text-gray-900 text-xs font-bold px-3 py-1 rounded-full"><Bilingual en="Southern KV" zh="南巴生谷" /></span>
                   <span className="text-gold text-sm font-semibold"><GoogleG /><Bilingual en={<>Google rating {centre.rating} from {centre.reviews} reviews</>} zh={<>Google 评分 {centre.rating}（{centre.reviews} 条评价）</>} /></span>

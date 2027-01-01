@@ -8,7 +8,7 @@ const listed = (p) => p in cover.banner || p in cover.none || Object.keys(cover.
 const problems = [];
 
 // Folders under sites/[site] that are not pages of the care-home site.
-const OTHER = new Set(['zh', 'for-workers', 'biodata', 'lp', 'preview', 'nursing-home-guide', 'llms.txt', 'robots.txt', 'sitemap.xml', 'legal', 'blog', 'careers']);
+const OTHER = new Set(['zh', 'ms', 'for-workers', 'biodata', 'lp', 'preview', 'nursing-home-guide', 'llms.txt', 'robots.txt', 'sitemap.xml', 'legal', 'blog', 'careers']);
 const root = 'src/app/sites/[site]';
 for (const d of fs.readdirSync(root, { withFileTypes: true })) {
   if (!d.isDirectory() || d.name.startsWith('[') || OTHER.has(d.name)) continue;

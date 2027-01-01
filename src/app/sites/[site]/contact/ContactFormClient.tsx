@@ -252,8 +252,8 @@ export default function ContactFormClient() {
           </div>
 
           {/* Contact Info */}
-          <div className="space-y-6">
-            <div className="bg-white rounded-[20px] shadow-[0_30px_70px_-30px_rgba(8,30,38,0.4)] p-6">
+          <div className="flex flex-col gap-6">
+            <div className="bg-white rounded-[20px] shadow-[0_30px_70px_-30px_rgba(8,30,38,0.4)] p-6 flex-1 flex flex-col justify-center">
               <h3 className="text-lg font-bold text-[#173039] mb-4">{l.getInTouch}</h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
@@ -293,13 +293,13 @@ export default function ContactFormClient() {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0e5a72] to-[#2c88a2] rounded-[20px] p-6 text-white">
+            <div className="bg-gradient-to-br from-[#0e5a72] to-[#2c88a2] rounded-[20px] p-6 text-white flex-1 flex flex-col justify-center">
               <h3 className="text-lg font-bold mb-2">{l.needHelp}</h3>
               <p className="text-sm text-white/85 mb-4">
                 {l.needHelpDesc}
               </p>
               {isGenesis ? (
-                <a href="tel:+60193250457" className="inline-block rounded-full bg-[#f5b335] px-5 py-3 font-bold text-[#173039]">
+                <a href="tel:+60193250457" className="self-start rounded-full bg-[#f5b335] px-5 py-3 font-bold text-[#173039]">
                   {l.callNow} +6019-325 0457
                 </a>
               ) : (

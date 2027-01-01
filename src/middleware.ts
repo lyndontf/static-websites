@@ -4,6 +4,7 @@ import { CONTACT_BLOCKED_COUNTRIES } from '@/lib/blocked-countries';
 import siteDomains from '@/generated/site-domains.json';
 import { hasContentZhUrls, hasZhPaths, isZhPath, toEnPath, toZhPath, zhSiteParam } from '@/lib/zh-urls';
 import { ZH_TWIN_SLUGS } from '@/lib/zh-twins';
+import { MS_PAGE_SLUGS, MS_SITE_PARAM_SUFFIX, fromMsPath, isMsPath, msEnabled, msSlugOfPath } from '@/lib/ms-urls';
 
 // Which host serves which site comes from the CMS (cms_sites + cms_site_settings.website_url), written into
 // src/generated/site-domains.json by scripts/gen-site-domains.mjs at build time. Adding a site is a CMS edit plus a
@@ -150,6 +151,14 @@ export function middleware(request: NextRequest) {
         return new NextResponse('Not Found', { status: 404 });
       }
     }
+  }
+  // Bahasa Malaysia addresses (/ms, /ms/<slug>) of the centre site (src/lib/ms-urls.ts). Off on production until LT approves the wording.
+  if (effectiveSlug === 'centre' && isMsPath(sitePath)) {
+    const rest = fromMsPath(sitePath).replace(/\/+$/, '') || '/';
+    if (!msEnabled() || rest.split('/').length > 2 || !MS_PAGE_SLUGS.includes(msSlugOfPath(rest))) {
+      return new NextResponse('Not Found', { status: 404 });
+    }
+    routeSite = effectiveSlug + MS_SITE_PARAM_SUFFIX;
   }
   // Chinese addresses (/zh, /zh/...) of the sites in ZH_PATH_SITES: the ".zh" on the site param is what lets the root
   // layout write <html lang="zh-Hans">. English addresses keep the plain slug, and lang="en".
