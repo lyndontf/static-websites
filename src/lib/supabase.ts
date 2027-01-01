@@ -40,7 +40,7 @@ export const supabase = createClient();
 // ─── Content Types ───
 
 export interface ContentBlock {
-  type: 'heading' | 'paragraph' | 'image' | 'list' | 'quote' | 'html' | 'divider' | 'cta' | 'job_listings' | 'maids_plug' | 'maids_faq' | 'maids_helpers' | 'maids_eligibility' | 'maids_flow' | 'maids_cards' | 'maids_costs' | 'maids_docs';
+  type: 'heading' | 'paragraph' | 'image' | 'list' | 'quote' | 'html' | 'divider' | 'cta' | 'job_listings' | 'maids_plug' | 'maids_faq' | 'maids_helpers' | 'maids_eligibility' | 'maids_flow' | 'maids_cards' | 'maids_costs' | 'maids_docs' | 'maids_enquiry' | 'maids_cost_summary';
   content?: string;
   text?: string;
   level?: number;
