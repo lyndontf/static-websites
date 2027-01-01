@@ -38,6 +38,8 @@ const CSS = `.lt-wv{margin:0 0 16px}
 .lt-wv .lt-wv-bar small{display:block;font-weight:400;font-size:11px;color:#5d6f76!important}
 .lt-wv .lt-wv-bar span{flex:none;padding:6px 12px;border-radius:999px;background:#2c88a2;color:#fff!important;font-weight:700;font-size:13px}
 .lt-wv-rib{margin:0}
+.lt-rib-slot{position:relative;z-index:3;margin:0 0 36px}
+.glc-hero:has(.lt-rib-slot .lt-wv-ribbon){padding-top:0!important}
 .lt-wv-ribbon{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#f5b93a,#ffd56b,#f5b93a);color:#1f2a30}
 .lt-wv-ribmain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;width:100%;padding:9px 44px 9px 14px;border:0;background:none;cursor:pointer;color:#1f2a30!important;font-size:14px}
 .lt-wv-ribmain b{font-size:15px;font-weight:800;color:#1f2a30!important}
@@ -67,7 +69,7 @@ export default function WelcomeVoucher({ lang = 'en', centre: centreProp, varian
     window.addEventListener('lt-centre', on);
     return () => window.removeEventListener('lt-centre', on);
   }, [variant]);
-  const centre = variant === 'ribbon' ? picked : centreProp;
+  const centre = variant === 'ribbon' ? (centreProp ?? picked) : centreProp;
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
     try { const at = Number(localStorage.getItem('lt-wv-ribbon-closed') || 0); if (at && Date.now() - at < 30 * 864e5) setHidden(true); } catch { /* no storage */ }
