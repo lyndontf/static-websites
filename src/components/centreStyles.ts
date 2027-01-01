@@ -342,6 +342,30 @@ body:has(.glc-svc-cta,.glc-final-cta,.loc-cta,.lt-cta,section.hero-dark~section.
  .glc-svc-2col>div>:last-child{margin-bottom:0}
  .glc-svc-2col>img{align-self:stretch;height:0;min-height:max(440px,100%)}
 }
+/* 13. Trust (lib/trust.ts): links to the Google reviews, and the one sister site that helps on a page */
+.lt-check{max-width:920px;margin:36px auto 0;text-align:center;font-family:var(--glc-font)}
+.lt-check__title{display:block;font-size:18px;font-weight:800;color:var(--glc-ink)}
+.lt-check p{margin:6px 0 0!important;font-size:15px;color:var(--glc-slate)}
+.lt-check__links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 12px}
+.lt-check a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:1px solid #c9dfe6;border-radius:999px;background:#fff;color:#0e5a72;font-size:15px;font-weight:700;text-decoration:none;box-shadow:var(--glc-shadow-sm);transition:border-color .2s,box-shadow .2s}
+.lt-check a:hover{border-color:#1d7fa3;box-shadow:var(--glc-shadow-md)}
+.lt-check a .lt-g{margin:0!important}
+.lt-check p+.lt-check__links a{padding:8px 15px}
+.lt-check small{display:block;font-size:13px;color:var(--glc-muted)}
+.lt-kin{padding:48px 24px;font-family:var(--glc-font);background:#fff}
+.lt-kin h2{font-size:24px;line-height:1.25;font-weight:800;color:var(--glc-ink);margin:8px 0;letter-spacing:-.02em;text-wrap:balance}
+.lt-kin p{margin:0;font-size:16px;line-height:1.55;color:var(--glc-slate)}
+.lt-kin small{display:block;margin-top:10px;font-size:13px;color:var(--glc-muted)}
+.lt-kin__card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;max-width:1000px;margin:0 auto;padding:30px 34px;border:1px solid #d5e6ec;border-left:5px solid #f5b942;border-radius:20px;background:linear-gradient(100deg,#f4f9fb 0%,#fff 100%);box-shadow:var(--glc-shadow-sm)}
+.lt-kin__card>a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:2px solid #0e5a72;border-radius:999px;background:#fff;color:#0e5a72;font-size:16px;font-weight:700;text-align:center;text-decoration:none;transition:background .2s,color .2s}
+.lt-kin__card>a:hover{background:#0e5a72;color:#fff}
+.lt-kin__head{max-width:640px;margin:0 auto 26px;text-align:center}
+.lt-kin__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1000px;margin:0 auto}
+.lt-kin__grid a{display:block;padding:18px 20px;border:1px solid #d5e6ec;border-radius:16px;background:#fff;text-decoration:none;box-shadow:var(--glc-shadow-sm);transition:border-color .2s,box-shadow .2s}
+.lt-kin__grid a:hover{border-color:#1d7fa3;box-shadow:var(--glc-shadow-md)}
+.lt-kin__grid b{display:block;font-size:16px;color:#0e5a72}
+.lt-kin__grid span{display:block;margin-top:4px;font-size:14px;color:var(--glc-slate)}
+@media (max-width:768px){.lt-kin{padding:32px 16px}.lt-kin h2{font-size:21px}.lt-kin__card{grid-template-columns:1fr;gap:18px;padding:22px 20px}.lt-kin__grid{grid-template-columns:1fr;gap:10px}.lt-kin__grid a{padding:14px 18px}}
 `;
 
 // Home page only: a shorter page on phones.

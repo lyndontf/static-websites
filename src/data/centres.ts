@@ -2,11 +2,11 @@
 
 /**
  * Google Business Profile figures per centre: the ONE source for every rating and review count on the site.
- * Read from the Google Business Profile locations (Markifact, business_profile_get_location_info) on 2026-12-28.
+ * Read from the Google Business Profile locations (Markifact, business_profile_get_location_info) on 2027-01-01.
  * Update the numbers here only; pages import them.
  * Testimonials below are copied word for word from each centre's Google reviews. Never add one that is not there.
  */
-export const GOOGLE_RATINGS_AS_OF = '2026-12-28';
+export const GOOGLE_RATINGS_AS_OF = '2027-01-01';
 export const GOOGLE_RATINGS = {
   klang: { rating: '4.3', reviews: 75 },
   pj: { rating: '4.7', reviews: 24 },

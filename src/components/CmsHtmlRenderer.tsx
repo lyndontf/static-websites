@@ -14,6 +14,7 @@ import { addReplyPromise } from '@/lib/reply-promise';
 import { addFamilyLinks } from '@/lib/family-links';
 import { addCentreMenu } from '@/lib/centre-menu';
 import { addTeamFaces } from '@/lib/team-faces';
+import { addTrust } from '@/lib/trust';
 import { addDecisionBlocks } from '@/lib/decision-blocks';
 import { noteWhenRun } from '@/lib/note-when-run';
 import { useSitePathname } from '@/lib/useSitePathname';
@@ -115,7 +116,7 @@ export default function CmsHtmlRenderer({ html, lang = 'en', msHref = null }: { 
   // The replace() drops a typed "\n" left between two blocks, which showed as text above the banner.
   // One object per page: a new one on each render would rewrite the HTML and wipe the call-back row.
   const markup = useMemo(() => {
-    const page = dropGoogleSora(addGoogleLogos(smallerCardPhotos(lazyLoadImages(addDecisionBlocks(addTeamFaces(addHomeRating(addHeroReview(addReplyPromise(addCentreMenu(html, pathname)).replace(/(<\/header>|-->)(?:\\n)+/g, '$1'), pathname), pathname), pathname), pathname)))));
+    const page = dropGoogleSora(addGoogleLogos(smallerCardPhotos(lazyLoadImages(addDecisionBlocks(addTrust(addTeamFaces(addHomeRating(addHeroReview(addReplyPromise(addCentreMenu(html, pathname)).replace(/(<\/header>|-->)(?:\\n)+/g, '$1'), pathname), pathname), pathname), pathname), pathname)))));
     return { __html: noteWhenRun(addFamilyLinks(lang === 'ms' ? translateToMs(page, msSlugOfPath(pathname), pathname) : addMsSwitch(page, msHref), pathname)) };
   }, [html, pathname, lang, msHref]);
 

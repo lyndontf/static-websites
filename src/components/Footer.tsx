@@ -54,7 +54,7 @@ function footerHtml({ settings, privacyHref, rating, lang, home }: FooterProps &
 <a class="lt-foot__rating" href="/reviews">${googleLogoHtml}<b>${rating.rating}</b><span class="lt-foot__stars" aria-hidden="true">★</span><span>${lang === 'zh' ? `来自 ${rating.reviews} 则 Google 评价` : lang === 'ms' ? `daripada ${rating.reviews} ulasan Google` : `from ${rating.reviews} Google reviews`}</span></a>
 <div class="lt-foot__social">${SOCIAL.filter(([k]) => social[k]).map(([k, name, d]) => `<a href="${esc(social[k])}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${d ? `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>` : '<b lang="zh-Hans">小红书</b>'}</a>`).join('')}</div></div>
 ${centreFooter.map(column).join('')}</div>
-<div class="lt-foot__base"><div><span>© ${year} Genesis Life Care Malaysia Sdn Bhd. ${t('All rights reserved.')}</span><span><a href="${privacyHref}">${t('Privacy Policy')}</a><a href="/legal/terms-of-service">${t('Terms of Service')}</a><a href="mailto:${mail}">${mail}</a></span>${
+<div class="lt-foot__base"><div><span>© ${year} Genesis Life Care Malaysia Sdn Bhd (202301020459). ${t('All rights reserved.')}</span><span><a href="${privacyHref}">${t('Privacy Policy')}</a><a href="/legal/terms-of-service">${t('Terms of Service')}</a><a href="mailto:${mail}">${mail}</a></span>${
     home ? `<span class="lt-foot__soft">${t('Our care records, medication and finance run on')} <a href="https://lifecaresystems.com.my">${t('Life Care Systems nursing home software')}</a></span>` : ''}</div></div>`;
 }
 

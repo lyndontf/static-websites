@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { GroupCard } from '@/components/Trust';
 
 export const metadata: Metadata = {
   title: { absolute: 'Home Care vs Nursing Home: Monthly Cost | Genesis Life Care' },
@@ -214,6 +215,8 @@ export default function HomeCareVsNursingHomeCostPage() {
           </div>
         </div>
       </section>
+
+      <GroupCard path="/nursing-home-vs-home-care-cost" />
 
       {/* ── CTA ───────────────────────────────────────────────────────── */}
       <section className="lt-cta bg-gradient-to-br from-bloom-900 to-bloom-700">
