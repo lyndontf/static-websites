@@ -1,17 +1,14 @@
 'use client';
 
 // dementia.my: keeps families on the page and makes the next step one tap.
-//  - Every "Book a free consultation" link (they all pointed to genesiscare.com.my/contact) opens a call-back pop-up here.
+//  - "Free consultation" goes to genesiscare.com.my/contact with utm_source=dementia.my: LCS only turns forms from genesiscare.com.my into enquiries.
 //  - Phones: a bottom bar with Call, WhatsApp and Free consultation. Larger screens: a plain WhatsApp button.
-// The call-back goes through the same form as genesiscare.com.my (submit-website-form, form_type callback).
 
-import { useEffect, useState } from 'react';
-import CallBack from '@/components/CallBack';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
-import { REPLY } from '@/lib/reply-promise';
 
 const WA_TEXT = 'Hello, I would like to talk to a care advisor about dementia care.';
 
+const CONTACT = 'https://genesiscare.com.my/contact?utm_source=dementia.my&utm_medium=website&utm_campaign=dementia-guide';
 const CSS = `
 .dm-bar{display:none}
 @media (max-width:768px){
@@ -35,52 +32,17 @@ const CSS = `
 `;
 
 export default function DementiaActions({ phone }: { phone: string }) {
-  const [open, setOpen] = useState(false);
   const digits = phone.replace(/[^\d]/g, '');
   const wa = `https://wa.me/${digits}?text=${encodeURIComponent(WA_TEXT)}`;
-
-  // Any link to the genesiscare.com.my contact page opens the pop-up instead of leaving the site.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement | null)?.closest?.('a[href*="genesiscare.com.my/contact"]');
-      if (!a) return;
-      e.preventDefault();
-      setOpen(true);
-    };
-    document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="dm-bar glc-wa-fab-wrap" role="navigation" aria-label="Contact us">
         <a className="dm-call" href={`tel:+${digits}`}>Call</a>
         <a className="dm-wa" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <button type="button" className="dm-free" onClick={() => setOpen(true)}>Free consultation</button>
+        <a className="dm-free" href={CONTACT}>Free consultation</a>
       </div>
       <FloatingWhatsApp phone={digits} message={WA_TEXT} />
-      {open && (
-        <div className="dm-back" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
-          <div className="dm-modal" role="dialog" aria-modal="true" aria-label="Talk to a care advisor">
-            <button type="button" className="dm-x" aria-label="Close" onClick={() => setOpen(false)}>×</button>
-            <h2>Talk to a care advisor, free</h2>
-            <p>Leave your name and number and an advisor will call you. No cost, no obligation. {REPLY.en.full}</p>
-            <CallBack lang="en" startOpen topic="dementia care (from dementia.my)" />
-            <div className="dm-row">
-              <a className="dm-call" href={`tel:+${digits}`}>Call now</a>
-              <a className="dm-wa" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
