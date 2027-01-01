@@ -16,7 +16,7 @@ const MESSAGES = [
   'Hello, a named Agensi consultant answers your questions here.',
   'Not sure if your family qualifies? Ask us and a consultant will go through the rules with you.',
   'Want a quote? A consultant can give you one.',
-  'We reply within 1 working hour, 8am to 6pm Mon to Sat.',
+  'We reply within 24 hours.',
 ];
 
 const WA_ICON =

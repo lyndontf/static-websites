@@ -47,7 +47,7 @@ export const ZH: Record<string, string> = {
   'Your family is the employer': '您的家庭是雇主',
   'Never the agency or one of our group companies': '绝不是中介，也不是我们集团旗下的公司',
   'Quick replies': '快速回复',
-  'A consultant replies within 1 working hour, 8am to 6pm Mon to Sat': '顾问在1个工作小时内回复，周一至周六上午8点至下午6点',
+  'A consultant replies within 24 hours': '顾问在24小时内回复',
   // helper cards
   'Our service': '我们的服务',
   'Helpers available for hire': '可聘请的帮佣',
@@ -61,7 +61,7 @@ export const ZH: Record<string, string> = {
   'Hello, a named Agensi consultant answers your questions here.': '您好，Agensi 的专属顾问会在这里解答您的问题。',
   'Not sure if your family qualifies? Ask us and a consultant will go through the rules with you.': '不确定您的家庭是否符合资格？问问我们，顾问会陪您逐条了解规则。',
   'Want a quote? A consultant can give you one.': '想要报价？顾问可以为您提供。',
-  'We reply within 1 working hour, 8am to 6pm Mon to Sat.': '我们在1个工作小时内回复，周一至周六上午8点至下午6点。',
+  'We reply within 24 hours.': '我们在24小时内回复。',
   'Agensi consultant': 'Agensi 顾问',
   'Type a message': '输入信息',
   // page chrome

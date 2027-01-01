@@ -112,7 +112,7 @@ export const MAIDS_PLUGS: Record<string, MaidsPlug> = {
     "key": "consultant-whatsapp",
     "label": "Our service",
     "heading": "Ask a consultant on WhatsApp",
-    "body": "A named Agensi consultant can explain these rules and give you a quote. We reply within 1 working hour, 8am to 6pm Mon to Sat, on +60 19-224 0457. The message carries a short reference code for this page.",
+    "body": "A named Agensi consultant can explain these rules and give you a quote. We reply within 24 hours, on +60 19-224 0457. The message carries a short reference code for this page.",
     "ctaLabel": "Ask us on WhatsApp",
     "ctaHref": "https://api.whatsapp.com/send?phone=60192240457&text=Hi%2C%20I%27d%20like%20to%20ask%20about%20hiring%20a%20maid.%20Ref%3A%20{PAGE_CODE}"
   },

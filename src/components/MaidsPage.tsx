@@ -199,7 +199,7 @@ const TRUST = [
   { title: 'Licensed agency', text: 'Agensi Pekerjaan Genesis Life Care Sdn Bhd, PEA Licence B No. 1681, valid to 14 Sep 2027', icon: 'M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z M9 12l2 2 4-4' },
   { title: 'Official sources', text: 'Rules checked against the official pages, last checked 5 November 2026', icon: 'M7 3h8l4 4v14H7z M15 3v4h4 M10 12h6 M10 16h6' },
   { title: 'Your family is the employer', text: 'Never the agency or one of our group companies', icon: 'M4 11l8-7 8 7 M6 10v10h12V10 M10 20v-5h4v5' },
-  { title: 'Quick replies', text: 'A consultant replies within 1 working hour, 8am to 6pm Mon to Sat', icon: 'M12 7v5l3 2 M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
+  { title: 'Quick replies', text: 'A consultant replies within 24 hours', icon: 'M12 7v5l3 2 M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
 ];
 
 export async function MaidsHome({

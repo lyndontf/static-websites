@@ -1249,3 +1249,13 @@ body.mim { --font-sans: var(--font-hanken), "Hanken Grotesk", system-ui, -apple-
   .hero .btn { transition: transform 0.15s ease, box-shadow 0.15s ease; }
   .hero .btn:hover { transform: translateY(-2px); }
 }
+
+/* Colour and depth (1 Jan 2027, round two): service boxes and situation cards. Tokens only, no motion on load. */
+aside.plug--wide { background: linear-gradient(135deg, var(--color-primary-tint) 0%, var(--color-surface) 60%, #fff8e6 100%); border-left: 6px solid var(--color-accent); box-shadow: 0 16px 32px -22px rgba(14, 90, 114, 0.55); }
+aside.plug--centres { background: linear-gradient(180deg, var(--color-surface) 0%, #f7fafb 100%); border-left-color: var(--color-primary); }
+.situations > * { box-shadow: 0 12px 24px -20px rgba(23, 48, 57, 0.6); }
+.trustbar { background: linear-gradient(180deg, #ffffff 0%, #f3f8fa 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .situations > * { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .situations > *:hover { transform: translateY(-3px); box-shadow: 0 18px 30px -20px rgba(23, 48, 57, 0.7); }
+}
