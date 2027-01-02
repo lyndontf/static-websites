@@ -2,7 +2,8 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { captureAttribution, whatsAppHrefWithCampaign } from '@/lib/attribution';
+import { captureAttribution, isAdVisit, pageWhatsAppCode, plainWhatsAppHrefWithText, whatsAppHrefWithCampaign, withCampaignRef } from '@/lib/attribution';
+import { centreForPath, defaultWhatsAppMessage } from '@/lib/centre-whatsapp';
 
 // Remembers the landing page's UTM tags / campaign code so the enquiry forms can send them (lcs#974).
 //
@@ -10,7 +11,7 @@ import { captureAttribution, whatsAppHrefWithCampaign } from '@/lib/attribution'
 // never awaited, and a Supabase query only runs when it is awaited, so not one row was ever written (both tables were empty on 8 Nov 2026). The
 // tables no longer accept anonymous inserts (lyndontf/lcs migration 20271108100000). If page tracking is wanted for real, it should post to the
 // submit-website-form function (origin, rate limit and a consent decision), not write to the database from the browser.
-export default function TrackingScript() {
+export default function TrackingScript({ plainWhatsApp = false }: { plainWhatsApp?: boolean }) {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -25,12 +26,19 @@ export default function TrackingScript() {
       const link = (e.target as Element | null)?.closest?.('a');
       const href = link?.getAttribute('href');
       if (!link || !href) return;
-      const next = whatsAppHrefWithCampaign(href);
+      let next = whatsAppHrefWithCampaign(href);
+      // Care site, visitor from an ad: a plain wa.me link (empty chat) gets the same sentence the bar uses, with the Ref, so the chat
+      // can be matched to the ad click. Same wording as the bar, in the page's language; other visitors and other sites are untouched.
+      if (!next && plainWhatsApp && isAdVisit()) {
+        const typed = defaultWhatsAppMessage(document.documentElement.lang.startsWith('zh') ? 'zh' : 'en', centreForPath(window.location.pathname));
+        const code = pageWhatsAppCode();
+        next = plainWhatsAppHrefWithText(href, withCampaignRef(code ? `${typed} (Ref: ${code})` : typed));
+      }
       if (next) link.setAttribute('href', next);
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
-  }, []);
+  }, [plainWhatsApp]);
 
   return null;
 }
