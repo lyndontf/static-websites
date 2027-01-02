@@ -62,6 +62,12 @@ const CSS = `
 .gta-section--dark :is(p,li,.l,.gta-container){color:#3a4e55!important}
 .gta-section--dark .n{color:#0B6F82!important}
 .gta-section--dark a:not([class*=btn]){color:#0B6F82!important}
+/* 2 Jan 2027: faint dot texture and soft edges on the pale band; cards fade up as they scroll into view (no script; only where the browser supports it; off for reduced motion). */
+.gta-section--dark{background-image:radial-gradient(rgba(11,111,130,.08) 1px,transparent 1.3px),linear-gradient(180deg,#ecf6f9 0%,#e1eff3 100%)!important;background-size:22px 22px,auto!important;box-shadow:inset 0 26px 26px -26px rgba(10,58,69,.10),inset 0 -26px 26px -26px rgba(10,58,69,.10)}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+@keyframes lcs-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.gta-section [class*=card]{animation:lcs-rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}}
 .gta-hero:not(.gta-hero--photo){background-image:radial-gradient(55% 70% at 8% 10%,rgba(95,211,214,.22),transparent 65%),linear-gradient(180deg,#f4fbfb,#fff)}
 /* Below 1080px the site's stylesheet drops the hero portrait; show it as a small picture under the text (same 67 KB file). */
 @media (max-width:1080px){.gta-hero--photo{padding-bottom:0;flex-direction:column;align-items:stretch;justify-content:center}.gta-hero--photo::after{content:"";display:block;width:100%;flex:none;height:clamp(200px,52vw,320px);margin-top:20px;background:url(https://hztfeqfnvwzkaeiwldmd.supabase.co/storage/v1/object/public/sites/gta/hero/hero-caregiver.webp) no-repeat right bottom/contain}}
