@@ -31,6 +31,11 @@ section:has(> .glc-hero-grid){
   box-shadow:0 30px 60px -36px rgba(18,48,58,.55);
 }
 .glc-cta h2,.glc-cta p{color:#fff!important}
+/* Cards fade up as they scroll into view: no script, only where the browser supports it, off for reduced motion. */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+@keyframes lcs-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.glc-section .glc-card{animation:lcs-rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}}
 /* Small gold rule before each section label. */
 .glc-eyebrow::before{content:"";display:inline-block;width:22px;height:3px;margin-right:8px;vertical-align:middle;border-radius:2px;background:#F5B72E}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
