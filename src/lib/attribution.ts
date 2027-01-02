@@ -208,3 +208,23 @@ export function whatsAppHrefWithCampaign(href: string): string | null {
   });
   return changed ? href.slice(0, q + 1) + parts.join('&') + (hash < 0 ? '' : href.slice(hash)) : null;
 }
+
+/** True when this visit came from a paid ad (a click id, or UTM medium ppc / cpc / paid). Only then do plain WhatsApp links get text. */
+export function isAdVisit(): boolean {
+  const u = read().utm;
+  if (!u) return false;
+  return !!u.gclid || /^(ppc|cpc|paid|paidsearch)$/i.test(u.utm_medium || '');
+}
+
+/**
+ * A plain wa.me / api.whatsapp.com link (no pre-filled text, so it opens an empty chat and nothing can carry the visit's Ref) with
+ * the given text added, else null. Links that already have text are left to whatsAppHrefWithCampaign.
+ */
+export function plainWhatsAppHrefWithText(href: string, text: string): string | null {
+  if (!WA_LINK.test(href) || !text) return null;
+  const hash = href.indexOf('#');
+  const base = hash < 0 ? href : href.slice(0, hash);
+  const q = base.indexOf('?');
+  if (q >= 0 && /(^|&)text=/.test(base.slice(q + 1))) return null;
+  return `${base}${q < 0 ? '?' : '&'}text=${encodeURIComponent(text)}${hash < 0 ? '' : href.slice(hash)}`;
+}
