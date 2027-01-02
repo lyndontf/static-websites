@@ -10,7 +10,7 @@ section:has(> .glc-hero-grid){
   background-size:auto,auto,22px 22px!important;
 }
 .glc-hero-grid>img{box-shadow:0 26px 60px -30px rgba(18,48,58,.45)!important}
-@media (min-width:768px){.glc-hero-grid>img{box-sizing:border-box!important;padding:0 12px 12px 0!important;background:linear-gradient(135deg,#FFD66B 0%,#F5B72E 45%,#E2891C 100%)!important;box-shadow:0 26px 60px -30px rgba(18,48,58,.45)!important}}
+@media (min-width:768px){.glc-hero-grid>img{box-shadow:0 26px 60px -30px rgba(18,48,58,.45)!important}}
 .glc-hero-stats{background-image:linear-gradient(135deg,#2E6478 0%,#357085 100%)!important}
 
 /* Tinted sections fade in and out of white and carry the faint texture. */
