@@ -113,6 +113,23 @@ const sb = readFileSync('src/lib/supabase.ts', 'utf8');
 ok('booking sends code / utm / landing with the form', /form_type: 'booking', \.\.\.booking,\s*code: meta\.code, utm: meta\.utm, landing: meta\.landing/.test(sb));
 const attrSrc = readFileSync('src/lib/attribution.ts', 'utf8');
 ok('attribution module sets no cookie and calls nothing but the visit-code save', !/document\.cookie|sendBeacon/.test(attrSrc) && (attrSrc.match(/fetch\(/g) || []).length === 1 && /function registerVisitToken[\s\S]*?fetch\(/.test(attrSrc));
+// ── Plain wa.me links (no text) get the bar's sentence + Ref, only for an ad visit on the care site ──
+{
+  visit('https://genesiscare.com.my/?utm_source=adwords&utm_medium=ppc&utm_campaign=jan-kajang&gclid=TESTGCLID1234567890');
+  ok('ad visit is recognised', A.isAdVisit() === true);
+  visit('https://genesiscare.com.my/?utm_source=facebook&utm_medium=social&utm_campaign=x');
+  ok('a social visit is not an ad visit', A.isAdVisit() === false);
+  visit('https://genesiscare.com.my/');
+  ok('an untagged visit is not an ad visit', A.isAdVisit() === false);
+  ok('plain link gets text', A.plainWhatsAppHrefWithText('https://wa.me/60193340457', 'Hi (Ref: a)') === 'https://wa.me/60193340457?text=Hi%20(Ref%3A%20a)');
+  ok('link with other params gets &text', A.plainWhatsAppHrefWithText('https://api.whatsapp.com/send?phone=60193340457', 'Hi') === 'https://api.whatsapp.com/send?phone=60193340457&text=Hi');
+  ok('link with text is left alone', A.plainWhatsAppHrefWithText('https://wa.me/60193340457?text=Hello', 'Hi') === null);
+  ok('non-WhatsApp link is left alone', A.plainWhatsAppHrefWithText('https://example.com/', 'Hi') === null);
+  ok('anchor is kept', A.plainWhatsAppHrefWithText('https://wa.me/601#x', 'Hi') === 'https://wa.me/601?text=Hi#x');
+  const ts = readFileSync('src/components/TrackingScript.tsx', 'utf8');
+  ok('TrackingScript adds text only when the care site asks, for ad visits', /!next && plainWhatsApp && isAdVisit\(\)/.test(ts));
+  ok('only the care site turns it on', /<TrackingScript plainWhatsApp=\{siteSlug === 'centre'\} \/>/.test(readFileSync('src/app/sites/[site]/layout.tsx', 'utf8')));
+}
 // ── Visit code for matching a WhatsApp chat to an ad click (Accept + gclid only) ──
 {
   const sent = [];

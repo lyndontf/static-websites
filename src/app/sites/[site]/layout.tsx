@@ -212,7 +212,7 @@ export default async function RootLayout({
           />
         )}
         {settings?.google_analytics_id && <ConversionEvents ads={settings.google_ads_id ? ADS_CONVERSIONS[siteSlug] : undefined} />}
-        <TrackingScript />
+        <TrackingScript plainWhatsApp={siteSlug === 'centre'} />
         {/* Hides phone numbers, email addresses, and the WhatsApp widget for
             visitors from countries flagged in middleware.ts (scam-call-origin
             advisories), via the glc-contact-blocked cookie it sets. Runs on
